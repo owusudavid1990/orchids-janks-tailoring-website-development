@@ -128,7 +128,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096

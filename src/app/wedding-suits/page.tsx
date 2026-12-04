@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Wedding Suits for the Groom and Groomsmen | JANKS Tailoring",
   description:
-    "Wedding suits for the groom and groomsmen. Bespoke from £1,200, made-to-measure from £650. Appointment only — we travel to you. Every order is delivered.",
+    "Wedding suits for the groom and groomsmen. Bespoke from £1,200, made-to-measure from £650. We travel to you or arrange a meeting point. Every order is delivered.",
   alternates: { canonical: "https://jankstailoring.com/wedding-suits" },
 };
 
@@ -51,7 +51,7 @@ export default function WeddingSuitsPage() {
             Wedding Suits for the Groom and Groomsmen
           </h1>
           <p className="text-cream/70 max-w-xl leading-relaxed text-lg">
-            A wedding suit is a commission, not a hire. We cut it for the person who will wear it, then deliver it. Consultations are by appointment only — we travel to you.
+            A wedding suit is a commission, not a hire. We cut it for the person who will wear it, then deliver it. We travel to you or arrange a meeting point.
           </p>
         </div>
       </section>
@@ -79,20 +79,20 @@ export default function WeddingSuitsPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-8">How a wedding commission runs</h2>
           <ol className="space-y-6 text-sm leading-relaxed text-cream/70">
-            <li><span className="text-gold font-cinzel mr-3">01</span>Book a private consultation. We travel to you, at home or in the office. Nothing is measured or ordered unless you want it to be.</li>
-            <li><span className="text-gold font-cinzel mr-3">02</span>We take 15+ measurements, including posture and proportion, and choose the cloth together.</li>
-            <li><span className="text-gold font-cinzel mr-3">03</span>The garment is fitted on the person who will wear it. Private fittings are at your home or office.</li>
-            <li><span className="text-gold font-cinzel mr-3">04</span>Every order is delivered. We have no shop, and we do not offer collection in person.</li>
+            <li><span className="text-gold font-cinzel mr-3">01</span>Book a private consultation. We travel to you or arrange a meeting point. Nothing is measured or ordered unless you want it to be.</li>
+            <li><span className="text-gold font-cinzel mr-3">02</span>We take measurements, including posture and proportion, and choose the cloth together.</li>
+            <li><span className="text-gold font-cinzel mr-3">03</span>The garment is fitted on the person who will wear it. Private fittings are at your home, your office, or a meeting point.</li>
+            <li><span className="text-gold font-cinzel mr-3">04</span>Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
           </ol>
           <p className="text-cream/50 text-sm leading-relaxed mt-10">
-            Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. This is our registered business address, not a shop.
+            Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link
               href="/book"
               className="inline-flex items-center justify-center gap-3 bg-gold text-charcoal text-xs leading-snug px-8 py-4 hover:bg-cream transition-colors"
             >
-              Book a private consultation — we travel to you.
+              Book a private consultation. We travel to you or arrange a meeting point.
               <ArrowRight size={14} />
             </Link>
             <Link

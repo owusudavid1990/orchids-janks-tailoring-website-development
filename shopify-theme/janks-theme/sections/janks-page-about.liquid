@@ -45,7 +45,7 @@
         <p class="jt:mb-8 jt:text-justify jt:text-sm jt:leading-relaxed jt:text-charcoal/50 jt:lg:h-[220px] jt:lg:w-[895px]">{{ section.settings.journey_text }}</p>
         <div class="jt:flex jt:items-center jt:gap-4">
           <div class="jt:h-14 jt:w-14 jt:overflow-hidden jt:bg-charcoal/5">
-            {%- render 'jt-img', image: section.settings.founder_photo, fallback: 'jt-founder.jpg', alt: 'Founder', class: 'jt:h-full jt:w-full jt:object-cover', sizes: '56px', max: 300 -%}
+            {%- render 'jt-img', image: section.settings.founder_photo, fallback: 'jt-founder.jpg', alt: 'Kwaku Acheampong', class: 'jt:h-full jt:w-full jt:object-cover', sizes: '56px', max: 300 -%}
           </div>
           <div>
             <p class="jt:font-cinzel jt:text-sm jt:text-charcoal">{{ section.settings.founder_name }}</p>
@@ -98,7 +98,7 @@
     { "type": "textarea", "id": "journey_text", "label": "Text" },
     { "type": "image_picker", "id": "founder_photo", "label": "Founder photo" },
     { "type": "text", "id": "founder_name", "label": "Founder name", "default": "Kwaku Acheampong" },
-    { "type": "text", "id": "founder_role", "label": "Founder role", "default": "Founder & Master Tailor" },
+    { "type": "text", "id": "founder_role", "label": "Founder role", "default": "Tailor" },
     { "type": "header", "content": "Values" },
     { "type": "text", "id": "values_eyebrow", "label": "Eyebrow", "default": "Our Values" },
     { "type": "text", "id": "values_heading", "label": "Heading", "default": "What guides us" },

@@ -127,7 +127,7 @@ export default function CheckoutPage() {
                 className="flex items-center justify-center gap-1.5 text-[10px] tracking-[0.15em] uppercase text-charcoal/40 hover:text-charcoal transition-colors"
               >
                 <ChevronLeft size={11} />
-                Continue Shopping
+                Continue browsing
               </Link>
             </motion.div>
           )}

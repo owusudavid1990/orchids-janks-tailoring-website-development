@@ -104,7 +104,7 @@ export function PromoPopup() {
                 15% Off Your First Order
               </h2>
               <p className="text-charcoal/60 text-sm leading-relaxed mb-6">
-                Ties, cufflinks, and pocket squares — ready to ship.
+                Ties, cufflinks, and pocket squares — ready to ship. Does not combine with other offers. Free UK delivery on orders of £50 and over.
               </p>
 
               <button
@@ -135,7 +135,7 @@ export function PromoPopup() {
                 onClick={dismiss}
                 className="w-full py-4 bg-charcoal text-cream text-[10px] tracking-[0.25em] uppercase hover:bg-gold hover:text-charcoal transition-all duration-300 flex items-center justify-center"
               >
-                Shop Now
+                Browse accessories
               </Link>
             </div>
           </motion.div>

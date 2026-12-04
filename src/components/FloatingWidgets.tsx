@@ -24,7 +24,7 @@ export function FloatingWidgets() {
     {
       role: "assistant",
       content:
-        "Hello! Welcome to JANKS Tailoring. How can I help you today? Whether it's bespoke suits, shirts, or alterations — I'm happy to assist.",
+        "Hello! Welcome to JANKS Tailoring. How can I help you today? Whether it's bespoke suits or shirts — I'm happy to assist.",
     },
   ]);
   const [input, setInput] = useState("");

@@ -47,7 +47,7 @@
       {%- elsif search.performed -%}
         <div class="jt:py-20 jt:text-center">
           <p class="jt:mb-6 jt:text-sm jt:text-charcoal/60">No results found for “{{ search.terms | escape }}”. Try a different word, or browse the collection.</p>
-          <a href="{{ routes.collections_url }}" class="jt:inline-flex jt:items-center jt:gap-3 jt:border jt:border-charcoal/20 jt:px-7 jt:py-3.5 jt:text-[11px] jt:uppercase jt:tracking-[0.25em] jt:text-charcoal jt:transition-all jt:duration-300 jt:hover:border-gold jt:hover:text-gold">Shop All {% render 'jt-icon', name: 'arrow-right', size: 12 %}</a>
+          <a href="{{ routes.collections_url }}" class="jt:inline-flex jt:items-center jt:gap-3 jt:border jt:border-charcoal/20 jt:px-7 jt:py-3.5 jt:text-[11px] jt:uppercase jt:tracking-[0.25em] jt:text-charcoal jt:transition-all jt:duration-300 jt:hover:border-gold jt:hover:text-gold">View all {% render 'jt-icon', name: 'arrow-right', size: 12 %}</a>
         </div>
       {%- else -%}
         <p class="jt:py-20 jt:text-center jt:text-sm jt:text-charcoal/50">Type something above to search our products and pages.</p>

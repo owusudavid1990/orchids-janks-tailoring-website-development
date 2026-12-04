@@ -23,7 +23,7 @@ const heroSlides = [
   {
     src: "/hero-jacquard-lapel-bw.jpg",
     headline: "Crafted\nfor You",
-    sub: "Heritage craft. Modern silhouette.",
+    sub: "Modern craft. Precise silhouette.",
   },
 ];
 
@@ -50,17 +50,17 @@ const services = [
     price: "From £650",
   },
   {
-    label: "Alterations",
-    desc: "Expert adjustments that restore and perfect the fit of any garment.",
-    image: "/work-alterations-hero.jpeg",
-    href: "/services",
-    price: "From consultation",
+    label: "Consultation",
+    desc: "A conversation before any commitment. Nothing is measured or ordered unless you want it to be.",
+    image: "/work-consultation.jpeg",
+    href: "/book",
+    price: "By appointment",
   },
 ];
 
 const process = [
   { step: "01", title: "Consult", body: "We start with a conversation — your lifestyle, occasions, and aesthetic goals." },
-  { step: "02", title: "Measure", body: "15+ precise measurements, including posture and proportion, taken when we visit you." },
+  { step: "02", title: "Measure", body: "Measurements, including posture and proportion. We travel to you or arrange a meeting point." },
   { step: "03", title: "Design", body: "Choose your cloth, lining, details, and silhouette from hundreds of options." },
   { step: "04", title: "Craft", body: "Your garment is built by hand and fitted until it is exactly right." },
 ];
@@ -68,14 +68,14 @@ const process = [
 const testimonials = [
   { quote: "The quality of their work was outstanding, and the attention to detail really impressed me. Everything was tailored perfectly, and the service was professional, friendly, and efficient.", author: "Jessica Amanfo", role: "Google Review" },
   { quote: "I wore one of their suits to a wedding and the quality was outstanding: the fit was spot on, the tailoring was clean and precise, and the fabric felt premium the moment I put it on. A cut that actually flatters.", author: "Theo Dwumah", role: "Wedding Client · Google Review" },
-  { quote: "JANKs is your trusted brand for quality men's clothing and accessories. Choose JANKs, choose excellence.", author: "Vivian Manu", role: "Google Review" },
+  { quote: "JANKS is your trusted brand for quality men's clothing and accessories. Choose JANKS, choose excellence.", author: "Vivian Manu", role: "Google Review" },
 ];
 
 const stats = [
   { value: "500+", label: "Garments crafted" },
   { value: "98%", label: "Client satisfaction" },
   { value: "5★", label: "Average rating" },
-  { value: "10+", label: "Years of craft" },
+  { value: "London", label: "By appointment" },
 ];
 
 // The hero video is optional. page.tsx passes its URL only when public/hero-video.mp4
@@ -247,20 +247,20 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Shop</span>
+              <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Featured Pieces</h2>
               <p className="text-charcoal/50 text-sm mt-3 max-w-md">
                 Ties, ready to ship.
               </p>
             </div>
             <Link href="/category" className="hidden lg:inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors duration-300">
-              Shop All <ArrowRight size={12} />
+              View all <ArrowRight size={12} />
             </Link>
           </div>
           <ShopifyProductGrid collectionId="687019229529" />
           <div className="mt-10 lg:hidden">
             <Link href="/category" className="inline-flex items-center gap-3 border border-charcoal/20 hover:border-gold hover:text-gold text-charcoal text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300">
-              Shop All <ArrowRight size={12} />
+              View all <ArrowRight size={12} />
             </Link>
           </div>
         </div>
@@ -387,13 +387,13 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
           >
             <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-5">Our Story</span>
             <h2 className="font-cinzel text-3xl lg:text-4xl text-cream leading-tight mb-6">
-              Founded on craft.<br />Built on fit.
+              Measured to you.<br />Built on fit.
             </h2>
             <p className="text-cream/50 text-sm leading-relaxed mb-4">
-              Founded by Kwaku Acheampong, JANKS Tailoring brings together traditional British cutting technique and a contemporary eye for silhouette.
+              Kwaku Acheampong leads JANKS Tailoring, bringing together traditional British cutting technique and a contemporary eye for silhouette.
             </p>
             <p className="text-cream/50 text-sm leading-relaxed mb-8">
-              Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. Based in the heart of London, we believe clothing should be a tool of confidence, not an afterthought.
+              Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you or arrange a meeting point.
             </p>
             <Link
               href="/about"
@@ -411,7 +411,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-10">
           <div className="flex items-end justify-between">
             <div>
-              <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Shop</span>
+              <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Browse the Collection</h2>
               <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits, shirts and trousers are made to order. Ties, cufflinks and pocket squares are ready to ship.</p>
             </div>
@@ -419,7 +419,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
               href="/category"
               className="hidden lg:inline-flex items-center gap-2 border border-charcoal/20 hover:border-charcoal px-5 py-2.5 text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal transition-all duration-300"
             >
-              Shop All <ArrowRight size={12} />
+              View all <ArrowRight size={12} />
             </Link>
           </div>
         </div>
@@ -479,7 +479,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
                     </div>
                     <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <span className="inline-flex items-center gap-1.5 bg-cream text-charcoal text-[10px] tracking-[0.2em] uppercase px-4 py-2">
-                        {cat.href.startsWith("/services") ? "View" : "Shop"} <ArrowRight size={9} />
+                        View <ArrowRight size={9} />
                       </span>
                     </div>
                   </div>
@@ -495,7 +495,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
             href="/category"
             className="inline-flex items-center gap-2 border border-charcoal/20 hover:border-charcoal px-6 py-3 text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal transition-all duration-300"
             >
-              Shop All Categories <ArrowRight size={12} />
+              All categories <ArrowRight size={12} />
             </Link>
           </div>
       </section>
@@ -629,11 +629,11 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
             <ul className="space-y-5">
               {[
                 "Every pattern cut from scratch — never from a template",
-                "15+ body measurements including posture and proportion",
+                "Measurements including posture and proportion",
                 "Cloths sourced from leading British and Italian mills",
                 "Multiple fittings until the garment is exactly right",
                 "Lifetime pattern on file — every future garment fits faster",
-                "Based in London. We travel to you for consultations across the United Kingdom",
+                "London. We travel to you or arrange a meeting point.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Check size={14} className="text-gold shrink-0 mt-0.5" />
@@ -672,7 +672,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
                 slug: "behind-the-pattern-bespoke-suit",
                 title: "Behind the Pattern: Making a Bespoke Suit from Scratch",
                 excerpt: "From the first consultation and chalk marks on cloth through to the final fitting.",
-                category: "From the Atelier",
+                category: "The Making",
                 readTime: "5 min read",
                 img: "/suits-collection.webp",
               },
@@ -758,7 +758,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
               Begin your <span className="text-gold">bespoke</span><br />journey
             </h2>
             <p className="text-cream/50 text-sm mb-8">
-              Book a private consultation — we travel to you.
+              We travel to you or arrange a meeting point.
             </p>
             <div className="flex items-center justify-center gap-8 mb-10">
               {[{ n: "01", l: "Consult" }, { n: "02", l: "Measure" }, { n: "03", l: "Create" }].map((s) => (
@@ -803,7 +803,6 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
                     <option value="Bespoke Suit" className="bg-charcoal text-cream">Bespoke Suit</option>
                     <option value="Custom Shirt" className="bg-charcoal text-cream">Custom Shirt</option>
                     <option value="Made-to-Measure" className="bg-charcoal text-cream">Made-to-Measure</option>
-                    <option value="Alterations" className="bg-charcoal text-cream">Alterations</option>
                   </select>
                   <textarea rows={2} placeholder="Tell us about your vision..." value={consultForm.message}
                     onChange={(e) => setConsultForm({ ...consultForm, message: e.target.value })}

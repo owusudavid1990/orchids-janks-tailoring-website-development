@@ -2,7 +2,7 @@
 
 Last updated: 19 November 2026
 
-These are the policies for **jankstailoring.com** (the brand, booking and editorial site) and **shop.jankstailoring.com** (the official shop for accessories). The website pages already use this text. Paste each policy into Shopify admin so the shop policies say the same thing:
+These are the policies for **jankstailoring.com** (the brand, booking and editorial site) and **shop.jankstailoring.com** (accessories). The website pages already use this text. Paste each policy into Shopify admin so those policies say the same thing:
 
 - Settings → Policies → Refund policy
 - Settings → Policies → Shipping policy
@@ -10,7 +10,7 @@ These are the policies for **jankstailoring.com** (the brand, booking and editor
 - Settings → Policies → Terms of service
 - Settings → Store details, and the contact page, for the contact block
 
-Do not add opening hours, a map pin, in-person collection, or any wording that presents the Paul Street address as a shop or atelier to visit.
+Do not add opening hours, a map pin, in-person collection, or any wording that presents the Paul Street address as a place to visit.
 
 The written name is **JANKS Tailoring**. The registered company is **JANKS TAILORING LTD**.
 
@@ -23,27 +23,27 @@ Use this block wherever a policy gives an address or contact details.
 JANKS Tailoring
 JANKS TAILORING LTD
 Company No. 16870658
-Incorporated November 2025. Founded as a tailoring business in 2016.
+Incorporated November 2025.
 
 Registered office:
 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 United Kingdom
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
 
-jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at the official shop, shop.jankstailoring.com.
+jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.
 
-Call to action: Book a private consultation — we travel to you.
+Call to action: Book a private consultation. We travel to you or arrange a meeting point.
 
 ---
 
 ## Contact
 
-JANKS Tailoring is a private, appointment-only tailor. There is no shop and there are no opening hours.
+JANKS Tailoring is a private, appointment-only tailor in London. There are no opening hours. We travel to you or arrange a meeting point.
 
 Kwaku Acheampong
 Master Tailor & Founder
@@ -56,9 +56,9 @@ JANKS TAILORING LTD · Company No. 16870658
 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
-Book a private consultation — we travel to you: https://jankstailoring.com/book
+Book a private consultation. We travel to you or arrange a meeting point: https://jankstailoring.com/book
 
 Send a message through the contact form. We typically respond within 24 hours.
 
@@ -68,13 +68,13 @@ Send a message through the contact form. We typically respond within 24 hours.
 
 ### Bespoke and made-to-measure garments
 
-Because every bespoke suit, bespoke shirt, made-to-measure garment, and alteration is cut and constructed specifically for you, these are non-refundable once cutting has started. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
+Because every bespoke suit, bespoke shirt, and made-to-measure garment is cut and constructed specifically for you, these are non-refundable once cutting has started. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
 
 A 70% deposit is required before work begins on your garment, with the remaining balance due before your garment is delivered to you.
 
 ### Ready-to-wear accessories
 
-This covers ties, pocket squares, cufflinks, and other items purchased through our online shop.
+This covers ties, pocket squares, cufflinks, and other items purchased at shop.jankstailoring.com.
 
 Ready-to-wear accessory returns are accepted within 30 days from delivery if the item is unused, unworn, with tags and in original packaging. Proof of purchase is required. You are responsible for return shipping costs. Returned items are examined for wear and damage before an exchange or refund is approved. There is no in-person drop-off or collection.
 
@@ -113,7 +113,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -128,11 +128,11 @@ Shipping is delivery only. We do not offer collection in person.
 
 Construction typically takes 4–6 weeks. Once your garment is complete, it is delivered to you. We do not offer collection in person.
 
-Private fittings are by appointment only — we travel to you, at your home or office.
+Private fittings are by appointment. We travel to you or arrange a meeting point.
 
 ### Ready-to-wear accessories
 
-Orders are processed once full payment is received, and are typically dispatched within 1–2 working days. We ship via DHL, with tracking provided on every order. Every accessory order is delivered. There is no collection option.
+Orders are processed once full payment is received, and are typically dispatched within 1–2 working days. We ship via DHL, with tracking provided on every order. Every accessory order is delivered. There is no collection option. Free UK delivery on orders of £50 and over.
 
 Within London — from £6 (may vary based on your specific location).
 Elsewhere in the UK and internationally — shipping is available; cost is calculated at checkout based on your delivery address.
@@ -145,7 +145,7 @@ International delivery — delivery times vary by destination and will be confir
 
 ### Order tracking
 
-All shop orders can be tracked from dispatch to delivery. Tracking details are sent to you once your order ships.
+Accessory orders can be tracked from dispatch to delivery. Tracking details are sent to you once your order ships.
 
 ### Delivery issues
 
@@ -166,7 +166,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -276,7 +276,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -296,17 +296,17 @@ We may update this policy from time to time to reflect changes in our practices 
 
 ## Terms of service
 
-The terms governing your use of the JANKS Tailoring website and our bespoke tailoring, made-to-measure, alteration, and retail services.
+The terms governing your use of the JANKS Tailoring website and our bespoke tailoring, made-to-measure, and retail services.
 
 ### About us
 
-This website is operated by JANKS TAILORING LTD (Company No. 16870658), incorporated in November 2025. The tailoring business was founded in 2016.
+This website is operated by JANKS TAILORING LTD (Company No. 16870658), incorporated in November 2025.
 
 Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE.
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
-jankstailoring.com is the brand, booking and editorial site. shop.jankstailoring.com is the official shop for accessories.
+jankstailoring.com is the brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.
 
 ### Orders and payment
 
@@ -318,7 +318,7 @@ Prices for ready-to-wear accessories are as shown at checkout in GBP (£). All i
 
 A consultation is a conversation, with nothing committed. You may cancel or reschedule an appointment at any time.
 
-Book a private consultation — we travel to you.
+Book a private consultation. We travel to you or arrange a meeting point.
 
 ### Made-to-measure services
 
@@ -334,7 +334,7 @@ See the Return and refund policy above for exchanges, refunds, and exceptions.
 
 ### Shipping and delivery
 
-Every order is delivered. We do not offer collection in person.
+Every order is delivered. We do not offer collection in person. Free UK delivery on orders of £50 and over.
 
 See the Shipping policy above for delivery times and costs.
 
@@ -369,7 +369,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096

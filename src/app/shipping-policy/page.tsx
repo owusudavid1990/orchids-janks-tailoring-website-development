@@ -11,15 +11,15 @@ const sections = [
     id: "bespoke",
     icon: Package,
     title: "Bespoke & Made-to-Measure Garments",
-    content: `Construction typically takes **4–6 weeks**. Once your garment is complete, it is **delivered to you**. We do not offer collection in person.
+    content: `Construction typically takes **4–6 weeks**. Once your garment is complete, it is **delivered to you**. We do not offer collection in person. Free UK delivery on orders of £50 and over.
 
-Private fittings are by appointment only — we travel to you, at your home or office.`,
+Private fittings are by appointment. We travel to you or arrange a meeting point.`,
   },
   {
     id: "accessories",
     icon: Truck,
     title: "Ready-to-Wear Accessories",
-    content: `Orders are processed once full payment is received, and are typically dispatched within **1–2 working days**. We ship via **DHL**, with tracking provided on every order. Every accessory order is delivered. There is no collection option.
+    content: `Orders are processed once full payment is received, and are typically dispatched within **1–2 working days**. We ship via **DHL**, with tracking provided on every order. Every accessory order is delivered. There is no collection option. Free UK delivery on orders of £50 and over.
 
 **Within London** — from £6 (may vary based on your specific location)
 **Elsewhere in the UK and internationally** — shipping is available; cost is calculated at checkout based on your delivery address`,
@@ -36,7 +36,7 @@ Private fittings are by appointment only — we travel to you, at your home or o
     id: "tracking",
     icon: MapPin,
     title: "Order Tracking",
-    content: `All shop orders can be tracked from dispatch to delivery. Tracking details are sent to you once your order ships.`,
+    content: `Accessory orders can be tracked from dispatch to delivery. Tracking details are sent to you once your order ships.`,
   },
   {
     id: "delivery-issues",
@@ -65,7 +65,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,
@@ -90,7 +90,7 @@ export default function ShippingPolicyPage() {
               Shipping Policy
             </h1>
             <p className="text-cream/50 text-sm leading-relaxed max-w-2xl">
-              How we deliver bespoke garments and shop accessories, and what to expect along the way.
+              How we deliver bespoke garments and accessories, and what to expect along the way.
             </p>
             <p className="text-cream/30 text-xs mt-6 tracking-wide">
               Last updated: 19 November 2026

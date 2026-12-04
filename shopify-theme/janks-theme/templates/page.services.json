@@ -72,17 +72,17 @@
         "offering_8": {
           "type": "offering",
           "settings": {
-            "name": "Alterations",
-            "price": "From £50",
-            "meta": "Garments you already own",
-            "description": "Sleeves shortened, waists taken in, jackets rebalanced. Tell us about something that never quite fitted and we'll tell you honestly whether it can be saved."
+            "name": "Kaftans",
+            "price": "By appointment",
+            "meta": "Made to order",
+            "description": "Kaftans, cut and made for you. Book a consultation to talk through cloth and cut."
           }
         },
         "step_9": {
           "type": "step",
           "settings": {
             "title": "Consultation",
-            "text": "We talk through the occasion, your wardrobe and what you want the garment to do. Consultations are by appointment only — we travel to you. You're under no obligation to proceed."
+            "text": "We talk through the occasion, your wardrobe and what you want the garment to do. We travel to you or arrange a meeting point. You're under no obligation to proceed."
           }
         },
         "step_10": {
@@ -103,7 +103,7 @@
           "type": "step",
           "settings": {
             "title": "Delivery",
-            "text": "Every order is delivered. Allow four to six weeks from the first measurement."
+            "text": "Every order is delivered. Free UK delivery on orders of £50 and over. Allow four to six weeks from the first measurement."
           }
         },
         "faq_13": {
@@ -131,14 +131,14 @@
           "type": "faq",
           "settings": {
             "question": "Where do fittings take place?",
-            "answer": "Consultations and fittings are by appointment only — we travel to you, at your home or office. We serve the United Kingdom."
+            "answer": "We travel to you or arrange a meeting point. Consultations and fittings are by appointment, at your home, your office, or a meeting point. We serve the United Kingdom."
           }
         },
         "faq_17": {
           "type": "faq",
           "settings": {
             "question": "Do you deliver outside London?",
-            "answer": "Yes. Finished garments are sent by DHL, with tracking. UK delivery is typically three to four working days, and we ship internationally."
+            "answer": "Yes. Finished garments are sent by DHL, with tracking. Free UK delivery on orders of £50 and over. UK delivery is typically three to four working days, and we ship internationally."
           }
         },
         "faq_18": {
@@ -183,7 +183,7 @@
         "faq_heading": "Questions worth asking",
         "closing_eyebrow": "Confidence In Gentility",
         "closing_heading": "Start with a conversation",
-        "closing_text": "A conversation first, with nothing committed. Start with an occasion in mind, or a suit that has never fitted properly. Book a private consultation — we travel to you."
+        "closing_text": "A conversation first, with nothing committed. We travel to you or arrange a meeting point."
       }
     }
   },

@@ -10,7 +10,7 @@ export const revalidate = 3600; // refresh product data hourly
 
 export const metadata: Metadata = {
   title: "Cufflink Collection | JANKS Tailoring",
-  description: "Dress cufflinks, ready to ship. Shop the JANKS Tailoring cufflink collection.",
+  description: "Dress cufflinks, ready to ship, from JANKS Tailoring.",
   alternates: { canonical: "https://jankstailoring.com/category/cufflinks" },
 };
 

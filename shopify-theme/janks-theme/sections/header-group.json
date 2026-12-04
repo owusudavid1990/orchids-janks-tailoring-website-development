@@ -22,7 +22,7 @@
         "link_3": {
           "type": "link",
           "settings": {
-            "label": "Shop",
+            "label": "Accessories",
             "url": "/collections"
           }
         },
@@ -58,7 +58,7 @@
       ],
       "settings": {
         "book_label": "Book",
-        "mobile_book_label": "Book a private consultation — we travel to you."
+        "mobile_book_label": "We travel to you or arrange a meeting point."
       }
     }
   },

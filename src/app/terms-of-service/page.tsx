@@ -11,13 +11,13 @@ const sections = [
     id: "about",
     icon: Building2,
     title: "About Us",
-    content: `This website is operated by **JANKS TAILORING LTD** (Company No. 16870658), incorporated in November 2025. The tailoring business was founded in 2016.
+    content: `This website is operated by **JANKS TAILORING LTD** (Company No. 16870658), incorporated in November 2025.
 
 **Registered office:** 3rd Floor, 86-90 Paul Street, London EC2A 4NE.
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
-jankstailoring.com is the brand, booking and editorial site. shop.jankstailoring.com is the official shop for accessories.`,
+jankstailoring.com is the brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.`,
   },
   {
     id: "orders",
@@ -53,7 +53,7 @@ See our [Return & Refund Policy](/return-policy) for exchanges, refunds, and exc
     id: "shipping",
     icon: Truck,
     title: "Shipping & Delivery",
-    content: `Every order is delivered. We do not offer collection in person.
+    content: `Every order is delivered. We do not offer collection in person. Free UK delivery on orders of £50 and over.
 
 See our [Shipping Policy](/shipping-policy) for delivery times and costs.`,
   },
@@ -102,7 +102,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,
@@ -133,7 +133,7 @@ export default function TermsOfServicePage() {
               Terms of Service
             </h1>
             <p className="text-cream/50 text-sm leading-relaxed max-w-2xl">
-              The terms governing your use of the JANKS Tailoring website and our bespoke tailoring, made-to-measure, alteration, and retail services.
+              The terms governing your use of the JANKS Tailoring website and our bespoke tailoring, made-to-measure, and retail services.
             </p>
             <p className="text-cream/30 text-xs mt-6 tracking-wide">
               Last updated: 19 November 2026
