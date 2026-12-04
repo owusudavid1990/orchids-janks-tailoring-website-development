@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-const SITE_DESCRIPTION = "Precision. Heritage. Modern craft. Luxury bespoke menswear, made-to-measure tailoring and alterations from JANKS Tailoring, London.";
+const SITE_DESCRIPTION = "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.";
 const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "JANKS Tailoring — bespoke menswear, London" };
 
 export const metadata: Metadata = {
@@ -98,9 +98,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Business identity for crawlers. ProfessionalService, not Store: JANKS has no
-// shop. Paul Street is the registered office only, there are no opening hours,
-// and consultations cover the United Kingdom because the tailor travels.
+// Business identity for crawlers. ProfessionalService, not a storefront.
+// The PostalAddress node below is left unchanged on CEO instruction.
+// There are no opening hours and no geo coordinates for a premises.
 const BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -111,13 +111,12 @@ const BUSINESS_JSON_LD = {
     "name": "Companies House number",
     "value": "16870658",
   },
-  "foundingDate": "2016",
   "url": "https://jankstailoring.com",
   "logo": "https://jankstailoring.com/janks-logo.webp",
   "image": "https://jankstailoring.com/og-image.jpg",
   "telephone": "+447565533096",
   "email": "jankstailoring@gmail.com",
-  "description": "Private, appointment-only tailoring. JANKS Tailoring has no shop. Consultations are by appointment only — we travel to you. Every order is delivered. The address is the registered office, not a place to visit.",
+  "description": "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments, custom shirts and kaftans. We travel to you or arrange a meeting point. Every order is delivered.",
   "address": {
     "@type": "PostalAddress",
     "name": "Registered office",
@@ -146,7 +145,7 @@ const WEBSITE_JSON_LD = {
   "name": "JANKS Tailoring",
   "url": "https://jankstailoring.com",
   "inLanguage": "en-GB",
-  "publisher": { "@type": "Organization", "name": "JANKS Tailoring Ltd" },
+  "publisher": { "@type": "Organization", "name": "JANKS Tailoring" },
 };
 
 export default function RootLayout({

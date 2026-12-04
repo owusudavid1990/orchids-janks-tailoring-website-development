@@ -17,7 +17,7 @@ import { LogOut } from "lucide-react";
 const navLinks = [
 { href: "/about", label: "About" },
 { href: "/services", label: "Services" },
-{ href: "/category", label: "Shop" },
+{ href: "/category", label: "Accessories" },
 { href: "/gallery", label: "Gallery" },
 { href: "/style-guide", label: "Academy" },
 { href: "/contact", label: "Contact" }];

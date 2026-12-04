@@ -71,7 +71,7 @@ export function ShopifyCartDrawer() {
                     onClick={close}
                     className="px-6 py-3 text-[10px] tracking-[0.2em] uppercase bg-charcoal text-cream hover:bg-gold hover:text-charcoal transition-all duration-300"
                   >
-                    Continue Shopping
+                    Continue browsing
                   </button>
                 </div>
               ) : (
@@ -172,7 +172,7 @@ export function ShopifyCartDrawer() {
                   onClick={close}
                   className="w-full py-3 text-[10px] tracking-[0.2em] uppercase text-charcoal/50 hover:text-charcoal transition-colors"
                 >
-                  Continue Shopping
+                  Continue browsing
                 </button>
               </div>
             )}

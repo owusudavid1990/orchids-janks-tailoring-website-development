@@ -84,7 +84,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h2 className="font-cinzel text-xl text-charcoal dark:text-white">Kwaku Acheampong</h2>
-                  <p className="text-charcoal/50 dark:text-white/50 text-sm mt-0.5">Master Tailor & Founder</p>
+                  <p className="text-charcoal/50 dark:text-white/50 text-sm mt-0.5">Tailor</p>
                 </div>
               </div>
 
@@ -126,10 +126,10 @@ export default function ContactPage() {
 
               <div className="border border-charcoal/10 dark:border-white/10 p-6">
                 <p className="text-sm text-charcoal/70 dark:text-white/70 leading-relaxed">
-                  This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+                  We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
                 </p>
                 <Link href="/book" className="inline-block mt-4 text-[11px] tracking-[0.2em] uppercase text-charcoal dark:text-white hover:text-gold transition-colors">
-                  Book a private consultation — we travel to you.
+                  Book a private consultation. We travel to you or arrange a meeting point.
                 </Link>
               </div>
 

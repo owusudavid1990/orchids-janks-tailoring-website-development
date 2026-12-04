@@ -30,7 +30,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-cream/50 mb-6">
-              Bespoke tailoring for the modern gentleman. Precision, heritage, and craft.
+              Bespoke tailoring for the modern gentleman. Precision and craft.
             </p>
             <div className="flex items-center gap-4 mt-auto">
               <a href="https://www.instagram.com/official_janks.tailoring?igsh=azNjdnkzYXU0Mm1h&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Instagram" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
@@ -66,7 +66,7 @@ export function Footer() {
                 { label: "Fit Guide", href: "/fit-guide" },
                 { label: "Gallery", href: "/gallery" },
                 { label: "About", href: "/about" },
-                { label: "Shop", href: "/category" },
+                { label: "Accessories", href: "/category" },
                 { label: "Book", href: "/book" },
               ].map(({ label, href }) => (
                 <li key={label}>
@@ -125,7 +125,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-cream/10">
           <p className="text-[11px] leading-relaxed text-cream/40 max-w-3xl mb-6">
-            jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at our official shop,{" "}
+            jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at{" "}
             <a href="https://shop.jankstailoring.com" className="underline underline-offset-2 hover:text-cream transition-colors">
               shop.jankstailoring.com
             </a>

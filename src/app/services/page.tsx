@@ -104,11 +104,11 @@ const offerings = [
     href: "/book",
   },
   {
-    name: "Alterations",
-    price: "From £50",
-    meta: "Garments you already own",
+    name: "Kaftans",
+    price: "By appointment",
+    meta: "Made to order",
     description:
-      "Sleeves shortened, waists taken in, jackets rebalanced. Tell us about something that never quite fitted and we'll tell you honestly whether it can be saved.",
+      "Kaftans, cut and made for you. Book a consultation to talk through cloth and cut.",
     href: "/book",
   },
 ];
@@ -118,7 +118,7 @@ const process = [
   {
     step: "01",
     title: "Consultation",
-    body: "We talk through the occasion, your wardrobe and what you want the garment to do. Consultations are by appointment only — we travel to you. You're under no obligation to proceed.",
+    body: "We talk through the occasion, your wardrobe and what you want the garment to do. We travel to you or arrange a meeting point. You're under no obligation to proceed.",
     image: "/work-consultation.jpeg",
   },
   {
@@ -136,7 +136,7 @@ const process = [
   {
     step: "04",
     title: "Delivery",
-    body: "Every order is delivered. Allow four to six weeks from the first measurement.",
+    body: "Every order is delivered. Free UK delivery on orders of £50 and over. Allow four to six weeks from the first measurement.",
     image: "/work-final-fitting.webp",
   },
 ];
@@ -157,11 +157,11 @@ const faqs = [
   },
   {
     q: "Where do fittings take place?",
-    a: "Consultations and fittings are by appointment only — we travel to you, at your home or office. We serve the United Kingdom.",
+    a: "We travel to you or arrange a meeting point. Consultations and fittings are by appointment, at your home, your office, or a meeting point. We serve the United Kingdom.",
   },
   {
     q: "Do you deliver outside London?",
-    a: "Yes. Finished garments are sent by DHL, with tracking. UK delivery is typically three to four working days, and we ship internationally.",
+    a: "Yes. Finished garments are sent by DHL, with tracking. Free UK delivery on orders of £50 and over. UK delivery is typically three to four working days, and we ship internationally.",
   },
   {
     q: "I'm not sure which service I need.",
@@ -535,8 +535,7 @@ export default function ServicesPage() {
               Start with a conversation
             </h2>
             <p className="text-cream/60 max-w-md mx-auto mb-11 leading-relaxed">
-              A conversation first, with nothing committed. Start with an occasion
-              in mind, or a suit that has never fitted properly. Book a private consultation — we travel to you.
+              A conversation first, with nothing committed. We travel to you or arrange a meeting point.
             </p>
             <Link
               href="/book"

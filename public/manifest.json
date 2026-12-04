@@ -1,7 +1,7 @@
 {
   "name": "JANKS Tailoring",
   "short_name": "JANKS",
-  "description": "Precision. Heritage. Modern Craft. Bespoke menswear, alterations, and garment construction.",
+  "description": "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -61,8 +61,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Shop Collection",
-      "short_name": "Shop",
+      "name": "Accessories",
+      "short_name": "Accessories",
       "url": "/category",
       "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
     },

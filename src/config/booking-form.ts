@@ -29,7 +29,6 @@ export const SERVICES: ServiceOption[] = [
   { id: "bespoke", name: "Bespoke Suit", price: "From £1,200", durationMinutes: 90 },
   { id: "mtm", name: "Made-to-Measure", price: "From £650", durationMinutes: 60 },
   { id: "custom-shirt", name: "Custom Shirt", price: "From £75", durationMinutes: 45 },
-  { id: "alterations", name: "Alterations", price: "From £50", durationMinutes: 30 },
 ];
 
 // ── 2. FORM FIELDS ─────────────────────────────────────────────────────────
@@ -73,7 +72,7 @@ export const FIELDS: FormField[] = [
     type: "textarea",
     required: true,
     placeholder:
-      "A wedding in June, a first bespoke suit, reworking something you already own — whatever's on your mind.",
+      "A wedding in June, a first bespoke suit — whatever is on your mind.",
     onlyForServices: ["consultation"],
   },
   {
@@ -81,7 +80,7 @@ export const FIELDS: FormField[] = [
     label: "Where would you like to meet?",
     type: "select",
     required: false,
-    options: ["At my home", "At my office", "I'll travel to you", "Not sure yet"],
+    options: ["At my home", "At my office", "Arrange a meeting point", "Not sure yet"],
   },
   {
     name: "notes",

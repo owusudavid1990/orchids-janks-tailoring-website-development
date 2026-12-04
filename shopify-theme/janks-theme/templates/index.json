@@ -21,7 +21,7 @@
           "type": "slide",
           "settings": {
             "headline": "Crafted\nfor You",
-            "subhead": "Heritage craft. Modern silhouette."
+            "subhead": "Modern craft. Precise silhouette."
           }
         }
       },
@@ -38,12 +38,12 @@
     "featured": {
       "type": "janks-featured-products",
       "settings": {
-        "eyebrow": "Shop",
+        "eyebrow": "Accessories",
         "heading": "Featured Pieces",
         "subheading": "Ties, ready to ship.",
         "collection": "neckties",
         "limit": 6,
-        "link_label": "Shop All",
+        "link_label": "View all",
         "link_url": "/collections"
       }
     },
@@ -78,9 +78,9 @@
         "tile_4": {
           "type": "tile",
           "settings": {
-            "label": "Alterations",
-            "kicker": "From consultation",
-            "url": "/pages/services"
+            "label": "Consultation",
+            "kicker": "By appointment",
+            "url": "https://jankstailoring.com/book"
           }
         }
       },
@@ -102,9 +102,9 @@
       "settings": {
         "image_alt": "Bespoke garment by JANKS Tailoring",
         "eyebrow": "Our Story",
-        "heading": "Founded on craft.\nBuilt on fit.",
-        "paragraph_1": "Founded by Kwaku Acheampong, JANKS Tailoring brings together traditional British cutting technique and a contemporary eye for silhouette.",
-        "paragraph_2": "Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. Based in the heart of London, we believe clothing should be a tool of confidence, not an afterthought.",
+        "heading": "Measured to you.\nBuilt on fit.",
+        "paragraph_1": "Kwaku Acheampong leads JANKS Tailoring, bringing together traditional British cutting technique and a contemporary eye for silhouette.",
+        "paragraph_2": "Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you or arrange a meeting point.",
         "button_label": "Meet Kwaku",
         "button_url": "/pages/about-us"
       }
@@ -170,10 +170,10 @@
         "tile_6"
       ],
       "settings": {
-        "eyebrow": "Shop",
+        "eyebrow": "Accessories",
         "heading": "Browse the Collection",
         "subheading": "Suits, shirts and trousers are made to order. Ties, cufflinks and pocket squares are ready to ship.",
-        "link_label": "Shop All",
+        "link_label": "View all",
         "link_url": "/collections"
       }
     },
@@ -211,7 +211,7 @@
         "quote_3": {
           "type": "quote",
           "settings": {
-            "quote": "JANKs is your trusted brand for quality men's clothing and accessories. Choose JANKs, choose excellence.",
+            "quote": "JANKS is your trusted brand for quality men's clothing and accessories. Choose JANKS, choose excellence.",
             "author": "Vivian Manu",
             "role": "Google Review"
           }
@@ -240,7 +240,7 @@
         "point_2": {
           "type": "point",
           "settings": {
-            "text": "15+ body measurements including posture and proportion"
+            "text": "Measurements including posture and proportion"
           }
         },
         "point_3": {
@@ -264,7 +264,7 @@
         "point_6": {
           "type": "point",
           "settings": {
-            "text": "Based in London. We travel to you for consultations across the United Kingdom"
+            "text": "London. We travel to you or arrange a meeting point."
           }
         }
       },
@@ -288,7 +288,7 @@
         "essay_1": {
           "type": "essay",
           "settings": {
-            "category": "From the Atelier",
+            "category": "The Making",
             "read_time": "5 min read",
             "title": "Behind the Pattern: Making a Bespoke Suit from Scratch",
             "excerpt": "From the first consultation and chalk marks on cloth through to the final fitting.",
@@ -371,7 +371,7 @@
         "heading_before": "Begin your",
         "heading_accent": "bespoke",
         "heading_after": "journey",
-        "subheading": "Book a private consultation — we travel to you.",
+        "subheading": "We travel to you or arrange a meeting point.",
         "button_label": "Request Consultation"
       }
     },

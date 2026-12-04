@@ -38,13 +38,13 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
-                  JANKS Tailoring was born from a singular passion: the pursuit of the perfect fit. What began as a young tailor&apos;s personal journey into the world of bespoke menswear has evolved into a private tailoring practice for individuals who understand that true elegance lies in craftsmanship, precision, and attention to detail.
+                  JANKS Tailoring is a private tailoring practice for people who want craftsmanship, precision, and attention to detail.
                 </p>
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
-                  The story of JANKS begins in Ghana, where founder Kwaku Nketiah Acheampong first discovered his passion for fashion and textiles. While studying Fashion &amp; Textiles at Kumasi Technical University, he immersed himself in the art of garment construction, pattern making, and design. This period laid the foundation for his technical expertise and ignited the entrepreneurial spirit that would soon define his career.
+                  Kwaku Nketiah Acheampong studied Fashion &amp; Textiles at Kumasi Technical University, where he learned garment construction, pattern making, and design.
                 </p>
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
-                  In 2016, Kwaku transformed his passion into a fully-fledged enterprise by establishing JANKS Tailoring, which quickly expanded from a one&#8209;person venture into a growing business overseeing a team of six staff. Clients quickly came to associate JANKS with precision, exceptional customer service, and garments that felt uniquely personal. Whether creating bespoke suits or traditional African garments, every stitch was placed with purpose, skill, and pride.
+                  JANKS Tailoring makes bespoke and made-to-measure garments. Clients associate JANKS Tailoring with precision, careful service, and garments that feel personal. Every stitch is placed with purpose, skill, and pride.
                 </p>
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
                   JANKS Tailoring earned a loyal clientele not only because of the craftsmanship, but because of Kwaku&apos;s approach. He took the time to understand each client&apos;s tastes, shape, and personality. For him, tailoring wasn&apos;t just about fabric, it was about creating confidence. Clients returned repeatedly, trusting him with their most important garments, knowing that every piece would be crafted with thoughtfulness and integrity.
@@ -64,7 +64,7 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
-                  Throughout this journey, faith in God remained the most important foundation of Kwaku&apos;s growth. Every step from his early apprenticeship days in Ghana, to building a thriving tailoring business, to moving across continents was guided by a deep belief that God&apos;s hand was shaping his path. Kwaku attributes his resilience, opportunities, creativity, and milestones to God&apos;s grace. His progress reflects not only hard work and skill, but a conviction that he is walking in the purpose God has prepared for him. Faith continues to guide where he is today and where he is destined to go.
+                  Faith in God remains central for Kwaku. He attributes his resilience, opportunities, creativity, and milestones to God&apos;s grace. Faith continues to guide his work.
                 </p>
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
                   Kwaku migrated to the United Kingdom as a refugee in 2022 and despite considerable challenges associated with rebuilding his life in a new country, he remained committed to pursuing his long&#8209;held dreams. Navigating unfamiliar systems, adapting to cultural and social differences, and overcoming setbacks that would have discouraged many, he has consistently demonstrated remarkable determination and resilience. His journey reflects not only his personal strength but also his unwavering belief in his aspirations, which continue to motivate him as he strives for a brighter and more stable future.
@@ -89,7 +89,7 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
-                  These experiences combined with his faith, determination, and unwavering commitment to excellence now shape the identity of JANKS Tailoring. The brand stands as a fusion of Ghanaian artistry, British refinement, and a relentless dedication to perfect fit. Every garment tells a story. Every measurement is taken with intention. Every detail reflects years of learning, growth and passion.
+                  These experiences, with his faith, determination, and commitment to excellence, shape JANKS Tailoring. The practice brings together Ghanaian artistry, British refinement, and a dedication to fit. Every garment tells a story. Every measurement is taken with intention. Every detail is considered.
                 </p>
                 <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm mb-6">
                   Today, JANKS Tailoring is more than a tailoring service. It is the embodiment of a journey shaped by craftsmanship, culture, and the belief that God guides every step. JANKS Tailoring continues to evolve, but its core belief remains unchanged:
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   <div className="w-14 h-14 bg-charcoal/5 dark:bg-white/5 overflow-hidden">
                     <Image
                   src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_0366-1768955864528.png?width=8000&height=8000&resize=contain"
-                  alt="Founder"
+                  alt="Kwaku Acheampong"
                   width={56}
                   height={56}
                   className="object-cover w-full h-full" />
@@ -129,7 +129,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <p className="font-cinzel text-charcoal dark:text-white text-sm">Kwaku Acheampong</p>
-                    <p className="text-charcoal/40 dark:text-white/40 text-xs">Founder & Master Tailor</p>
+                    <p className="text-charcoal/40 dark:text-white/40 text-xs">Tailor</p>
                   </div>
                 </div>
               </motion.div>

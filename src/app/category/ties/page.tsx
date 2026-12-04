@@ -10,7 +10,7 @@ export const revalidate = 3600; // refresh product data hourly
 
 export const metadata: Metadata = {
   title: "Tie Collection | JANKS Tailoring",
-  description: "Ties, ready to ship. Shop the JANKS Tailoring tie collection.",
+  description: "Ties, ready to ship, from JANKS Tailoring.",
   alternates: { canonical: "https://jankstailoring.com/category/ties" },
 };
 

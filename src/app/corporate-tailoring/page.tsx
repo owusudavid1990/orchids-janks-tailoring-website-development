@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Corporate Tailoring in London | JANKS Tailoring",
   description:
-    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650, shirts from £75. Appointment only — we travel to you. Every order is delivered.",
+    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650, shirts from £75. We travel to you or arrange a meeting point. Every order is delivered.",
   alternates: { canonical: "https://jankstailoring.com/corporate-tailoring" },
 };
 
@@ -27,11 +27,6 @@ const offerings = [
     title: "Custom shirt",
     price: "From £75",
     body: "Collar shape, cuff, placket and cloth chosen and cut to your measurements. The difference against off-the-peg is most obvious on a shirt.",
-  },
-  {
-    title: "Alterations",
-    price: "From £50",
-    body: "Sleeves shortened, waists taken in, jackets rebalanced. Show us a garment that never quite fitted — we travel to you — and we will tell you honestly whether it can be saved.",
   },
 ];
 
@@ -56,7 +51,7 @@ export default function CorporateTailoringPage() {
             Corporate Tailoring in London
           </h1>
           <p className="text-cream/70 max-w-xl leading-relaxed text-lg">
-            For the rooms where you are read before you speak. Quiet cloth, considered proportion, and a fit taken from you — not from a size chart. Consultations are by appointment only. We travel to you.
+            For the rooms where you are read before you speak. Quiet cloth, considered proportion, and a fit taken from you — not from a size chart. We travel to you or arrange a meeting point.
           </p>
         </div>
       </section>
@@ -75,7 +70,7 @@ export default function CorporateTailoringPage() {
             ))}
           </div>
           <p className="text-charcoal/50 dark:text-white/40 text-sm leading-relaxed mt-8 max-w-2xl">
-            A 70% deposit is taken before work begins, with the balance due before the garment is delivered. We take 15+ measurements, including posture and proportion. Every order is delivered. JANKS Tailoring has no shop.
+            A 70% deposit is taken before work begins, with the balance due before the garment is delivered. Measurements include posture and proportion. Every order is delivered. Free UK delivery on orders of £50 and over.
           </p>
         </div>
       </section>
@@ -84,17 +79,17 @@ export default function CorporateTailoringPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-6">Appointment only</h2>
           <p className="text-cream/70 text-sm leading-relaxed mb-6">
-            Book a private consultation — we travel to you, at home or in the office. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether four to six weeks is enough.
+            Book a private consultation. We travel to you or arrange a meeting point. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether four to six weeks is enough.
           </p>
           <p className="text-cream/50 text-sm leading-relaxed">
-            Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. This is our registered business address, not a shop. Phone +44 7565 533096. Email jankstailoring@gmail.com.
+            Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point. Phone +44 7565 533096. Email jankstailoring@gmail.com.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link
               href="/book"
               className="inline-flex items-center justify-center gap-3 bg-gold text-charcoal text-xs leading-snug px-8 py-4 hover:bg-cream transition-colors"
             >
-              Book a private consultation — we travel to you.
+              Book a private consultation. We travel to you or arrange a meeting point.
               <ArrowRight size={14} />
             </Link>
             <Link

@@ -82,13 +82,13 @@ export default function CategoryPage() {
             transition={{ duration: 0.8 }}
           >
             <span className="text-[11px] tracking-[0.2em] uppercase text-gold font-semibold">
-              Shop Collection
+              The Collection
             </span>
             <h1 className="font-cinzel text-5xl lg:text-7xl text-white mt-4 leading-[1.05] drop-shadow-lg">
               Categories
             </h1>
             <p className="text-white mt-6 max-w-lg leading-relaxed drop-shadow-md">
-              Ties, cufflinks and pocket squares are ready to ship from the official shop. Suits, shirts and trousers are made to order — we travel to you.
+              Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits, shirts and trousers are made to order. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over.
             </p>
           </motion.div>
         </div>
@@ -96,7 +96,7 @@ export default function CategoryPage() {
 
       <section className="py-24 lg:py-32 bg-cream">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="sr-only">Shop by category</h2>
+          <h2 className="sr-only">Categories</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((category, index) => {
               const soon = (category as any).comingSoon;
@@ -114,7 +114,7 @@ export default function CategoryPage() {
                     {!soon && (
                       <Link
                         href={category.shopifyLink}
-                        aria-label={`Shop ${category.title}`}
+                        aria-label={`View ${category.title}`}
                         className="absolute inset-0 z-20"
                       />
                     )}

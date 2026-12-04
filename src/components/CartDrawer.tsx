@@ -10,10 +10,10 @@ import { useCart, CartItem } from "@/lib/cart-context";
 const ALL_SUGGESTIONS = [
   {
     id: "sug-tie",
-    name: "Silk Neck Tie",
-    subtitle: "Complete the look",
+    name: "Polyester Blend Neck Tie",
+    subtitle: "70% polyester / 30% silk",
     price: 0,
-    priceLabel: "Shop Collection",
+    priceLabel: "View the collection",
     image: "/necktie-collection.webp",
     href: "/category/ties",
     tags: ["suit", "shirt"],
@@ -23,7 +23,7 @@ const ALL_SUGGESTIONS = [
     name: "Sterling Cufflinks",
     subtitle: "Refined finishing touch",
     price: 0,
-    priceLabel: "Shop Collection",
+    priceLabel: "View the collection",
     image: "/cufflink-collection.webp",
     href: "/category/cufflinks",
     tags: ["shirt", "suit"],
@@ -33,7 +33,7 @@ const ALL_SUGGESTIONS = [
     name: "Pocket Square",
     subtitle: "The final flourish",
     price: 0,
-    priceLabel: "Shop Collection",
+    priceLabel: "View the collection",
     image: "/pocket-square-collection.webp",
     href: "/category/pocket-squares",
     tags: ["suit", "tie"],
@@ -145,7 +145,7 @@ export function CartDrawer() {
                     onClick={closeCart}
                     className="px-6 py-3 text-[10px] tracking-[0.2em] uppercase bg-charcoal dark:bg-white text-cream dark:text-charcoal hover:bg-gold hover:text-charcoal transition-all duration-300"
                   >
-                    Shop Now
+                    Browse accessories
                   </Link>
                 </div>
               ) : (
@@ -297,7 +297,7 @@ export function CartDrawer() {
                     onClick={closeCart}
                     className="w-full py-3 text-[10px] tracking-[0.2em] uppercase text-charcoal/70 dark:text-white/70 hover:text-charcoal dark:hover:text-white transition-colors"
                   >
-                    Continue Shopping
+                    Continue browsing
                   </button>
                 </div>
             )}

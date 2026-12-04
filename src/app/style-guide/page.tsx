@@ -28,7 +28,7 @@ const essays = [
       "From the first consultation and chalk marks on cloth through to the final fitting. This is what bespoke really means.",
     image: "/suits-collection.webp",
     // Was "Atelier Vlog" — it's a written essay, and "vlog" implies video
-    category: "From the Atelier",
+    category: "The Making",
     readTime: "5 min read",
   },
   {

@@ -118,7 +118,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
             </div>
             <div>
               <p className="font-cinzel text-sm text-charcoal">{article.author}</p>
-              <p className="text-charcoal/40 text-xs mt-0.5">Founder, JANKS Tailoring</p>
+              <p className="text-charcoal/40 text-xs mt-0.5">JANKS Tailoring</p>
             </div>
             <div className="ml-auto">
               <Link

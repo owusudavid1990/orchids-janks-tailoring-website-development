@@ -10,7 +10,7 @@ export const revalidate = 3600; // refresh product data hourly
 
 export const metadata: Metadata = {
   title: "Pocket Square Collection | JANKS Tailoring",
-  description: "Pocket squares, ready to ship. Shop the JANKS Tailoring pocket square collection.",
+  description: "Pocket squares, ready to ship, from JANKS Tailoring.",
   alternates: { canonical: "https://jankstailoring.com/category/pocket-squares" },
 };
 

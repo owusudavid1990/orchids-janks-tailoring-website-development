@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const plainDescription = product.descriptionHtml
     ? product.descriptionHtml.replace(/<[^>]*>/g, "").slice(0, 160)
-    : `Shop ${product.title} at JANKS Tailoring. Ready-to-wear accessories, delivered to you.`;
+    : `${product.title} by JANKS Tailoring. Ready-to-wear accessories, delivered to you.`;
 
   return {
     title: `${product.title} | JANKS Tailoring`,
@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: Props) {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: "https://jankstailoring.com/" },
-              { "@type": "ListItem", position: 2, name: "Shop", item: "https://jankstailoring.com/category" },
+              { "@type": "ListItem", position: 2, name: "Accessories", item: "https://jankstailoring.com/category" },
               {
                 "@type": "ListItem",
                 position: 3,
@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: Props) {
             className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors"
           >
             <ChevronLeft size={12} />
-            Back to Shop
+            Back to accessories
           </Link>
         </div>
 

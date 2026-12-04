@@ -24,7 +24,7 @@ export const articles: Article[] = [
   {
     slug: "behind-the-pattern-bespoke-suit",
     title: "Behind the Pattern: Making a Bespoke Suit from Scratch",
-    category: "From the Atelier",
+    category: "The Making",
     readTime: "5 min read",
     author: "Kwaku Acheampong",
     date: "April 2025",
@@ -170,7 +170,7 @@ export const articles: Article[] = [
       },
       {
         heading: "The Great British Pairings",
-        body: `Some colour combinations have earned their place in the menswear canon through decades of proven elegance:\n\n**Navy and Brown** — the single most sophisticated pairing in men's tailoring. A navy suit with tan or chocolate brown shoes and belt. The contrast is warm, the tones harmonise, and the combination reads as both formal and approachable.\n\n**Charcoal and Burgundy** — winter dressing at its most assured. A charcoal flannel suit with a deep burgundy tie and white shirt. The cold grey of the charcoal is warmed by the burgundy without being overwhelmed by it.\n\n**Tan and Forest Green** — a countryside pairing that works equally well in the city. A tan suit or blazer with a forest green knit tie and brown suede shoes. Earthy, textured, and quietly confident.\n\n**Mid-Grey and Camel** — clean and contemporary. A mid-grey suit with a camel overcoat draped over the shoulders. The two neutrals create depth without colour conflict.`,
+        body: `Some colour combinations have earned their place in the menswear canon through long use and proven elegance:\n\n**Navy and Brown** — the single most sophisticated pairing in men's tailoring. A navy suit with tan or chocolate brown shoes and belt. The contrast is warm, the tones harmonise, and the combination reads as both formal and approachable.\n\n**Charcoal and Burgundy** — winter dressing at its most assured. A charcoal flannel suit with a deep burgundy tie and white shirt. The cold grey of the charcoal is warmed by the burgundy without being overwhelmed by it.\n\n**Tan and Forest Green** — a countryside pairing that works equally well in the city. A tan suit or blazer with a forest green knit tie and brown suede shoes. Earthy, textured, and quietly confident.\n\n**Mid-Grey and Camel** — clean and contemporary. A mid-grey suit with a camel overcoat draped over the shoulders. The two neutrals create depth without colour conflict.`,
       },
       {
         heading: "Pattern and Colour Together",

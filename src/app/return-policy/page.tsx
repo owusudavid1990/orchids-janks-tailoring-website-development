@@ -11,7 +11,7 @@ const sections = [
     id: "bespoke",
     icon: Scissors,
     title: "Bespoke & Made-to-Measure Garments",
-    content: `Because every bespoke suit, bespoke shirt, made-to-measure garment, and alteration is cut and constructed specifically for you, these are **non-refundable once cutting has started**. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
+    content: `Because every bespoke suit, bespoke shirt, and made-to-measure garment is cut and constructed specifically for you, these are **non-refundable once cutting has started**. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
 
 A **70% deposit** is required before work begins on your garment, with the remaining balance due before your garment is delivered to you.`,
   },
@@ -19,7 +19,7 @@ A **70% deposit** is required before work begins on your garment, with the remai
     id: "accessories",
     icon: PackageCheck,
     title: "Ready-to-Wear Accessories",
-    content: `This covers ties, pocket squares, cufflinks, and other items purchased through our online shop.
+    content: `This covers ties, pocket squares, cufflinks, and other items purchased at shop.jankstailoring.com.
 
 Ready-to-wear accessory returns are accepted within **30 days from delivery** if the item is unused, unworn, with tags and in original packaging. Proof of purchase is required. You are responsible for return shipping costs. Returned items are examined for wear and damage before an exchange or refund is approved. There is no in-person drop-off or collection.`,
   },
@@ -68,7 +68,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,
@@ -93,7 +93,7 @@ export default function ReturnPolicyPage() {
               Return & Refund Policy
             </h1>
             <p className="text-cream/50 text-sm leading-relaxed max-w-2xl">
-              How returns, exchanges, and refunds work for bespoke garments and shop accessories.
+              How returns, exchanges, and refunds work for bespoke garments and accessories.
             </p>
             <p className="text-cream/30 text-xs mt-6 tracking-wide">
               Last updated: 19 November 2026
