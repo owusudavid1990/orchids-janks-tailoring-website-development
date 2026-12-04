@@ -13,7 +13,7 @@ const sections = [
     title: "Bespoke & Made-to-Measure Garments",
     content: `Construction typically takes **4–6 weeks**. Once your garment is complete, it is **delivered to you**. We do not offer collection in person.
 
-Private fittings are by appointment only — we travel to you, at your home or office.`,
+Private fittings are by appointment only. We travel to you or arrange a meeting point.`,
   },
   {
     id: "accessories",
@@ -21,8 +21,15 @@ Private fittings are by appointment only — we travel to you, at your home or o
     title: "Ready-to-Wear Accessories",
     content: `Orders are processed once full payment is received, and are typically dispatched within **1–2 working days**. We ship via **DHL**, with tracking provided on every order. Every accessory order is delivered. There is no collection option.
 
-**Within London** — from £6 (may vary based on your specific location)
-**Elsewhere in the UK and internationally** — shipping is available; cost is calculated at checkout based on your delivery address`,
+**Shipping costs:**
+
+**United Kingdom** — £5.99 standard delivery. Free UK delivery on orders of £50 and over. Delivery in 3–4 working days.
+
+**European Union** — £14.99.
+
+**Rest of the world (selected countries)** — £23.99.
+
+The exact cost is shown at checkout before you pay.`,
   },
   {
     id: "delivery-times",
@@ -65,7 +72,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+This is our registered business address, not a shop. Consultations are by appointment only. We travel to you or arrange a meeting point. Every order is delivered.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,
@@ -90,10 +97,10 @@ export default function ShippingPolicyPage() {
               Shipping Policy
             </h1>
             <p className="text-cream/50 text-sm leading-relaxed max-w-2xl">
-              How we deliver bespoke garments and shop accessories, and what to expect along the way.
+              Shipping is delivery only. We do not offer collection in person.
             </p>
             <p className="text-cream/30 text-xs mt-6 tracking-wide">
-              Last updated: 19 November 2026
+              Last updated: 4 December 2026
             </p>
           </motion.div>
         </div>
