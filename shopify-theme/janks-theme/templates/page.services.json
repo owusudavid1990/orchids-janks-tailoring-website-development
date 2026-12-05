@@ -64,9 +64,9 @@
           "type": "offering",
           "settings": {
             "name": "Custom Shirt",
-            "price": "From £75",
-            "meta": "Collar, cuff and cloth to your specification",
-            "description": "Collar shape, cuff, placket and cloth chosen and cut to your measurements. Worth doing in pairs — the difference against off-the-peg is most obvious on a shirt."
+            "price": "£85, as an add-on to your suit",
+            "meta": "With a Bespoke or Made-to-Measure suit",
+            "description": "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order."
           }
         },
         "offering_8": {

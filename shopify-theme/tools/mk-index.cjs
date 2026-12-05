@@ -16,7 +16,7 @@ S.hero = { type: 'janks-hero', ...blocks('slide', [
 S.featured = { type: 'janks-featured-products', settings: { eyebrow: 'Shop', heading: 'Featured Pieces', subheading: 'Handcrafted silk ties, ready to ship.', collection: 'neckties', limit: 6, link_label: 'Shop All', link_url: '/collections' } };
 S.services = { type: 'janks-services-mosaic', ...blocks('tile', [
   { label: 'Bespoke Suit', kicker: 'From consultation', description: 'Fully cut and crafted from scratch to your unique measurements and style.', url: '/pages/services' },
-  { label: 'Custom Shirt', kicker: 'From £75', url: BOOK },
+  { label: 'Custom Shirt', kicker: '£85, as an add-on to your suit', url: BOOK },
   { label: 'Made-to-Measure', kicker: 'From £650', url: '/pages/services' },
   { label: 'Alterations', kicker: 'From consultation', url: '/pages/services' }]),
   settings: { eyebrow: 'Services', heading: 'What We Create', link_label: 'All Services', link_url: '/pages/services' } };

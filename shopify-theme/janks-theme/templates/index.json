@@ -63,7 +63,8 @@
           "type": "tile",
           "settings": {
             "label": "Custom Shirt",
-            "kicker": "From £75",
+            "kicker": "£85, as an add-on to your suit",
+            "description": "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order.",
             "url": "https://jankstailoring.com/book"
           }
         },
@@ -172,7 +173,7 @@
       "settings": {
         "eyebrow": "Accessories",
         "heading": "Browse the Collection",
-        "subheading": "Suits, shirts and trousers are made to order. Ties, cufflinks and pocket squares are ready to ship.",
+        "subheading": "Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks and pocket squares are ready to ship.",
         "link_label": "View all",
         "link_url": "/collections"
       }

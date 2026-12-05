@@ -97,10 +97,10 @@ const offerings = [
   },
   {
     name: "Custom Shirt",
-    price: "From £75",
-    meta: "Collar, cuff and cloth to your specification",
+    price: "£85, as an add-on to your suit",
+    meta: "With a Bespoke or Made-to-Measure suit",
     description:
-      "Collar shape, cuff, placket and cloth chosen and cut to your measurements. Worth doing in pairs — the difference against off-the-peg is most obvious on a shirt.",
+      "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order.",
     href: "/book",
   },
   {
@@ -388,7 +388,7 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="flex md:flex-col items-center md:items-end justify-between md:justify-center gap-4 shrink-0">
-                  <span className="font-cinzel text-xl lg:text-2xl text-gold whitespace-nowrap">
+                  <span className="font-cinzel text-xl lg:text-2xl text-gold md:text-right md:max-w-xs">
                     {o.price}
                   </span>
                   <Link

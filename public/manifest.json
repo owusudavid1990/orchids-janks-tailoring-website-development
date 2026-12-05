@@ -1,7 +1,7 @@
 {
   "name": "JANKS Tailoring",
   "short_name": "JANKS",
-  "description": "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.",
+  "description": "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

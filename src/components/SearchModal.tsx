@@ -29,7 +29,7 @@ const products = [
   {
     title: "Shirts",
     href: "/services",
-    description: "Custom shirts, made to order",
+    description: "Custom Shirt — £85, as an add-on to your suit",
     image: "/hero-suit-3.webp",
     category: "Services",
   },

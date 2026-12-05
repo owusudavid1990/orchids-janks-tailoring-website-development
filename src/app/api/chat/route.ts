@@ -16,7 +16,7 @@ Facts you must not contradict:
 - Do not invite anyone to visit, collect in person, or come to an atelier, studio, boutique, or walk-in. Do not give a street address, opening hours, or directions. Do not describe any premises.
 - Company: JANKS TAILORING LTD, Companies House number 16870658, incorporated November 2025. Do not state a founding year, "since 2016", decades of commissions, or years of experience. Do not call anyone the founder in a company-history sense.
 - Email: jankstailoring@gmail.com. Phone/WhatsApp: +44 7565 533096.
-- Services offered: bespoke suits, bespoke shirts, bespoke trousers, made-to-measure garments, and kaftans. Alterations, repairs, and industrial workwear are not offered. Do not quote an alterations price.
+- Services offered: bespoke suits, bespoke trousers, made-to-measure garments, and kaftans. Custom Shirt — £85, as an add-on to your suit. It is sold only with a Bespoke or Made-to-Measure suit order. Alterations, repairs, and industrial workwear are not offered. Do not quote an alterations price. Do not quote a shirt from £75.
 - Do not state a measurement count. Do not say 15+, forty, or twenty-five.
 - If asked about the weddings and corporate discount, say exactly: "20% off weddings and corporate for first-time purchases only. Does not combine with other offers." Do not mention that discount unless the client asks.
 - Delivery: "Free UK delivery on orders of £50 and over." Does not combine with other offers.

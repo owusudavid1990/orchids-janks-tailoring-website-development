@@ -37,10 +37,10 @@ const services = [
   },
   {
     label: "Custom Shirt",
-    desc: "A shirt built around your collar, chest, sleeve and posture — not a size chart.",
+    desc: "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order.",
     image: "/hero-suit-1.webp",
     href: "/book",
-    price: "From £75",
+    price: "£85, as an add-on to your suit",
   },
   {
     label: "Made-to-Measure",
@@ -413,7 +413,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
             <div>
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Browse the Collection</h2>
-              <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits, shirts and trousers are made to order. Ties, cufflinks and pocket squares are ready to ship.</p>
+              <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks and pocket squares are ready to ship.</p>
             </div>
             <Link
               href="/category"
@@ -801,7 +801,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
                     className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream/40 text-sm focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer">
                     <option value="" className="bg-charcoal">Select service</option>
                     <option value="Bespoke Suit" className="bg-charcoal text-cream">Bespoke Suit</option>
-                    <option value="Custom Shirt" className="bg-charcoal text-cream">Custom Shirt</option>
+                    <option value="Custom Shirt" className="bg-charcoal text-cream">Custom Shirt — £85, as an add-on to your suit</option>
                     <option value="Made-to-Measure" className="bg-charcoal text-cream">Made-to-Measure</option>
                   </select>
                   <textarea rows={2} placeholder="Tell us about your vision..." value={consultForm.message}
