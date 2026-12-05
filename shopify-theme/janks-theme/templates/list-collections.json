@@ -15,7 +15,7 @@
           "type": "tile",
           "settings": {
             "title": "Shirts",
-            "description": "Custom shirts, made to order",
+            "description": "Custom Shirt — £85, as an add-on to your suit",
             "url": "https://jankstailoring.com/services"
           }
         },
@@ -63,7 +63,7 @@
       "settings": {
         "eyebrow": "Shop Collection",
         "heading": "Categories",
-        "text": "Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits, shirts and trousers are made to order. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over."
+        "text": "Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over."
       }
     }
   },

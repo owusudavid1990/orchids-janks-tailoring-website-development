@@ -28,7 +28,7 @@ export const SERVICES: ServiceOption[] = [
   { id: "consultation", name: "Consultation", price: "By appointment", durationMinutes: 30 },
   { id: "bespoke", name: "Bespoke Suit", price: "From £1,200", durationMinutes: 90 },
   { id: "mtm", name: "Made-to-Measure", price: "From £650", durationMinutes: 60 },
-  { id: "custom-shirt", name: "Custom Shirt", price: "From £75", durationMinutes: 45 },
+  { id: "custom-shirt", name: "Custom Shirt", price: "£85, as an add-on to your suit", durationMinutes: 45 },
 ];
 
 // ── 2. FORM FIELDS ─────────────────────────────────────────────────────────

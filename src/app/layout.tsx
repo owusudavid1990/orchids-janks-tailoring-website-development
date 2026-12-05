@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-const SITE_DESCRIPTION = "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.";
+const SITE_DESCRIPTION = "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.";
 const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "JANKS Tailoring — bespoke menswear, London" };
 
 export const metadata: Metadata = {
@@ -116,7 +116,7 @@ const BUSINESS_JSON_LD = {
   "image": "https://jankstailoring.com/og-image.jpg",
   "telephone": "+447565533096",
   "email": "jankstailoring@gmail.com",
-  "description": "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments, custom shirts and kaftans. We travel to you or arrange a meeting point. Every order is delivered.",
+  "description": "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments and kaftans. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Every order is delivered.",
   "address": {
     "@type": "PostalAddress",
     "name": "Registered office",

@@ -19,7 +19,7 @@ const categories = [
   },
   {
     title: "Shirts",
-    description: "Custom shirts, made to order",
+    description: "Custom Shirt — £85, as an add-on to your suit",
     image: "/hero-suit-3.webp",
     hoverImage: "/hero-suit-4.jpeg",
     shopifyLink: "/services",
@@ -88,7 +88,7 @@ export default function CategoryPage() {
               Categories
             </h1>
             <p className="text-white mt-6 max-w-lg leading-relaxed drop-shadow-md">
-              Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits, shirts and trousers are made to order. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over.
+              Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over.
             </p>
           </motion.div>
         </div>

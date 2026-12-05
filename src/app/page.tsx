@@ -9,14 +9,14 @@ import HomeClient from "./HomeClient";
 export const metadata: Metadata = {
   title: { absolute: "JANKS Tailoring | Bespoke Menswear & Garment Construction" },
   description:
-    "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.",
+    "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
   alternates: { canonical: "https://jankstailoring.com" },
   openGraph: {
     type: "website",
     siteName: "JANKS Tailoring",
     title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
     description:
-      "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.",
+      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
     url: "https://jankstailoring.com",
     images: [
       {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
     description:
-      "Bespoke suits, made-to-measure tailoring and custom shirts in London. We travel to you or arrange a meeting point.",
+      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
     images: ["/og-image.jpg"],
   },
 };

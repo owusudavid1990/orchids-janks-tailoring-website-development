@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Corporate Tailoring in London | JANKS Tailoring",
   description:
-    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650, shirts from £75. We travel to you or arrange a meeting point. Every order is delivered.",
+    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Every order is delivered.",
   alternates: { canonical: "https://jankstailoring.com/corporate-tailoring" },
 };
 
@@ -24,9 +24,9 @@ const offerings = [
     body: "An existing block adjusted to your measurements. Much of the character of bespoke, at a lower cost and with fewer fittings. Allow four to six weeks.",
   },
   {
-    title: "Custom shirt",
-    price: "From £75",
-    body: "Collar shape, cuff, placket and cloth chosen and cut to your measurements. The difference against off-the-peg is most obvious on a shirt.",
+    title: "Custom Shirt",
+    price: "£85, as an add-on to your suit",
+    body: "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function CorporateTailoringPage() {
                   <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal dark:text-white mb-3">{item.title}</h2>
                   <p className="text-charcoal/70 dark:text-white/60 text-sm leading-relaxed">{item.body}</p>
                 </div>
-                <p className="font-cinzel text-xl text-gold whitespace-nowrap">{item.price}</p>
+                <p className="font-cinzel text-xl text-gold md:text-right md:max-w-xs">{item.price}</p>
               </div>
             ))}
           </div>

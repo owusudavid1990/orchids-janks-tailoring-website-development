@@ -24,9 +24,9 @@ const approaches = [
     body: "An existing block adjusted to each person's measurements, so a party can dress in the same cloth without one pattern standing in for everyone. Allow four to six weeks.",
   },
   {
-    title: "The shirt",
-    price: "Custom shirts from £75",
-    body: "Collar, cuff, placket and cloth cut to the wearer's measurements. Worth doing with the suit — the difference against off-the-peg is most obvious on a shirt.",
+    title: "Custom Shirt",
+    price: "£85, as an add-on to your suit",
+    body: "Custom Shirt — £85, as an add-on to your suit. Available only with a Bespoke or Made-to-Measure suit order.",
   },
 ];
 
