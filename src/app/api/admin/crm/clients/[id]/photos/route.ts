@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { getClient, uploadPhoto, deletePhoto } from "@/lib/crm-store";
+import { getClient } from "@/lib/crm-store";
+import { addClientPhoto, removeClientPhoto } from "@/lib/crm/repository";
+import type { PhotoKind } from "@/lib/crm/logic";
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -21,7 +23,9 @@ export async function POST(req: NextRequest, { params }: Params) {
 
   const body = await req.json().catch(() => null);
   const dataUrl = typeof body?.dataUrl === "string" ? body.dataUrl : "";
-  const caption = typeof body?.caption === "string" ? body.caption.trim() : undefined;
+  const caption = typeof body?.caption === "string" ? body.caption.trim() : "";
+  const kind: PhotoKind = ["front", "side", "back", "design", "other"].includes(body?.kind) ? body.kind : "other";
+  const orderId = typeof body?.orderId === "string" ? body.orderId : null;
 
   const match = dataUrl.match(/^data:(image\/(png|jpe?g|webp));base64,(.+)$/);
   if (!match) {
@@ -37,7 +41,7 @@ export async function POST(req: NextRequest, { params }: Params) {
   const extension = subtype === "jpeg" ? "jpg" : subtype;
 
   try {
-    const photo = await uploadPhoto(id, buffer, mimeType, extension, caption);
+    const photo = await addClientPhoto(id, buffer, mimeType, extension, { kind, orderId, caption });
     return NextResponse.json({ photo });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });
@@ -53,7 +57,7 @@ export async function DELETE(req: NextRequest, { params }: Params) {
   if (!photoId) return NextResponse.json({ error: "Missing photoId" }, { status: 400 });
 
   try {
-    await deletePhoto(id, photoId);
+    await removeClientPhoto(id, photoId);
     return NextResponse.json({ success: true });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });
