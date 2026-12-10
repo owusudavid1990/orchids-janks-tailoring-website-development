@@ -66,6 +66,17 @@ describe("JANKS illustrations cover every order-page picture", () => {
     assert.deepEqual(orphans, []);
   });
 
+  it("keeps a plain-English note for every drawing", () => {
+    const captions = manifest.captions as Record<string, string>;
+    const files = [
+      ...Object.values(manifest.options as Record<string, string>),
+      ...Object.values(manifest.measurements as Record<string, string>),
+      ...Object.values(manifest.galleries as Record<string, string>),
+    ];
+    const missing = files.filter((file) => !captions[file] || captions[file].trim().length < 12);
+    assert.deepEqual(missing, []);
+  });
+
   it("does not point the order pages at factory drawings", () => {
     const files = [
       "src/components/admin/crm/OrderEditor.tsx",

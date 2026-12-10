@@ -7,8 +7,8 @@ import { Navigation } from "@/components/Navigation";
 import { Avatar, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { resizeImageFile } from "@/lib/resize-image";
-import { bodyFields, catalogueImageUrl, measurementIllustration } from "@/lib/crm/catalogue";
-import { OptionCards } from "@/components/admin/crm/pieces";
+import { bodyFields, catalogueImageUrl, illustrationNote, measurementIllustration } from "@/lib/crm/catalogue";
+import { Lightbox, OptionCards } from "@/components/admin/crm/pieces";
 import {
   bellyWarning,
   formatMoney,
@@ -251,18 +251,24 @@ function Shape({ doc, setDoc }: { doc: CrmDocument; setDoc: (doc: CrmDocument) =
 }
 
 function Measure({ doc, setDoc }: { doc: CrmDocument; setDoc: (doc: CrmDocument) => void }) {
+  const [zoom, setZoom] = useState<{ src: string; label: string; note: string | null } | null>(null);
   const blocks = Object.entries(doc.measurements);
   if (blocks.length === 0) return <EmptyState title="No measurements yet" body="Measurements are taken on an order and copied here from the latest session once an order is saved." />;
   return (
     <div className="space-y-8">
+      {zoom ? <Lightbox src={zoom.src} label={zoom.label} description={zoom.note} onClose={() => setZoom(null)} /> : null}
       {blocks.map(([group, block]) => (
         <div key={group}>
           <h2 className="mb-3 font-cinzel text-xl capitalize">{group}</h2>
           {block.points.map((point) => {
             const figure = measurementIllustration(group, point.part);
             return (
-            <div key={point.part} className="mt-2 grid grid-cols-[4.5rem_1fr_auto_auto] items-center gap-3 text-sm">
-              {figure ? <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-20 w-full bg-[#FAF9F7] object-contain" /> : <span />}
+            <div key={point.part} className="mt-2 grid grid-cols-[6.5rem_1fr_auto_auto] items-center gap-3 text-sm">
+              {figure ? (
+                <button type="button" className="bg-[#FAF9F7]" onClick={() => setZoom({ src: catalogueImageUrl(figure), label: point.part, note: illustrationNote(figure) })}>
+                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-28 w-full object-contain" />
+                </button>
+              ) : <span />}
               <span className="text-white/80">{point.part}</span>
               <span className="text-white/50">Body {point.body ?? "—"}</span>
               <span className="text-white/50">Finished {point.finished ?? "—"}</span>

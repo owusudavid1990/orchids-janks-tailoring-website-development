@@ -7,6 +7,7 @@ import {
   bodyFields,
   catalogueImageUrl,
   galleries,
+  illustrationNote,
   measurementIllustration,
   galleryLabel,
   garmentFields,
@@ -26,7 +27,7 @@ import {
   type OrderStatus,
   type PhotoMeta,
 } from "@/lib/crm/logic";
-import { FieldLabel, GhostButton, GoldButton, inputClass, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
+import { FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
 
 interface Photo {
   id: string;
@@ -299,8 +300,8 @@ function CoatGallery({ order, onChange }: { order: Order; onChange: (order: Orde
   );
 }
 
-function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: { label: string; image: string }[]; selected?: string; onPick: (label: string) => void }) {
-  const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
+function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: { label: string; image: string; note?: string | null }[]; selected?: string; onPick: (label: string) => void }) {
+  const [zoom, setZoom] = useState<{ src: string; label: string; note?: string | null } | null>(null);
   return (
     <div>
       <p className="mb-3 text-[11px] tracking-[0.14em] uppercase text-white/50">{title}</p>
@@ -312,23 +313,20 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
             <button type="button" key={item.image} role="radio" aria-checked={on} onClick={() => onPick(label)} className={`border p-2 text-left ${on ? "border-[#C9A962] bg-[#C9A962]/10" : "border-white/10"}`}>
               <span className="relative block aspect-[3/4] bg-[#FAF9F7]">
                 <img src={catalogueImageUrl(item.image)} alt={`${label} illustration`} className="h-full w-full object-contain" />
-                <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label }); }}>Zoom</span>
+                <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label, note: item.note }); }}>Zoom</span>
               </span>
               <span className="mt-2 block text-xs tracking-[0.12em] uppercase">{label}</span>
             </button>
           );
         })}
       </div>
-      {zoom ? (
-        <button type="button" className="fixed inset-0 z-[80] grid place-items-center bg-black/90 p-6" onClick={() => setZoom(null)}>
-          <img src={zoom.src} alt={zoom.label} className="max-h-[85vh] max-w-full bg-[#f6f1e7] object-contain" />
-        </button>
-      ) : null}
+      {zoom ? <Lightbox src={zoom.src} label={zoom.label} description={zoom.note} onClose={() => setZoom(null)} /> : null}
     </div>
   );
 }
 
 function Measurements({ order, onChange }: { order: Order; onChange: (order: Order) => void }) {
+  const [zoom, setZoom] = useState<{ src: string; label: string; note: string | null } | null>(null);
   const setPoint = (group: string, part: string, key: "body" | "finished", raw: string) => {
     const block = order.measurements[group];
     if (!block) return;
@@ -337,6 +335,7 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
   };
   return (
     <div className="space-y-8">
+      {zoom ? <Lightbox src={zoom.src} label={zoom.label} description={zoom.note} onClose={() => setZoom(null)} /> : null}
       {Object.entries(order.measurements).map(([group, block]) => (
         <div key={group}>
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -349,8 +348,12 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
           {block.points.map((point) => {
             const figure = measurementIllustration(group, point.part);
             return (
-            <div key={point.part} className="grid grid-cols-[4.5rem_1fr] items-center gap-3 border border-white/10 p-2 sm:grid-cols-[5.5rem_1.2fr_1fr_1fr]">
-              {figure ? <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-24 w-full bg-[#FAF9F7] object-contain" /> : <span />}
+            <div key={point.part} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 border border-white/10 p-2 sm:grid-cols-[7.5rem_1.2fr_1fr_1fr]">
+              {figure ? (
+                <button type="button" className="relative block bg-[#FAF9F7]" onClick={() => setZoom({ src: catalogueImageUrl(figure), label: point.part, note: illustrationNote(figure) })}>
+                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-32 w-full object-contain" />
+                </button>
+              ) : <span />}
               <span className="text-sm text-white/85">{point.part}</span>
               <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Body</span><input inputMode="decimal" className={inputClass} value={point.body ?? ""} onChange={(e) => setPoint(group, point.part, "body", e.target.value)} /></label>
               <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Finished</span><input inputMode="decimal" className={inputClass} value={point.finished ?? ""} onChange={(e) => setPoint(group, point.part, "finished", e.target.value)} /></label>

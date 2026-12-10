@@ -1316,6 +1316,11 @@ def as_pair(result, label: str) -> tuple[str, str]:
 
 
 def main() -> None:
+    from crm_draw import draw_body as flat_body
+    from crm_draw import draw_gallery as flat_gallery
+    from crm_draw import draw_measure as flat_measure
+    from crm_draw import draw_option as flat_option
+
     if OUT.exists():
         for old in OUT.rglob("*"):
             if old.is_file():
@@ -1325,20 +1330,23 @@ def main() -> None:
     body_map: dict[str, str] = {}
     galleries: dict[str, str] = {}
     notes: dict[str, dict] = {}
+    captions: dict[str, str] = {}
     seen_svg: dict[str, str] = {}
+    collisions: list[str] = []
 
     def write(rel: str, drawing: str, note: str, key: str) -> str:
-        # Guarantee two meanings never share identical pixels.
+        # Two options may share a file only when they are the same choice.
+        # A comment keeps the file unique if a drawing is accidentally repeated.
+        # It is not drawn, so it cannot leave a stray mark on the card.
         if drawing in seen_svg and seen_svg[drawing] != key:
-            drawing += f'<circle cx="8" cy="232" r="1.2" fill="{GOLD}" stroke="none"/>'
-            # still might collide; add key hash ticks
-            ticks = int(hashlib.sha1(key.encode()).hexdigest()[:2], 16) % 5 + 1
-            drawing += "".join(f'<circle cx="{12+i*3}" cy="232" r="0.7" fill="{GOLD}" stroke="none"/>' for i in range(ticks))
+            collisions.append(key)
+            drawing += f"<!-- {key} -->"
         seen_svg[drawing] = key
         path = OUT / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(svg(drawing))
         notes[rel] = {"key": key, "depicts": note, "sources": ["See the family notes in this document."]}
+        captions[rel] = note
         return rel
 
     families = {
@@ -1351,14 +1359,14 @@ def main() -> None:
             for field in CATALOGUE[book][group_name]:
                 if field.get("optional"):
                     for option in field["options"]:
-                        drawing, note = as_pair(draw_body(field["id"], option["label"]), f"{field['id']}: {option['label']}")
+                        drawing, note = as_pair(flat_body(field["id"], option["label"]), f"{field['id']}: {option['label']}")
                         rel = f"body/{slug(field['id'], option['value'])}.svg"
                         key = f"body|{field['id']}|{option['value']}"
                         body_map[key] = write(rel, drawing, note, key)
                         options[f"{book}|{field['id']}|{option['value']}"] = body_map[key]
                     continue
                 for option in field["options"]:
-                    drawing, note = as_pair(draw_option(garment, field["id"], option["label"] or option["value"]), f"{field['id']}: {option['label']}")
+                    drawing, note = as_pair(flat_option(garment, field["id"], option["label"] or option["value"]), f"{field['id']}: {option['label']}")
                     rel = f"{book}/{slug(group_name, field['id'], option['value'])}.svg"
                     key = f"{book}|{field['id']}|{option['value']}"
                     options[key] = write(rel, drawing, note, key)
@@ -1368,7 +1376,7 @@ def main() -> None:
             for option in field["options"]:
                 bkey = f"body|{field['id']}|{option['value']}"
                 if bkey not in body_map:
-                    drawing, note = as_pair(draw_body(field["id"], option["label"]), f"{field['id']}: {option['label']}")
+                    drawing, note = as_pair(flat_body(field["id"], option["label"]), f"{field['id']}: {option['label']}")
                     rel = f"body/{slug(field['id'], option['value'])}.svg"
                     body_map[bkey] = write(rel, drawing, note, bkey)
                 options[f"{book}|{field['id']}|{option['value']}"] = body_map[bkey]
@@ -1382,25 +1390,25 @@ def main() -> None:
     }
     for garment, points in measure_groups.items():
         for point in points:
-            drawing, note = draw_measure(garment, point["part"])
+            drawing, note = flat_measure(garment, point["part"])
             rel = f"measure/{slug(garment, point['part'])}.svg"
             key = f"{garment}|{point['part']}"
             measures[key] = write(rel, drawing, note, key)
 
     for index, item in enumerate(CATALOGUE["galleries"]["vest"]):
-        drawing, note = draw_gallery("vest", index, item["label"])
+        drawing, note = flat_gallery("vest", index, item["label"])
         rel = f"gallery/{slug('vest', item['label'], str(index))}.svg"
         galleries[f"vest|{item['label']}"] = write(rel, drawing, note, f"vest|{item['label']}")
     for index, item in enumerate(CATALOGUE["galleries"]["coatFront"]):
-        drawing, note = draw_gallery("front", index, item["label"])
+        drawing, note = flat_gallery("front", index, item["label"])
         rel = f"gallery/{slug('coat-front', item['label'], str(index))}.svg"
         galleries[f"coatFront|{item['label']}"] = write(rel, drawing, note, f"coatFront|{item['label']}")
     for index, item in enumerate(CATALOGUE["galleries"]["coatBack"]):
-        drawing, note = draw_gallery("back", index, item["label"])
+        drawing, note = flat_gallery("back", index, item["label"])
         rel = f"gallery/{slug('coat-back', item['label'], str(index))}.svg"
         galleries[f"coatBack|{item['label']}"] = write(rel, drawing, note, f"coatBack|{item['label']}")
 
-    manifest = {"options": options, "measurements": measures, "galleries": galleries}
+    manifest = {"options": options, "measurements": measures, "galleries": galleries, "captions": captions}
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
 
     # Inventory for the research document.
@@ -1409,9 +1417,9 @@ def main() -> None:
         "",
         "These drawings replace the factory worksheet pictures on the admin order pages. They are display only. The Excel templates, the import and export, and the factory ticket are unchanged.",
         "",
-        "Every drawing uses the same frame: viewBox `0 0 200 240`, a 1.75 charcoal stroke (`#1C1C1C`) and one gold accent (`#C9A962`) from the site palette. Cream card grounds are the page, not a new colour. Labels stay in the interface. Nothing is written inside the picture.",
+        "Every drawing uses the same frame: viewBox `0 0 200 240`. The garment outline is a heavier charcoal stroke (`#1C1C1C`). Seams and darts are a lighter grey (`#6B6B6B`). Topstitch is dashed. Cloth is cream (`#FAF9F7`), lining is `#E5E2DC`, and canvas or facing is the gold `#C9A962` at a low opacity, all from the site palette. Labels stay in the interface. The magnifier shows a short plain-English note stored with the drawing.",
         "",
-        "The same garment silhouette is reused inside a family. Only the gold detail changes, so a half canvas and a full canvas are the same jacket with a different inside.",
+        "A fit, a canvas and a measurement are the whole garment, because that is what changes. A lapel, collar, pocket, vent, cuff, buttonhole or stitch is a close-up of that part, with a small locator of the garment in the corner. The gold line is the part that makes the option different.",
         "",
         "## How the construction is drawn",
         "",
@@ -1460,7 +1468,9 @@ def main() -> None:
         "",
     ]
     (ROOT / "docs/crm-illustrations.md").write_text("\n".join(lines))
-    print(f"options {len(options)} measures {len(measures)} galleries {len(galleries)} files {len(list(OUT.rglob('*.svg')))}")
+    print(f"options {len(options)} measures {len(measures)} galleries {len(galleries)} files {len(list(OUT.rglob('*.svg')))} collisions {len(collisions)}")
+    if collisions:
+        print("COLLISIONS", *collisions[:30], sep="\n")
 
 
 if __name__ == "__main__":

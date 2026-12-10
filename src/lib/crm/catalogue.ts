@@ -11,6 +11,7 @@ export interface CrmOption {
   specialDesign: boolean;
   image: string | null;
   zh: string | null;
+  note?: string | null;
 }
 
 export interface CrmField {
@@ -66,6 +67,7 @@ const art = pictures as {
   options: Record<string, string>;
   measurements: Record<string, string>;
   galleries: Record<string, string>;
+  captions?: Record<string, string>;
 };
 
 /** Factory worksheet paths are ignored. Every card uses the JANKS drawing. */
@@ -75,6 +77,7 @@ function withIllustrations(type: OrderType, fields: CrmField[]): CrmField[] {
     options: field.options.map((option) => ({
       ...option,
       image: art.options[`${type}|${field.id}|${option.value}`] ?? null,
+      note: art.captions?.[art.options[`${type}|${field.id}|${option.value}`] ?? ""] ?? null,
     })),
   }));
 }
@@ -118,7 +121,10 @@ export function measurementCells(type: OrderType): Record<string, MeasurementCel
 export function galleries() {
   const source = catalogue.galleries;
   const paint = (kind: string, items: { label: string; image: string }[]) =>
-    items.map((item) => ({ ...item, image: art.galleries[`${kind}|${item.label}`] ?? "" }));
+    items.map((item) => {
+      const image = art.galleries[`${kind}|${item.label}`] ?? "";
+      return { ...item, image, note: art.captions?.[image] ?? null };
+    });
   return {
     vest: paint("vest", source.vest),
     coatFront: paint("coatFront", source.coatFront),
@@ -130,6 +136,11 @@ export function galleries() {
 export function measurementIllustration(group: string, part: string): string | null {
   const garment = group === "trousers" ? "trouser" : group;
   return art.measurements[`${garment}|${part}`] ?? null;
+}
+
+export function illustrationNote(relPath: string | null | undefined): string | null {
+  if (!relPath) return null;
+  return art.captions?.[relPath] ?? null;
 }
 
 export function patternAdjustments() {

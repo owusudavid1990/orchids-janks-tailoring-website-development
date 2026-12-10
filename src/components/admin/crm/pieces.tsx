@@ -95,7 +95,7 @@ function optionFlags(option: CrmOption) {
   );
 }
 
-export function Lightbox({ src, label, onClose }: { src: string; label: string; onClose: () => void }) {
+export function Lightbox({ src, label, description, onClose }: { src: string; label: string; description?: string | null; onClose: () => void }) {
   const [zoom, setZoom] = useState(1);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -118,14 +118,16 @@ export function Lightbox({ src, label, onClose }: { src: string; label: string; 
           <button type="button" className="border border-white/20 p-2" onClick={onClose} aria-label="Close"><X size={16} /></button>
         </div>
       </div>
-      <div className="grid min-h-0 flex-1 place-items-center overflow-auto" onClick={onClose}>
-        <img
-          src={src}
-          alt={label}
-          onClick={(event) => event.stopPropagation()}
-          style={{ transform: `scale(${zoom})` }}
-          className="max-h-[80vh] max-w-full bg-[#f6f1e7] object-contain transition-transform"
-        />
+      <div className="grid min-h-0 flex-1 place-items-center overflow-auto px-4" onClick={onClose}>
+        <div className="flex max-w-3xl flex-col items-center" onClick={(event) => event.stopPropagation()}>
+          <img
+            src={src}
+            alt={label}
+            style={{ transform: `scale(${zoom})`, transformOrigin: "center top" }}
+            className="max-h-[68vh] w-auto max-w-full bg-[#FAF9F7] object-contain"
+          />
+          {description ? <p className="mt-5 max-w-lg text-center text-sm leading-relaxed text-white/80">{description}</p> : null}
+        </div>
       </div>
     </div>
   );
@@ -251,6 +253,7 @@ export function OptionCards({
         <Lightbox
           src={open.specialDesign && specialSrc ? specialSrc : catalogueImageUrl(open.image || "")}
           label={`${field.label}: ${open.label}`}
+          description={open.specialDesign && specialSrc ? "The picture attached for this option." : open.note}
           onClose={() => setOpen(null)}
         />
       ) : null}
