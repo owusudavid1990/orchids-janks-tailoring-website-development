@@ -1,4 +1,5 @@
 import raw from "@/data/crm/catalogue.json";
+import pictures from "@/data/crm-illustrations/manifest.json";
 import type { OrderType } from "@/lib/crm/logic";
 
 export interface CrmOption {
@@ -61,6 +62,22 @@ interface CatalogueFile {
 }
 
 const catalogue = raw as unknown as CatalogueFile;
+const art = pictures as {
+  options: Record<string, string>;
+  measurements: Record<string, string>;
+  galleries: Record<string, string>;
+};
+
+/** Factory worksheet paths are ignored. Every card uses the JANKS drawing. */
+function withIllustrations(type: OrderType, fields: CrmField[]): CrmField[] {
+  return fields.map((field) => ({
+    ...field,
+    options: field.options.map((option) => ({
+      ...option,
+      image: art.options[`${type}|${field.id}|${option.value}`] ?? null,
+    })),
+  }));
+}
 
 export function formMap(type: OrderType): FormMap {
   return catalogue.form[type];
@@ -72,21 +89,21 @@ export function styleFields(type: OrderType): CrmField[] {
     : type === "shirt"
       ? catalogue.shirt.shirt
       : catalogue.coat.jacket;
-  return fields.filter((field) => !field.optional);
+  return withIllustrations(type, fields.filter((field) => !field.optional));
 }
 
 export function garmentFields(type: OrderType, group: string): CrmField[] {
-  if (type === "suit" && group === "jacket") return catalogue.suit.jacket;
-  if (type === "suit" && group === "trousers") return catalogue.suit.trousers;
-  if (type === "suit" && group === "vest") return catalogue.suit.vest;
-  if (type === "coat") return catalogue.coat.jacket;
-  return catalogue.shirt.shirt.filter((field) => !field.optional);
+  if (type === "suit" && group === "jacket") return withIllustrations("suit", catalogue.suit.jacket);
+  if (type === "suit" && group === "trousers") return withIllustrations("suit", catalogue.suit.trousers);
+  if (type === "suit" && group === "vest") return withIllustrations("suit", catalogue.suit.vest);
+  if (type === "coat") return withIllustrations("coat", catalogue.coat.jacket);
+  return withIllustrations("shirt", catalogue.shirt.shirt.filter((field) => !field.optional));
 }
 
 export function bodyFields(type: OrderType): CrmField[] {
-  if (type === "coat") return catalogue.coat.bodyShape;
-  if (type === "shirt") return catalogue.shirt.shirt.filter((field) => field.optional);
-  return catalogue.suit.bodyShape;
+  if (type === "coat") return withIllustrations("coat", catalogue.coat.bodyShape);
+  if (type === "shirt") return withIllustrations("shirt", catalogue.shirt.shirt.filter((field) => field.optional));
+  return withIllustrations("suit", catalogue.suit.bodyShape);
 }
 
 export function measurementParts(type: OrderType): Record<string, string[]> {
@@ -99,7 +116,20 @@ export function measurementCells(type: OrderType): Record<string, MeasurementCel
 }
 
 export function galleries() {
-  return catalogue.galleries;
+  const source = catalogue.galleries;
+  const paint = (kind: string, items: { label: string; image: string }[]) =>
+    items.map((item) => ({ ...item, image: art.galleries[`${kind}|${item.label}`] ?? "" }));
+  return {
+    vest: paint("vest", source.vest),
+    coatFront: paint("coatFront", source.coatFront),
+    coatBack: paint("coatBack", source.coatBack),
+    fonts: { suit: [] as string[], shirt: [] as string[], coat: [] as string[] },
+  };
+}
+
+export function measurementIllustration(group: string, part: string): string | null {
+  const garment = group === "trousers" ? "trouser" : group;
+  return art.measurements[`${garment}|${part}`] ?? null;
 }
 
 export function patternAdjustments() {
@@ -120,7 +150,7 @@ export function findOption(field: CrmField, value: string): CrmOption | undefine
 }
 
 export function catalogueImageUrl(relPath: string): string {
-  return `/api/admin/crm/catalogue/${relPath.split("/").map(encodeURIComponent).join("/")}`;
+  return `/api/admin/crm/illustrations/${relPath.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 export function galleryLabel(label: string): string {

@@ -167,12 +167,12 @@ export function OptionCards({
       aria-label={field.label}
       className={compact ? "flex flex-wrap gap-2" : "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"}
     >
-      {options.map((option) => {
+      {options.map((option, index) => {
         const isOn = selected.has(option.value);
         const src = option.specialDesign && specialSrc ? specialSrc : option.image ? catalogueImageUrl(option.image) : null;
         return (
           <div
-            key={option.value}
+            key={`${option.value}-${index}`}
             role={field.multi ? "checkbox" : "radio"}
             aria-checked={isOn}
             tabIndex={0}
@@ -188,8 +188,8 @@ export function OptionCards({
             } ${compact ? "min-h-11 px-3 py-2" : "p-2"}`}
           >
             {!compact && src ? (
-              <span className="relative mb-2 block aspect-square overflow-hidden bg-[#f6f1e7]">
-                <img src={src} alt="" className="h-full w-full object-contain" />
+              <span className="relative mb-2 block aspect-square overflow-hidden bg-[#FAF9F7]">
+                <img src={src} alt={`${option.label} illustration`} className="h-full w-full object-contain" />
                 <button
                   type="button"
                   className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-black/70 text-white"

@@ -7,7 +7,8 @@ import { Navigation } from "@/components/Navigation";
 import { Avatar, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { resizeImageFile } from "@/lib/resize-image";
-import { bodyFields } from "@/lib/crm/catalogue";
+import { bodyFields, catalogueImageUrl, measurementIllustration } from "@/lib/crm/catalogue";
+import { OptionCards } from "@/components/admin/crm/pieces";
 import {
   bellyWarning,
   formatMoney,
@@ -241,15 +242,9 @@ function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: strin
 function Shape({ doc, setDoc }: { doc: CrmDocument; setDoc: (doc: CrmDocument) => void }) {
   const fields = bodyFields("suit");
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="space-y-8">
       {fields.map((field) => (
-        <label key={field.id}>
-          <FieldLabel>{field.label}</FieldLabel>
-          <select className={inputClass} value={doc.bodyShape[field.id] ?? ""} onChange={(e) => setDoc({ ...doc, bodyShape: { ...doc.bodyShape, [field.id]: e.target.value } })}>
-            <option value="">—</option>
-            {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-        </label>
+        <OptionCards key={field.id} field={field} value={doc.bodyShape[field.id]} onChange={(value) => setDoc({ ...doc, bodyShape: { ...doc.bodyShape, [field.id]: String(value) } })} />
       ))}
     </div>
   );
@@ -263,13 +258,17 @@ function Measure({ doc, setDoc }: { doc: CrmDocument; setDoc: (doc: CrmDocument)
       {blocks.map(([group, block]) => (
         <div key={group}>
           <h2 className="mb-3 font-cinzel text-xl capitalize">{group}</h2>
-          {block.points.map((point) => (
-            <div key={point.part} className="mt-2 grid grid-cols-3 gap-2 text-sm">
-              <span className="self-center text-white/70">{point.part}</span>
+          {block.points.map((point) => {
+            const figure = measurementIllustration(group, point.part);
+            return (
+            <div key={point.part} className="mt-2 grid grid-cols-[4.5rem_1fr_auto_auto] items-center gap-3 text-sm">
+              {figure ? <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-20 w-full bg-[#FAF9F7] object-contain" /> : <span />}
+              <span className="text-white/80">{point.part}</span>
               <span className="text-white/50">Body {point.body ?? "—"}</span>
               <span className="text-white/50">Finished {point.finished ?? "—"}</span>
             </div>
-          ))}
+            );
+          })}
           {bellyWarning(block) ? <p className="mt-3 text-sm text-amber-100">If you have a big belly, please provide measurements of the fullest part of the belly.</p> : null}
         </div>
       ))}

@@ -7,6 +7,7 @@ import {
   bodyFields,
   catalogueImageUrl,
   galleries,
+  measurementIllustration,
   galleryLabel,
   garmentFields,
   isMonogramField,
@@ -309,8 +310,8 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
           const on = selected === label;
           return (
             <button type="button" key={item.image} role="radio" aria-checked={on} onClick={() => onPick(label)} className={`border p-2 text-left ${on ? "border-[#C9A962] bg-[#C9A962]/10" : "border-white/10"}`}>
-              <span className="relative block aspect-[3/4] bg-[#f6f1e7]">
-                <img src={catalogueImageUrl(item.image)} alt="" className="h-full w-full object-contain" />
+              <span className="relative block aspect-[3/4] bg-[#FAF9F7]">
+                <img src={catalogueImageUrl(item.image)} alt={`${label} illustration`} className="h-full w-full object-contain" />
                 <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label }); }}>Zoom</span>
               </span>
               <span className="mt-2 block text-xs tracking-[0.12em] uppercase">{label}</span>
@@ -344,16 +345,19 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
               {block.unit}
             </button>
           </div>
-          <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2 text-[10px] tracking-[0.14em] uppercase text-white/35">
-            <span>Part</span><span>Body</span><span>Finished</span>
-          </div>
-          {block.points.map((point) => (
-            <div key={point.part} className="mt-2 grid grid-cols-[1.4fr_1fr_1fr] items-center gap-2">
-              <span className="text-sm text-white/80">{point.part}</span>
-              <input inputMode="decimal" className={inputClass} value={point.body ?? ""} onChange={(e) => setPoint(group, point.part, "body", e.target.value)} />
-              <input inputMode="decimal" className={inputClass} value={point.finished ?? ""} onChange={(e) => setPoint(group, point.part, "finished", e.target.value)} />
+          <div className="space-y-3">
+          {block.points.map((point) => {
+            const figure = measurementIllustration(group, point.part);
+            return (
+            <div key={point.part} className="grid grid-cols-[4.5rem_1fr] items-center gap-3 border border-white/10 p-2 sm:grid-cols-[5.5rem_1.2fr_1fr_1fr]">
+              {figure ? <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-24 w-full bg-[#FAF9F7] object-contain" /> : <span />}
+              <span className="text-sm text-white/85">{point.part}</span>
+              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Body</span><input inputMode="decimal" className={inputClass} value={point.body ?? ""} onChange={(e) => setPoint(group, point.part, "body", e.target.value)} /></label>
+              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Finished</span><input inputMode="decimal" className={inputClass} value={point.finished ?? ""} onChange={(e) => setPoint(group, point.part, "finished", e.target.value)} /></label>
             </div>
-          ))}
+            );
+          })}
+          </div>
           {bellyWarning(block) ? (
             <p className="mt-3 border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm text-amber-100">If you have a big belly, please provide measurements of the fullest part of the belly.</p>
           ) : null}
@@ -367,26 +371,19 @@ function BodyShape({ order, onChange }: { order: Order; onChange: (order: Order)
   const fields = bodyFields(order.type);
   if (fields.length === 0) return <p className="text-sm text-white/50">Shirt orders use the fit and collar choices. Body-shape notes are optional below.</p>;
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="space-y-8">
       {fields.map((field) => (
-        <label key={field.id}>
-          <FieldLabel>{field.label}</FieldLabel>
-          <select className={inputClass} value={order.bodyShape[field.id] ?? ""} onChange={(e) => onChange({ ...order, bodyShape: { ...order.bodyShape, [field.id]: e.target.value } })}>
-            <option value="">—</option>
-            {field.options.map((option) => <option key={option.value} value={option.value}>{option.letter ? `${option.letter} — ` : ""}{option.label}</option>)}
-          </select>
-        </label>
+        <OptionCards key={field.id} field={field} value={order.bodyShape[field.id]} onChange={(value) => onChange({ ...order, bodyShape: { ...order.bodyShape, [field.id]: String(value) } })} />
       ))}
     </div>
   );
 }
 
 function Monogram({ order, onChange, setStyle, photos, onUpload }: { order: Order; onChange: (order: Order) => void; setStyle: (id: string, value: string | string[]) => void; photos: Photo[]; onUpload: (file: File, meta: PhotoMeta) => Promise<void> }) {
-  const book = order.type === "coat" ? "coat" : order.type === "shirt" ? "shirt" : "suit";
-  const fonts = order.type === "shirt"
-    ? ["NO.1", "NO.2", "NO.3", "NO.4", "NO.5", "NO.6", "NO.7", "NO.8"]
-    : ["NO.1", "NO.2", "NO.3", "NO.4", "NO.5", "NO.6", "NO.7", "NO.8", "NO.21", "NO.22", "NO.23", "NO.24", "NO.25", "NO.26", "NO.27", "NO.28"];
-  const positionField = garmentFields(order.type, order.type === "coat" ? "jacket" : order.type === "suit" ? "jacket" : "shirt").find((field) => /monogram position/i.test(field.id));
+  const family = order.type === "coat" ? "jacket" : order.type === "suit" ? "jacket" : "shirt";
+  const fields = garmentFields(order.type, family);
+  const fontField = fields.find((field) => /font/i.test(field.id));
+  const positionField = fields.find((field) => /monogram position/i.test(field.id));
   return (
     <div className="space-y-6">
       <p className="text-sm text-white/50">Embroidery is an extra charge.</p>
@@ -394,19 +391,9 @@ function Monogram({ order, onChange, setStyle, photos, onUpload }: { order: Orde
         <Text label="Words" value={order.monogram.content} onChange={(content) => onChange({ ...order, monogram: { ...order.monogram, content } })} />
         <Text label="Colour" value={order.monogram.color} onChange={(color) => onChange({ ...order, monogram: { ...order.monogram, color } })} />
       </div>
-      <div>
-        <FieldLabel>Font</FieldLabel>
-        <div className="mb-3 grid gap-3 sm:grid-cols-2">
-          {galleries().fonts[book].map((src) => (
-            <img key={src} src={catalogueImageUrl(src)} alt="Monogram font specimens" className="w-full bg-[#f6f1e7] object-contain" />
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Monogram font">
-          {fonts.map((font) => (
-            <button type="button" key={font} role="radio" aria-checked={order.monogram.font === font} onClick={() => onChange({ ...order, monogram: { ...order.monogram, font } })} className={`border px-3 py-2 text-xs ${order.monogram.font === font ? "border-[#C9A962] text-[#C9A962]" : "border-white/15 text-white/60"}`}>{font}</button>
-          ))}
-        </div>
-      </div>
+      {fontField ? (
+        <OptionCards field={fontField} value={order.monogram.font} onChange={(value) => onChange({ ...order, monogram: { ...order.monogram, font: Array.isArray(value) ? value[0] : value } })} />
+      ) : null}
       {positionField ? (
         <OptionCards field={positionField} value={order.style[positionField.id] || order.monogram.position} onChange={(value) => onChange({ ...order, style: { ...order.style, [positionField.id]: value }, monogram: { ...order.monogram, position: Array.isArray(value) ? value.join(" + ") : value } })} specialSrc={photos.find((photo) => photo.meta.caption === `special:${positionField.id}`)?.url} onSpecialFile={(file) => onUpload(file, { kind: "design", orderId: order.id, caption: `special:${positionField.id}` })} />
       ) : (

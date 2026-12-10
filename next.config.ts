@@ -78,6 +78,7 @@ const nextConfig: NextConfig = {
     "/api/admin/crm/clients/[id]/orders/[orderId]/excel": ["./src/data/crm/templates/**/*"],
     "/api/admin/crm/import": ["./src/data/crm/templates/**/*"],
     "/api/admin/crm/catalogue/[...path]": ["./src/data/crm-images/**/*"],
+    "/api/admin/crm/illustrations/[...path]": ["./src/data/crm-illustrations/**/*"],
   },
   typescript: {
     ignoreBuildErrors: true,
