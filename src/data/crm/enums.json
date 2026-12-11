@@ -1,0 +1,2885 @@
+{
+  "suit": {
+    "JA": [
+      {
+        "sheet": "JA",
+        "row": 5,
+        "field": "1.Fit Requirements",
+        "options": [
+          "A-Tight Fit",
+          "B-Slim Fit(default)",
+          "C-Regular",
+          "D-Loose"
+        ],
+        "range_hint": "JA!A5:E5"
+      },
+      {
+        "sheet": "JA",
+        "row": 8,
+        "field": "2.Craftsmanship",
+        "options": [
+          "A-Half Canvas",
+          "B-Full Canvas",
+          "C-Fused Interlining",
+          "D-Half Handmade Full Canvas",
+          "E-Full Handmade Full Canvas",
+          "F-Quick Trial Fitting",
+          "G-Handmade Trial Fitting",
+          "H-Unstructured&No Canvas",
+          "I-Half Handmade Half Canvas",
+          "J-Full Handmade Half Canvas",
+          "K-Second Basted Fitting",
+          "L-Second Fitting With Fabric"
+        ],
+        "range_hint": "JA!A8:M8"
+      },
+      {
+        "sheet": "JA",
+        "row": 11,
+        "field": "3.Lining Style",
+        "options": [
+          "A-Fully Lining",
+          "B-Half Lining(Fabric&Lining Facing)",
+          "C-No Lining(Fabric Facing)",
+          "D-Regular Unstructured",
+          "E-Unstructured（Nothing&No Sleeve Lining)"
+        ],
+        "range_hint": "JA!A11:F11"
+      },
+      {
+        "sheet": "JA",
+        "row": 14,
+        "field": "4.Shoulder",
+        "options": [
+          "A-Standard Padded(0.8cm)",
+          "B-Pleated&No Padded",
+          "C-Roped Shoulders",
+          "D-Natural Shoulders(No Padded&No Pleated)",
+          "E-Pleated&0.2cm Lightly Padded",
+          "F-Natural Shoulders (0.2cm Lightly  Padded&No Pleated)",
+          "G-Thin&Standard Padded(0.2cm)",
+          "H-Soft&Standard Padded(0.5cm)",
+          "I-Standard &Thicker Padded(1.2cm)"
+        ],
+        "range_hint": "JA!A14:J14"
+      },
+      {
+        "sheet": "JA",
+        "row": 17,
+        "field": "5.Canvas Structured",
+        "options": [
+          "A-Normal Canvas (3.5 layers)",
+          "B-Soft Canvas(2.5 layers)",
+          "C-Super Soft Canvas(1.5 layers)",
+          "D-Unstructured (No Canvas)",
+          "E-Normal&Soft Canvas(2.5 layers)",
+          "F-Super Soft Canvas(1 layers)"
+        ],
+        "range_hint": "JA!A17:G17"
+      },
+      {
+        "sheet": "JA",
+        "row": 20,
+        "field": "6.Lapel Style",
+        "options": [
+          "A-Notch Lapel",
+          "B-Peak Lapel (Classic slight Curves)",
+          "C-Peak Lapel (No Curve)",
+          "D- Peak Lapel (Wide Curve)",
+          "E-Middle Round Shawl Lapel(provide pictures)",
+          "F-Below Round Shawl Lapel(provide pictures)",
+          "G-Narrow Shawl Lapel(provide pictures)",
+          "H-Special Design(Attach pictures)",
+          "I-Straight Stand up Collar",
+          "J-Round Stand up Collar",
+          "K-Cuban Collar",
+          "L-Spread Collar",
+          "M-Classic Peak Lapel"
+        ],
+        "range_hint": "JA!A20:N20"
+      },
+      {
+        "sheet": "JA",
+        "row": 23,
+        "field": "8.Pick Stitching",
+        "options": [
+          "A-Tone Fabric Color(0.15cm)",
+          "B-No Stitching",
+          "C-Tone Fabric Color(0.6cm stitching)",
+          "D-Tone Fabric Color(0.15cm sewing)",
+          "E-Tone Fabric Color(0.6cm sewing)",
+          "F-Double Pick Stitching",
+          "G-Tone Fabric Color(0.9cm stitching)",
+          "H-All Pick Stitching With Fabric Color(0.15cm)",
+          "I-All Pick Stitching With Fabric Color(0.6cm )",
+          "J-All Double Pick Stitching With Fabric Color",
+          "K-All Pick Stitching With Fabric Color(0.9cm)"
+        ],
+        "range_hint": "JA!A23:L23"
+      },
+      {
+        "sheet": "JA",
+        "row": 26,
+        "field": "7.Lapel Width",
+        "options": [
+          "2.4in(6cm)",
+          "2.8in(7cm)",
+          "3 in(8cm)",
+          "3.5in(9cm)",
+          "4 in(10cm)",
+          "4.3in(11cm)",
+          "4.7in(12cm)",
+          "5 in(13cm)",
+          "5.5in(14cm)",
+          "No Lapel"
+        ],
+        "range_hint": "JA!A26:K26"
+      },
+      {
+        "sheet": "JA",
+        "row": 29,
+        "field": "9.Chest Pocket",
+        "options": [
+          "A-Curved",
+          "B-Straight",
+          "C-Left Patch(no flap)",
+          "D-No",
+          "E-Boat",
+          "F-Left Patch Pocket With Point Flap",
+          "G-Left Patch Pocket With Curve Flap",
+          "H-Left&Rigth Patch Pocket Without Flaps",
+          "I-Left&Rigth Patch Pocket With Point Flaps",
+          "J-Left&Rigth Patch Pocket With Curve Flaps"
+        ],
+        "range_hint": "JA!A29:K29"
+      },
+      {
+        "sheet": "JA",
+        "row": 32,
+        "field": "10.Placket Options",
+        "options": [
+          "A-Single 2 Buttons",
+          "B-Single 1 Button",
+          "C-Double Breasted 6 Roll 2 Buttons",
+          "D-Double Breasted 4 Roll 2  Buttons",
+          "E-Double Breasted 2 Roll 1 Buttons",
+          "F-Double Breasted 4 Roll 1 Buttons",
+          "G-Double Breasted 6 Roll 3 Buttons",
+          "H-Double Breasted 6 Roll 1 Buttons",
+          "I-Single 3 Roll 2 Buttons",
+          "J-Single 3 Buttons",
+          "K-Single 5 Buttons with Safari Jacket",
+          "L-Single 5 Hidden Buttons"
+        ],
+        "range_hint": "JA!A32:M32"
+      },
+      {
+        "sheet": "JA",
+        "row": 35,
+        "field": "11.Bottom",
+        "options": [
+          "A-Standard  Rounded Bottom",
+          "B-Squared Bottom",
+          "C-Big Rounded Bottom"
+        ],
+        "range_hint": "JA!A35:D35"
+      },
+      {
+        "sheet": "JA",
+        "row": 38,
+        "field": "12.Front Pocket",
+        "options": [
+          "A-2 Pockets&flaps",
+          "B-2 Pockets(double piping)&no flaps",
+          "C-2 Pockets(single piping)&no flaps",
+          "D-3 Pockets (with flaps)",
+          "E-3 Pockets (double piping)",
+          "F-Fashion Patch Pockets",
+          "G-Regular Patch Pockets",
+          "H-Accordion Pleats  Patch Pockets",
+          "I-2 Patch Pockets &1 Right Small Patch Pocket",
+          "J-2 Pockets with flaps&1 ticket pocket(no flaps)",
+          "K-Visible Accordion Pleats  Patch Pockets",
+          "L-Slant Pocket With Coat",
+          "M-Patch Pockets With Point Flaps",
+          "N-Patch Pockets With Curve Flaps"
+        ],
+        "range_hint": "JA!A38:O38"
+      },
+      {
+        "sheet": "JA",
+        "row": 41,
+        "field": "13.Slanted/Straight Flaps",
+        "options": [
+          "A-Straight",
+          "B-Slanted pocket(1.5cm)",
+          "C-Super Slanted pocket(2.5cm)"
+        ],
+        "range_hint": "JA!A41:D41"
+      },
+      {
+        "sheet": "JA",
+        "row": 44,
+        "field": "14.Vent Options",
+        "options": [
+          "A-Double Vents",
+          "B-Double vents+Anti Fork Belt",
+          "C-No Vent",
+          "D-Single Vent"
+        ],
+        "range_hint": "JA!A44:E44"
+      },
+      {
+        "sheet": "JA",
+        "row": 47,
+        "field": "15.Placket  Buttonholes",
+        "options": [
+          "A-Machine Function Buttonholes",
+          "B-Handmade  Function Buttonholes(Extra Charge)"
+        ],
+        "range_hint": "JA!A47:C47"
+      },
+      {
+        "sheet": "JA",
+        "row": 50,
+        "field": "16.Sleeve Buttonhole Style",
+        "options": [
+          "A-Machine Function Buttonholes",
+          "B-Machine Fake Button holes",
+          "C-Handmade Function Buttonholes(Extra Charge)",
+          "D-No Buttonholes"
+        ],
+        "range_hint": "JA!A50:E50"
+      },
+      {
+        "sheet": "JA",
+        "row": 53,
+        "field": "17.Sleeve Buttonhole",
+        "options": [
+          "A-4 Nomal Buttons",
+          "B-4 Stacked Buttons",
+          "C-4 Slanted&Nomal Buttons",
+          "D-4 Slanted&Stacked Buttons",
+          "E-5 Nomal Buttons",
+          "F-5 Stacked Buttons",
+          "G-5 Slanted&Nomal Buttons",
+          "H-5 Slanted&Stacked Buttons",
+          "I-No Buttons",
+          "J-TurnUp  Round(1.8in)",
+          "K-TurnUp  Square(1.8in)",
+          "L-3 Nomal Buttons",
+          "M-3 Stacked Buttons",
+          "N-3 Slanted&Nomal Buttons",
+          "O-3 Slanted&Stacked Buttons",
+          "P-Adjustable Buttoned Cuffs For Safari Jacket",
+          "Q-Point &Adjustable Buttoned Cuffs For Safari Jacket"
+        ],
+        "range_hint": "JA!A53:R53"
+      },
+      {
+        "sheet": "JA",
+        "row": 56,
+        "field": "18.Lapel Buttonhole(left)",
+        "options": [
+          "A-Machine Function Buttonhole",
+          "B-Machine Fake Buttonhole",
+          "C-No Lapel Buttonhole",
+          "D-Handmade Function Buttonhole (Extra Charge)",
+          "E-05 Handmade  Milanese (Extra Charge)",
+          "E-06 Handmade  Milanese (Extra Charge)",
+          "G-10 Handmade  Milanese (Extra Charge)",
+          "H-08 Handmade  Milanese (Extra Charge)",
+          "I-02 Handmade  Milanese (Extra Charge)",
+          "J-01 Handmade  Milanese (Extra Charge)"
+        ],
+        "range_hint": "JA!A56:K56"
+      },
+      {
+        "sheet": "JA",
+        "row": 59,
+        "field": "19.Tuxedo Satin Position",
+        "options": [
+          "A-Lapel",
+          "B-Lapel+Pocket piping",
+          "C-Lapel+Pocket piping+Breasted pocket",
+          "D-Collar+Lapel",
+          "E-Collar+Lapel +Pocket piping",
+          "F-Collar+Lapel +Breasted pocket +Pocket piping",
+          "G-Collar+Lapel +Pocket piping+Cuffs"
+        ],
+        "range_hint": "JA!A59:H59"
+      },
+      {
+        "sheet": "JA",
+        "row": 62,
+        "field": "20.Sleeve Lining",
+        "options": [
+          "A-Same as Main Lining",
+          "B-Light Anti-static Lining",
+          "C-Dark Anti-static Lining"
+        ],
+        "range_hint": "JA!A62:D62"
+      },
+      {
+        "sheet": "JA",
+        "row": 65,
+        "field": "21.Label Position",
+        "options": [
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "JA!A65:H65"
+      },
+      {
+        "sheet": "JA",
+        "row": 68,
+        "field": "22.Flaps Height",
+        "options": [
+          "No Flaps",
+          "2in(5cm)",
+          "2.2in(5.5cm)",
+          "2.4in(6cm)",
+          "2.5in(6.5cm)",
+          "2.7in(7cm)",
+          "3in(7.5cm)"
+        ],
+        "range_hint": "JA!A68:H68"
+      },
+      {
+        "sheet": "JA",
+        "row": 71,
+        "field": "23.Sweat Pads",
+        "options": [
+          "A-Half Round With Lining",
+          "B-Half Round With Fabric",
+          "C-Heart With Lining",
+          "D-'U' With Lining",
+          "F-'U' With Fabric",
+          "G-Simple With Lining"
+        ],
+        "range_hint": "JA!A71:G71"
+      },
+      {
+        "sheet": "JA",
+        "row": 74,
+        "field": "24.Monogram Position",
+        "options": [
+          "A-Inside left pocket",
+          "B-Inside right pocket",
+          "C-On the Collar Felt",
+          "D-On Small Fabric (below the left inner pocket)",
+          "E-On Small Fabric (below the right inner pocket)"
+        ],
+        "range_hint": "JA!A74:F74"
+      },
+      {
+        "sheet": "JA",
+        "row": 77,
+        "field": "Monogram Font",
+        "options": [
+          "NO.1",
+          "NO.2",
+          "NO.3",
+          "NO.4",
+          "NO.5",
+          "NO.6",
+          "NO.7",
+          "NO.8",
+          "NO.21",
+          "NO.22",
+          "NO.23",
+          "NO.24",
+          "NO.25",
+          "NO.26",
+          "NO.27",
+          "NO.28"
+        ],
+        "range_hint": "JA!A77:Q77"
+      },
+      {
+        "sheet": "JA",
+        "row": 80,
+        "field": "25.Bartacks",
+        "options": [
+          "No",
+          "Handmade",
+          "Machine"
+        ],
+        "range_hint": "JA!A80:D80"
+      },
+      {
+        "sheet": "JA",
+        "row": 83,
+        "field": "26.Inner Pocket",
+        "options": [
+          "A-2 Big Pockets&Left Pen Pocket(Double Piping)",
+          "B-2 Big Pockets&Left Pen Pocket(Double Piping)&Lower Pocket",
+          "C-2 Big Pockets&Left Pen Pocket(Drop-shaped)",
+          "D-2 Big Pockets&Left Pen Pocket(Drop-shaped)&Lower Pocket",
+          "E-2 Big Pockets&Left Pen Pocket(Double Piping) With Lining",
+          "F-2 Big Pockets&Left Pen Pocket(Double Piping)&Lower Pocket  With Lining",
+          "G-2 Big Pockets&Left Pen Pocket(Drop-shaped) With Lining",
+          "H-2 Big Pockets&Left Pen Pocket(Drop-shaped)&Lower Pocket With Lining"
+        ],
+        "range_hint": "JA!A83:I83"
+      },
+      {
+        "sheet": "JA",
+        "row": 86,
+        "field": "27.Inner Facing",
+        "options": [
+          "A-Curve Facing With Pick Stitching",
+          "B-Small Curve Facing With Pick Stitching",
+          "C-Small Point Facing With Pick Stitching",
+          "D-No Facing With A Small Point Patch",
+          "E-No Facing",
+          "F-Half Curve Facing",
+          "G-Curve Facing&Pick Stitching+Piping",
+          "H-NORMAL"
+        ],
+        "range_hint": "JA!A86:I86"
+      }
+    ],
+    "PN": [
+      {
+        "sheet": "PN",
+        "row": 4,
+        "field": "1.Side Pocket Style",
+        "options": [
+          "A-Slant pockets",
+          "B-Slant pockets+inside phone pocket",
+          "C-Side Pocket (double piping)",
+          "D-Side Pocket (single piping)",
+          "E-Side Pocket (seam)",
+          "F-Jeans pockets"
+        ],
+        "range_hint": "PN!A4:G4"
+      },
+      {
+        "sheet": "PN",
+        "row": 7,
+        "field": "2.Pleats",
+        "options": [
+          "A-No pleat",
+          "B-Single pleats(Pleats OutWard)",
+          "C-Double pleats(Pleats OutWard)",
+          "D-Point Pleats（Face to face pleats）",
+          "E-Single pleats(Pleats InWard)",
+          "F-Double pleats(Pleats InWard)"
+        ],
+        "range_hint": "PN!A7:G7"
+      },
+      {
+        "sheet": "PN",
+        "row": 10,
+        "field": "3.Waistband Style",
+        "options": [
+          "A-Belt Loops",
+          "B-Side Adjusters  1.6 in(4cm)",
+          "C-Side Adjusters  2 in(5.5cm)",
+          "D-Gurkha waist  2 in(5.5cm)",
+          "E-Special Design(Attach Pictures Please)",
+          "F-Side Adjusters&Right 2 Extansion 2 in(5.5cm)",
+          "G-Gurkha Waist Extend Left&Right 2 in(5.5cm)",
+          "H-Side Adjusters 3 in(7.5cm)",
+          "I-Hidden Elastic Adjustable",
+          "J-Side Adjusters  1.4 in(3.5cm)"
+        ],
+        "range_hint": "PN!A10:K10"
+      },
+      {
+        "sheet": "PN",
+        "row": 13,
+        "field": "4.Waistband Extension",
+        "options": [
+          "A-Sharp waistband extension",
+          "B-Square waistband extension",
+          "C-Rounded waistband extension",
+          "D-No waistband extension"
+        ],
+        "range_hint": "PN!A13:E13"
+      },
+      {
+        "sheet": "PN",
+        "row": 16,
+        "field": "5.Belt Loops",
+        "options": [
+          "A-6 Belt Loops",
+          "B-8 Belt Loops",
+          "C-No Belt Loops",
+          "D-1 Belt Loops"
+        ],
+        "range_hint": "PN!A16:E16"
+      },
+      {
+        "sheet": "PN",
+        "row": 19,
+        "field": "6.Watch Pocket",
+        "options": [
+          "A-No Watch Pockets",
+          "B-Watch Pocket With Curve Flap",
+          "C-Watch Pocket With Point Flap",
+          "D-Watch Pocket Without Flap"
+        ],
+        "range_hint": "PN!A19:E19"
+      },
+      {
+        "sheet": "PN",
+        "row": 22,
+        "field": "7.Pants Lining",
+        "options": [
+          "A-Front half lining",
+          "B-Front & back half lining",
+          "C-Full lining",
+          "D-No lining"
+        ],
+        "range_hint": "PN!A22:E22"
+      },
+      {
+        "sheet": "PN",
+        "row": 24,
+        "field": "9.Back Pockets",
+        "options": [
+          "A-Double piping pockets+buttonholes+buttons",
+          "B-Single piping pockets+buttonholes+buttons",
+          "C-Double piping pockets（No buttons）",
+          "D-Single piping pockets（No buttons）",
+          "E-Double piping pockets+peach flaps+buttonholes+buttons",
+          "F-Right double  pocket +peach flap,no left pocket",
+          "G-Left double pocket +peach flap,no right pocket",
+          "H-Only Left Double Piping Pocket With Buttons",
+          "I-Only Left Single Piping Pocket With Buttons",
+          "J-Only Right Double Piping Pocket With Buttons",
+          "K-Only Right Single Piping Pocket With Buttons",
+          "L-No Pockets"
+        ],
+        "range_hint": "PN!A24:M24"
+      },
+      {
+        "sheet": "PN",
+        "row": 27,
+        "field": "11.Inner Waistbamd",
+        "options": [
+          "A-White Anti-slip Tape",
+          "B-Black Anti-slip Tape",
+          "C-With Fabric",
+          "D-With Fabric&Stiff Waistband"
+        ],
+        "range_hint": "PN!A27:E27"
+      },
+      {
+        "sheet": "PN",
+        "row": 30,
+        "field": "12.Label Position",
+        "options": [
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "PN!A30:H30"
+      },
+      {
+        "sheet": "PN",
+        "row": 33,
+        "field": "13.Pants Bottom",
+        "options": [
+          "A-Inner hem 6cm(Default )",
+          "B-pant cuffs 4cm",
+          "C-pant cuffs 5cm",
+          "D-Horseshoes cuffs",
+          "E-Unfinished cuffs"
+        ],
+        "range_hint": "PN!A33:F33"
+      },
+      {
+        "sheet": "PN",
+        "row": 36,
+        "field": "14.Suspenders Inside",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "range_hint": "PN!A36:C36"
+      },
+      {
+        "sheet": "PN",
+        "row": 39,
+        "field": "15.Side Adjusters",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "range_hint": "PN!A39:C39"
+      }
+    ],
+    "VE": [
+      {
+        "sheet": "VE",
+        "row": 4,
+        "field": "1.Lapel Style",
+        "options": [
+          "A-\"V\"",
+          "B-\"U\"",
+          "C-Middle Shawl lapel (attach pic)",
+          "D-Big Shawl lapel (attach pic)",
+          "E-Point Shawl lapel (attach pic)",
+          "F-Notch lapel",
+          "G-Peak lapel",
+          "H-Shawl lapel with \"U\"  (attach pic)",
+          "I-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A4:J4"
+      },
+      {
+        "sheet": "VE",
+        "row": 7,
+        "field": "3.Placket Options",
+        "options": [
+          "A-Single Breasted  3 buttons",
+          "B-Single Breasted  4 buttons",
+          "C-Single Breasted  5 buttons",
+          "D-Single Breasted  6 buttons",
+          "E-Double Breasted 6 buttons",
+          "F-Double Breasted 6 buttons  with slant placket",
+          "G-Double Breasted  5 buttons",
+          "H-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A7:I7"
+      },
+      {
+        "sheet": "VE",
+        "row": 10,
+        "field": "Lapel width",
+        "options": [
+          "No",
+          "2in(5cm)",
+          "2.4in(6cm)",
+          "2.8in(7cm)",
+          "3 in(8cm)",
+          "3.5in(9cm)",
+          "4 in(10cm)",
+          "4.3in(11cm)",
+          "4.7in(12cm）"
+        ],
+        "range_hint": "VE!A10:J10"
+      },
+      {
+        "sheet": "VE",
+        "row": 13,
+        "field": "2.Chest Pocket",
+        "options": [
+          "A-No Pocket",
+          "B-Staight Pocket"
+        ],
+        "range_hint": "VE!A13:C13"
+      },
+      {
+        "sheet": "VE",
+        "row": 16,
+        "field": "4.Front Pocket",
+        "options": [
+          "A-Single Piping Pocket（2.5cm）",
+          "B-Double Piping Pockets（0.5cm）",
+          "C-Patch Pockets",
+          "D-Pockets&flaps",
+          "E-No Pockets"
+        ],
+        "range_hint": "VE!A16:F16"
+      },
+      {
+        "sheet": "VE",
+        "row": 19,
+        "field": "5.Vest Bottom",
+        "options": [
+          "A-Sharp Bottom+Straight Placket",
+          "B-Straight Bottom+Straight Placket",
+          "C-Sharp Bottom+Slant Placket",
+          "D-Straight Bottom+Slant Placket",
+          "E-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A19:F19"
+      },
+      {
+        "sheet": "VE",
+        "row": 22,
+        "field": "6.Back Material",
+        "options": [
+          "A-Same as lining",
+          "B-Fabric Back"
+        ],
+        "range_hint": "VE!A22:C22"
+      },
+      {
+        "sheet": "VE",
+        "row": 25,
+        "field": "7.Back Belt",
+        "options": [
+          "A-Belt",
+          "B-No Belt"
+        ],
+        "range_hint": "VE!A25:C25"
+      },
+      {
+        "sheet": "VE",
+        "row": 28,
+        "field": "8.Label Position",
+        "options": [
+          "A-Nothing",
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "VE!A28:I28"
+      }
+    ],
+    "BS": [
+      {
+        "sheet": "BS",
+        "row": 3,
+        "field": "Body Shape",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Athletic",
+          "D-Slightly Fat",
+          "E-Very Fat",
+          "F-Super Fat",
+          "G-Slightly Thin",
+          "H-Super Thin"
+        ],
+        "range_hint": "BS!C3:J3"
+      },
+      {
+        "sheet": "BS",
+        "row": 5,
+        "field": "Posture",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Very Forward",
+          "E-Slightly Backword",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C5:H5"
+      },
+      {
+        "sheet": "BS",
+        "row": 8,
+        "field": "Head",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Very Forward",
+          "E-Slightly Backward",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C8:H8"
+      },
+      {
+        "sheet": "BS",
+        "row": 11,
+        "field": "Neck",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Thick",
+          "D-Very Thick",
+          "E-Slightly Thin",
+          "F-Very Thin"
+        ],
+        "range_hint": "BS!C11:H11"
+      },
+      {
+        "sheet": "BS",
+        "row": 14,
+        "field": "Left Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Sloping",
+          "D-Normal Sloping",
+          "E-Very Sloping",
+          "F-Slightly Square",
+          "G-Square",
+          "H-Very High square"
+        ],
+        "range_hint": "BS!C14:J14"
+      },
+      {
+        "sheet": "BS",
+        "row": 17,
+        "field": "Right Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Sloping",
+          "D-Normal Sloping",
+          "E-Very Sloping",
+          "F-Slightly Square",
+          "G-Square",
+          "H-Very High square"
+        ],
+        "range_hint": "BS!C17:J17"
+      },
+      {
+        "sheet": "BS",
+        "row": 20,
+        "field": "Forward Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Normal Forward",
+          "E-Very Forward",
+          "F-Slightly Backward",
+          "G-Normal Backward",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C20:J20"
+      },
+      {
+        "sheet": "BS",
+        "row": 23,
+        "field": "Arm Forward /Backward",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Backward",
+          "D-Normal Backward",
+          "E-Very Backward",
+          "F-Slightly Forward",
+          "G-Normal Forward",
+          "H-Very Forward"
+        ],
+        "range_hint": "BS!C23:J23"
+      },
+      {
+        "sheet": "BS",
+        "row": 26,
+        "field": "Chest",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Athletic",
+          "D-Super Athletic",
+          "E-Slightly Outward",
+          "F-Very Outward",
+          "G-Slightly Concave Chest",
+          "H-Very Concave Chest"
+        ],
+        "range_hint": "BS!C26:J26"
+      },
+      {
+        "sheet": "BS",
+        "row": 29,
+        "field": "Hunchback",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Hunched",
+          "D-Super Hunched"
+        ],
+        "range_hint": "BS!C29:F29"
+      },
+      {
+        "sheet": "BS",
+        "row": 32,
+        "field": "Round/Concave Back",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Round Back",
+          "D-Super Round Back",
+          "E-Slightly Concave Back",
+          "F-Super Concave Back"
+        ],
+        "range_hint": "BS!C32:H32"
+      },
+      {
+        "sheet": "BS",
+        "row": 35,
+        "field": "Shoulder Blade(Left)",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Convex Scapula",
+          "D-Very Convex Scapula"
+        ],
+        "range_hint": "BS!C35:F35"
+      },
+      {
+        "sheet": "BS",
+        "row": 38,
+        "field": "Shoulder Blade(Right)",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Convex Scapula",
+          "D-Very Convex Scapula"
+        ],
+        "range_hint": "BS!C38:F38"
+      },
+      {
+        "sheet": "BS",
+        "row": 41,
+        "field": "Stomach",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Big Belly",
+          "D-Big belly",
+          "E-Super Big Belly"
+        ],
+        "range_hint": "BS!C41:G41"
+      },
+      {
+        "sheet": "BS",
+        "row": 44,
+        "field": "Armhole Depth",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Up 0.3cm",
+          "D-Up 0.6cm",
+          "E-Up 0.8cm",
+          "F-Up 1cm",
+          "G-Up 1.2cm",
+          "H-Up 1.4cm",
+          "I-Up 1.8cm",
+          "J-Down 0.3cm",
+          "K-Down 0.6cm",
+          "L-Down 1cm",
+          "M-Down 1.2cm",
+          "N-Down 1.4cm",
+          "O-Down 1.8cm"
+        ],
+        "range_hint": "BS!C44:Q44"
+      },
+      {
+        "sheet": "BS",
+        "row": 47,
+        "field": "Concave Back Waist",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Concave Back Waist",
+          "D-Concave Back Waist",
+          "E-Very Concave Back Waist"
+        ],
+        "range_hint": "BS!C47:G47"
+      },
+      {
+        "sheet": "BS",
+        "row": 50,
+        "field": "Hips",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Upturned Hips",
+          "D-Very Upturned Hips",
+          "E-Slightly Low Hips",
+          "F-Very Low Hips",
+          "G-Slightly Flat",
+          "H-Very Flat"
+        ],
+        "range_hint": "BS!C50:J50"
+      },
+      {
+        "sheet": "BS",
+        "row": 53,
+        "field": "Thigh",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Thick",
+          "D-Very Thick",
+          "E-Slightly Thin",
+          "F-Very Thin"
+        ],
+        "range_hint": "BS!C53:H53"
+      }
+    ]
+  },
+  "shirt": {
+    "SHD": [
+      {
+        "sheet": "SHD",
+        "row": 5,
+        "field": "Fit Requirements",
+        "options": [
+          "Fit",
+          "Tight fit",
+          "Slim fit",
+          "Regular",
+          "Loose fit"
+        ],
+        "range_hint": "SHD!A5:F5"
+      },
+      {
+        "sheet": "SHD",
+        "row": 8,
+        "field": "Collar Styles",
+        "options": [
+          "A-Classic",
+          "B-Spread",
+          "C-Wide Spread",
+          "D-Cutaway",
+          "E-Club Collar",
+          "F-Button-Down",
+          "G-Hidden  Button-Down",
+          "H-Wing Collar",
+          "I-Stand Collar",
+          "J-Special Design"
+        ],
+        "range_hint": "SHD!A8:K8"
+      },
+      {
+        "sheet": "SHD",
+        "row": 11,
+        "field": "Chest Pocket",
+        "options": [
+          "A-No Pocket",
+          "B-Point Pocket",
+          "C-Mitered Pocket",
+          "D-Round Pocket"
+        ],
+        "range_hint": "SHD!A11:E11"
+      },
+      {
+        "sheet": "SHD",
+        "row": 14,
+        "field": "Placket",
+        "options": [
+          "A-Attached Placket(3cm)",
+          "B-French Placket",
+          "C-Cover Placket"
+        ],
+        "range_hint": "SHD!A14:D14"
+      },
+      {
+        "sheet": "SHD",
+        "row": 17,
+        "field": "Cuffs",
+        "options": [
+          "A-1 Button Round",
+          "B-1 Button Angle",
+          "C-1 Button Square",
+          "D-2 Button Round",
+          "E-2 Button Angle",
+          "F-2 Button Square",
+          "G-French Round",
+          "H-French Angle",
+          "I-French Square",
+          "J-Turn Back",
+          "K-Short Sleeve"
+        ],
+        "range_hint": "SHD!A17:L17"
+      },
+      {
+        "sheet": "SHD",
+        "row": 19,
+        "field": "Back Pleat&Dart",
+        "options": [
+          "A-No Pleat",
+          "B-2 Back Darts",
+          "C-Center Pleat",
+          "D-2 Side Pleats",
+          "E-Center Pleat&2 Darts",
+          "F-2 Side Pleats&2 Darts"
+        ],
+        "range_hint": "SHD!A19:G19"
+      },
+      {
+        "sheet": "SHD",
+        "row": 22,
+        "field": "Bottom",
+        "options": [
+          "A-Round",
+          "B-Straight"
+        ],
+        "range_hint": "SHD!A22:C22"
+      },
+      {
+        "sheet": "SHD",
+        "row": 25,
+        "field": "Monogram Position",
+        "options": [
+          "A-Left Cuff",
+          "B-Left Chest",
+          "C-Left French Cuff",
+          "D-Left Belly",
+          "E-Right Cuff",
+          "F-Left Sleeve Opening"
+        ],
+        "range_hint": "SHD!A25:G25"
+      },
+      {
+        "sheet": "SHD",
+        "row": 28,
+        "field": "Contrast",
+        "options": [
+          "A-Collar&Cuffs",
+          "B-Collar"
+        ],
+        "range_hint": "SHD!A28:C28"
+      },
+      {
+        "sheet": "SHD",
+        "row": 31,
+        "field": "Font",
+        "options": [
+          "NO.1",
+          "NO.2",
+          "NO.3",
+          "NO.4",
+          "NO.5",
+          "NO.6",
+          "NO.7",
+          "NO.8"
+        ],
+        "range_hint": "SHD!A31:I31"
+      },
+      {
+        "sheet": "SHD",
+        "row": 34,
+        "field": "Shoulder",
+        "options": [
+          "Square",
+          "Slopping"
+        ],
+        "range_hint": "SHD!A34:C34"
+      },
+      {
+        "sheet": "SHD",
+        "row": 37,
+        "field": "Chest",
+        "options": [
+          "Normal",
+          "Husky",
+          "Muscular"
+        ],
+        "range_hint": "SHD!A37:D37"
+      },
+      {
+        "sheet": "SHD",
+        "row": 40,
+        "field": "Stomach",
+        "options": [
+          "Normal",
+          "Rounded"
+        ],
+        "range_hint": "SHD!A40:C40"
+      },
+      {
+        "sheet": "SHD",
+        "row": 43,
+        "field": "Hips",
+        "options": [
+          "Normal",
+          "Flat"
+        ],
+        "range_hint": "SHD!A43:C43"
+      },
+      {
+        "sheet": "SHD",
+        "row": 46,
+        "field": "Posture",
+        "options": [
+          "Normal",
+          "Hunched"
+        ],
+        "range_hint": "SHD!A46:C46"
+      },
+      {
+        "sheet": "SHD",
+        "row": 49,
+        "field": "Collar Fused:",
+        "options": [
+          "Regular Fused",
+          "Strong Fused",
+          "No Fused"
+        ],
+        "range_hint": "SHD!A49:D49"
+      }
+    ]
+  },
+  "coat": {
+    "JA": [
+      {
+        "sheet": "JA",
+        "row": 5,
+        "field": "1.Fit Requirements",
+        "options": [
+          "A-Tight Fit",
+          "B-Slim Fit(default)",
+          "C-Regular",
+          "D-Loose"
+        ],
+        "range_hint": "JA!A5:E5"
+      },
+      {
+        "sheet": "JA",
+        "row": 8,
+        "field": "2.Craftsmanship",
+        "options": [
+          "A-Half Canvas",
+          "B-Full Canvas",
+          "C-Fused Interlining",
+          "D-Half Handmade Full Canvas",
+          "E-Full Handmade Full Canvas",
+          "F-Quick Trial Fitting",
+          "G-Handmade Trial Fitting",
+          "H-Unstructured&No Canvas",
+          "I-Half Handmade Half Canvas",
+          "J-Full Handmade Half Canvas",
+          "K-Second Basted Fitting",
+          "L-Second Fitting With Fabric"
+        ],
+        "range_hint": "JA!A8:M8"
+      },
+      {
+        "sheet": "JA",
+        "row": 11,
+        "field": "3.Lining Style",
+        "options": [
+          "A-Fully Lining",
+          "B-Half Lining(Fabric&Lining Facing)",
+          "C-No Lining(Fabric Facing)",
+          "D-Regular Unstructured",
+          "E-Unstructured（Nothing&No Sleeve Lining)"
+        ],
+        "range_hint": "JA!A11:F11"
+      },
+      {
+        "sheet": "JA",
+        "row": 14,
+        "field": "4.Shoulder",
+        "options": [
+          "A-Standard Padded(0.8cm)",
+          "B-Pleated&No Padded",
+          "C-Roped Shoulders",
+          "D-Natural Shoulders(No Padded&No Pleated)",
+          "E-Standard Shoulder With Belts",
+          "F-Pleated&0.2cm Lightly Padded",
+          "G-Natural Shoulders (0.2cm Lightly  Padded&No Pleated)",
+          "H-Thin&Standard Padded(0.2cm)",
+          "I-Soft&Standard Padded(0.5cm)",
+          "J-Standard &Thicker Padded(1.2cm)"
+        ],
+        "range_hint": "JA!A14:K14"
+      },
+      {
+        "sheet": "JA",
+        "row": 17,
+        "field": "5.Canvas Structured",
+        "options": [
+          "A-Normal Canvas (3.5 layers)",
+          "B-Soft Canvas(2.5 layers)",
+          "C-Super Soft Canvas(1.5 layers)",
+          "D-Unstructured (No Canvas)",
+          "E-Normal&Soft Canvas(2.5 layers)",
+          "F-Super Soft Canvas(1 layers)"
+        ],
+        "range_hint": "JA!A17:G17"
+      },
+      {
+        "sheet": "JA",
+        "row": 20,
+        "field": "6.Lapel Style",
+        "options": [
+          "A-Notch Lapel",
+          "B-Peak Lapel (Classic slight Curves)",
+          "C-Half Peak Lapel",
+          "D-Classic Lapel",
+          "E-Shawl Lapel (Provide Pictures)",
+          "F-Turndonw Collar",
+          "G-Special Design(Attach pictures)",
+          "H-Straight Stand up Collar",
+          "I-Round Stand up Collar",
+          "J-Trench Coat Collar"
+        ],
+        "range_hint": "JA!A20:K20"
+      },
+      {
+        "sheet": "JA",
+        "row": 23,
+        "field": "8.Pick Stitching",
+        "options": [
+          "A-Pick Stitching（0.9cm）",
+          "B-Sewing（0.9cm）",
+          "C-No  Stitching",
+          "D-Pick Stitching（0.6cm）",
+          "E-Sewing（0.6cm）",
+          "F-All Pick Stitching With Fabric Color(0.9cm)",
+          "G-All Pick Stitching With Fabric Color(0.6cm )"
+        ],
+        "range_hint": "JA!A23:H23"
+      },
+      {
+        "sheet": "JA",
+        "row": 26,
+        "field": "7.Lapel Width",
+        "options": [
+          "2.8in(7cm)",
+          "3 in(8cm)",
+          "3.5in(9cm)",
+          "4 in(10cm)",
+          "4.3in(11cm)",
+          "4.7in(12cm)",
+          "5 in(13cm)",
+          "5.5in(14cm)",
+          "No Lapel"
+        ],
+        "range_hint": "JA!A26:J26"
+      },
+      {
+        "sheet": "JA",
+        "row": 29,
+        "field": "9.Chest Pocket",
+        "options": [
+          "A-Curved",
+          "B-Straight",
+          "C-Left Patch(no flap)",
+          "D-No",
+          "E-Boat",
+          "F-Left Patch Pocket With Point Flap",
+          "G-Left Patch Pocket With Curve Flap",
+          "H-Left&Rigth Patch Pocket Without Flaps",
+          "I-Left&Rigth Patch Pocket With Point Flaps",
+          "J-Left&Rigth Patch Pocket With Curve Flaps"
+        ],
+        "range_hint": "JA!A29:K29"
+      },
+      {
+        "sheet": "JA",
+        "row": 32,
+        "field": "10.Placket Options",
+        "options": [
+          "A-Single 2 Buttons",
+          "B-Single 3 Buttons",
+          "C-Single 3 Roll 2",
+          "D-Double Breasted 4 Roll 2  Buttons",
+          "E-Double Breasted 6 Roll 2 Buttons",
+          "F-Double Breasted 6 Roll 3 Buttons",
+          "G-Single 5 buttons",
+          "H-Hidden buttons",
+          "I-Single 1 Button",
+          "J-Special Design (Attach pictures)"
+        ],
+        "range_hint": "JA!A32:K32"
+      },
+      {
+        "sheet": "JA",
+        "row": 35,
+        "field": "11.Bottom",
+        "options": [
+          "A-Squared Bottom",
+          "B-Sepcial Design"
+        ],
+        "range_hint": "JA!A35:C35"
+      },
+      {
+        "sheet": "JA",
+        "row": 38,
+        "field": "12.Front Pocket",
+        "options": [
+          "A-2 Pockets&flaps",
+          "B-2 Pockets(double piping)&no flaps",
+          "C-2 Pockets(single piping)&no flaps",
+          "D-3 Pockets (with flaps)",
+          "E-3 Pockets (double piping)",
+          "F-Regular Patch Pockets",
+          "G-Regular Patch Pockets With Flap",
+          "H-Regular Patch Pockets &Normal Pocket With flaps",
+          "I-Classic Slanted Pockets"
+        ],
+        "range_hint": "JA!A38:J38"
+      },
+      {
+        "sheet": "JA",
+        "row": 41,
+        "field": "13.Slanted/Straight Flaps",
+        "options": [
+          "A-Straight",
+          "B-Slanted pocket(1.5cm)",
+          "C-Super Slanted pocket(2.5cm)"
+        ],
+        "range_hint": "JA!A41:D41"
+      },
+      {
+        "sheet": "JA",
+        "row": 44,
+        "field": "14.Vent Options",
+        "options": [
+          "A-Single Vents",
+          "B-No Vent",
+          "C-Single Vents With Hidden Accordion Pleats",
+          "D-Single Vents With Buttons"
+        ],
+        "range_hint": "JA!A44:E44"
+      },
+      {
+        "sheet": "JA",
+        "row": 47,
+        "field": "15.Placket  Buttonholes",
+        "options": [
+          "A-Machine Function Buttonholes",
+          "B-Handmade  Function Buttonholes(Extra Charge)"
+        ],
+        "range_hint": "JA!A47:C47"
+      },
+      {
+        "sheet": "JA",
+        "row": 50,
+        "field": "16.Sleeve Buttonhole Style",
+        "options": [
+          "A-Machine Function Buttonholes",
+          "B-Machine Fake Button holes",
+          "C-Handmade Function Buttonholes(Extra Charge)",
+          "D-No Buttonholes"
+        ],
+        "range_hint": "JA!A50:E50"
+      },
+      {
+        "sheet": "JA",
+        "row": 53,
+        "field": "17.Sleeve Buttonhole",
+        "options": [
+          "A-4 Nomal Buttons",
+          "B-4 Stacked Buttons",
+          "C-4 Slanted&Nomal Buttons",
+          "D-4 Slanted&Stacked Buttons",
+          "E-5 Nomal Buttons",
+          "F-5 Stacked Buttons",
+          "G-5 Slanted&Nomal Buttons",
+          "H-5 Slanted&Stacked Buttons",
+          "I-No Buttons",
+          "J-TurnUp  Round(1.8in)",
+          "K-TurnUp  Square(1.8in)",
+          "L-Sleeve With Belts",
+          "M-3 Nomal Buttons",
+          "N-3 Stacked Buttons",
+          "O-3 Slanted&Nomal Buttons",
+          "P-3 Slanted&Stacked Buttons",
+          "Q-Adjustable Buttoned Cuffs For Safari Jacket",
+          "R-Point &Adjustable Buttoned Cuffs For Safari Jacket"
+        ],
+        "range_hint": "JA!A53:S53"
+      },
+      {
+        "sheet": "JA",
+        "row": 56,
+        "field": "18.Lapel Buttonhole(left)",
+        "options": [
+          "A-Machine Function Buttonhole",
+          "B-Machine Fake Buttonhole",
+          "C-No Lapel Buttonhole",
+          "D-Handmade Function Buttonhole (Extra Charge)",
+          "E-05 Handmade  Milanese (Extra Charge)",
+          "E-06 Handmade  Function Milanese (Extra Charge)",
+          "G-10 Handmade  Milanese (Extra Charge)",
+          "H-08 Handmade  Milanese (Extra Charge)",
+          "I-02 Handmade  Milanese (Extra Charge)",
+          "J-01 Handmade  Milanese (Extra Charge)"
+        ],
+        "range_hint": "JA!A56:K56"
+      },
+      {
+        "sheet": "JA",
+        "row": 59,
+        "field": "19.Tuxedo Satin Position",
+        "options": [
+          "A-Lapel",
+          "B-Lapel+Pocket piping",
+          "C-Lapel+Pocket piping+Breasted pocket",
+          "D-Collar+Lapel",
+          "E-Collar+Lapel +Pocket piping",
+          "F-Collar+Lapel +Breasted pocket +Pocket piping",
+          "G-Collar+Lapel +Pocket piping+Cuffs"
+        ],
+        "range_hint": "JA!A59:H59"
+      },
+      {
+        "sheet": "JA",
+        "row": 62,
+        "field": "20.Sleeve Lining",
+        "options": [
+          "A-Same as Main Lining",
+          "B-Light Anti-static Lining",
+          "C-Dark Anti-static Lining"
+        ],
+        "range_hint": "JA!A62:D62"
+      },
+      {
+        "sheet": "JA",
+        "row": 65,
+        "field": "21.Label Position",
+        "options": [
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "JA!A65:H65"
+      },
+      {
+        "sheet": "JA",
+        "row": 68,
+        "field": "22.Flaps Height",
+        "options": [
+          "No Flaps",
+          "2in(5cm)",
+          "2.2in(5.5cm)",
+          "2.4in(6cm)",
+          "2.5in(6.5cm)",
+          "2.7in(7cm)",
+          "3in(7.5cm)"
+        ],
+        "range_hint": "JA!A68:H68"
+      },
+      {
+        "sheet": "JA",
+        "row": 71,
+        "field": "23.Sweat Pads",
+        "options": [
+          "A-Half Round With Lining",
+          "B-Half Round With Fabric",
+          "C-Heart With Lining",
+          "D-'U' With Lining",
+          "F-'U' With Fabric",
+          "G-Simple With Lining"
+        ],
+        "range_hint": "JA!A71:G71"
+      },
+      {
+        "sheet": "JA",
+        "row": 74,
+        "field": "24.Monogram Position",
+        "options": [
+          "A-Inside left pocket",
+          "B-Inside right pocket",
+          "C-On the Collar Felt",
+          "D-On Small Fabric (below the left inner pocket)",
+          "E-On Small Fabric (below the right inner pocket)"
+        ],
+        "range_hint": "JA!A74:F74"
+      },
+      {
+        "sheet": "JA",
+        "row": 77,
+        "field": "Monogram Font",
+        "options": [
+          "NO.1",
+          "NO.2",
+          "NO.3",
+          "NO.4",
+          "NO.5",
+          "NO.6",
+          "NO.7",
+          "NO.8",
+          "NO.21",
+          "NO.22",
+          "NO.23",
+          "NO.24",
+          "NO.25",
+          "NO.26",
+          "NO.27",
+          "NO.28"
+        ],
+        "range_hint": "JA!A77:Q77"
+      },
+      {
+        "sheet": "JA",
+        "row": 80,
+        "field": "25.Bartacks",
+        "options": [
+          "No",
+          "Handmade",
+          "Machine"
+        ],
+        "range_hint": "JA!A80:D80"
+      },
+      {
+        "sheet": "JA",
+        "row": 83,
+        "field": "26.Inner Pocket",
+        "options": [
+          "A-2 Big Pockets&Left Pen Pocket(Double Piping)",
+          "B-2 Big Pockets&Left Pen Pocket(Double Piping)&Lower Pocket",
+          "C-2 Big Pockets&Left Pen Pocket(Drop-shaped)",
+          "D-2 Big Pockets&Left Pen Pocket(Drop-shaped)&Lower Pocket",
+          "E-2 Big Pockets&Left Pen Pocket(Double Piping) With Lining",
+          "F-2 Big Pockets&Left Pen Pocket(Double Piping)&Lower Pocket  With Lining",
+          "G-2 Big Pockets&Left Pen Pocket(Drop-shaped) With Lining",
+          "H-2 Big Pockets&Left Pen Pocket(Drop-shaped)&Lower Pocket With Lining"
+        ],
+        "range_hint": "JA!A83:I83"
+      },
+      {
+        "sheet": "JA",
+        "row": 86,
+        "field": "27.Inner Facing",
+        "options": [
+          "A-Curve Facing With Pick Stitching",
+          "B-Small Curve Facing With Pick Stitching",
+          "C-Small Point Facing With Pick Stitching",
+          "D-No Facing With A Small Point Patch",
+          "E-No Facing",
+          "F-Half Curve Facing",
+          "G-Curve Facing&Pick Stitching+Piping",
+          "H-NORMAL"
+        ],
+        "range_hint": "JA!A86:I86"
+      }
+    ],
+    "PN": [
+      {
+        "sheet": "PN",
+        "row": 4,
+        "field": "1.Side Pocket Style",
+        "options": [
+          "A-Slant pockets",
+          "B-Slant pockets+inside phone pocket",
+          "C-Side Pocket (double piping)",
+          "D-Side Pocket (single piping)",
+          "E-Side Pocket (seam)",
+          "F-Jeans pockets"
+        ],
+        "range_hint": "PN!A4:G4"
+      },
+      {
+        "sheet": "PN",
+        "row": 7,
+        "field": "2.Pleats",
+        "options": [
+          "A-No pleat",
+          "B-Single pleats(Pleats OutWard)",
+          "C-Double pleats(Pleats OutWard)",
+          "D-Point Pleats（Face to face pleats）",
+          "E-Single pleats(Pleats InWard)",
+          "F-Double pleats(Pleats InWard)"
+        ],
+        "range_hint": "PN!A7:G7"
+      },
+      {
+        "sheet": "PN",
+        "row": 10,
+        "field": "3.Waistband Style",
+        "options": [
+          "A-Belt Loops",
+          "B-Side Adjusters  1.6 in(4cm)",
+          "C-Side Adjusters  2 in(5.5cm)",
+          "D-Gurkha waist  2 in(5.5cm)",
+          "E-Special Design(Attach Pictures Please)",
+          "F-Side Adjusters&Right 2 Extansion 2 in(5.5cm)",
+          "G-Gurkha Waist Extend Left&Right 2 in(5.5cm)",
+          "H-Side Adjusters 3 in(7.5cm)",
+          "I-Hidden Elastic Adjustable",
+          "J-Side Adjusters  1.4 in(3.5cm)"
+        ],
+        "range_hint": "PN!A10:K10"
+      },
+      {
+        "sheet": "PN",
+        "row": 13,
+        "field": "4.Waistband Extension",
+        "options": [
+          "A-Sharp waistband extension",
+          "B-Square waistband extension",
+          "C-Rounded waistband extension",
+          "D-No waistband extension"
+        ],
+        "range_hint": "PN!A13:E13"
+      },
+      {
+        "sheet": "PN",
+        "row": 16,
+        "field": "5.Belt Loops",
+        "options": [
+          "A-6 Belt Loops",
+          "B-8 Belt Loops",
+          "C-No Belt Loops",
+          "D-1 Belt Loops"
+        ],
+        "range_hint": "PN!A16:E16"
+      },
+      {
+        "sheet": "PN",
+        "row": 19,
+        "field": "6.Watch Pocket",
+        "options": [
+          "A-No Watch Pockets",
+          "B-Watch Pocket With Curve Flap",
+          "C-Watch Pocket With Point Flap",
+          "D-Watch Pocket Without Flap"
+        ],
+        "range_hint": "PN!A19:E19"
+      },
+      {
+        "sheet": "PN",
+        "row": 22,
+        "field": "7.Pants Lining",
+        "options": [
+          "A-Front half lining",
+          "B-Front & back half lining",
+          "C-Full lining",
+          "D-No lining"
+        ],
+        "range_hint": "PN!A22:E22"
+      },
+      {
+        "sheet": "PN",
+        "row": 24,
+        "field": "9.Back Pockets",
+        "options": [
+          "A-Double piping pockets+buttonholes+buttons",
+          "B-Single piping pockets+buttonholes+buttons",
+          "C-Double piping pockets（No buttons）",
+          "D-Single piping pockets（No buttons）",
+          "E-Double piping pockets+peach flaps+buttonholes+buttons",
+          "F-Right double  pocket +peach flap,no left pocket",
+          "G-Left double pocket +peach flap,no right pocket",
+          "H-Only Left Double Piping Pocket With Buttons",
+          "I-Only Left Single Piping Pocket With Buttons",
+          "J-Only Right Double Piping Pocket With Buttons",
+          "K-Only Right Single Piping Pocket With Buttons",
+          "L-No Pockets"
+        ],
+        "range_hint": "PN!A24:M24"
+      },
+      {
+        "sheet": "PN",
+        "row": 27,
+        "field": "11.Inner Waistbamd",
+        "options": [
+          "A-White Anti-slip Tape",
+          "B-Black Anti-slip Tape",
+          "C-With Fabric",
+          "D-With Fabric&Stiff Waistband"
+        ],
+        "range_hint": "PN!A27:E27"
+      },
+      {
+        "sheet": "PN",
+        "row": 30,
+        "field": "12.Label Position",
+        "options": [
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "PN!A30:H30"
+      },
+      {
+        "sheet": "PN",
+        "row": 33,
+        "field": "13.Pants Bottom",
+        "options": [
+          "A-Inner hem 6cm(Default )",
+          "B-pant cuffs 4cm",
+          "C-pant cuffs 5cm",
+          "D-Horseshoes cuffs",
+          "E-Unfinished cuffs"
+        ],
+        "range_hint": "PN!A33:F33"
+      },
+      {
+        "sheet": "PN",
+        "row": 36,
+        "field": "14.Suspenders Inside",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "range_hint": "PN!A36:C36"
+      },
+      {
+        "sheet": "PN",
+        "row": 39,
+        "field": "15.Side Adjusters",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "range_hint": "PN!A39:C39"
+      }
+    ],
+    "VE": [
+      {
+        "sheet": "VE",
+        "row": 4,
+        "field": "1.Lapel Style",
+        "options": [
+          "A-\"V\"",
+          "B-\"U\"",
+          "C-Middle Shawl lapel (attach pic)",
+          "D-Big Shawl lapel (attach pic)",
+          "E-Point Shawl lapel (attach pic)",
+          "F-Notch lapel",
+          "G-Peak lapel",
+          "H-Shawl lapel with \"U\"  (attach pic)",
+          "I-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A4:J4"
+      },
+      {
+        "sheet": "VE",
+        "row": 7,
+        "field": "3.Placket Options",
+        "options": [
+          "A-Single Breasted  3 buttons",
+          "B-Single Breasted  4 buttons",
+          "C-Single Breasted  5 buttons",
+          "D-Single Breasted  6 buttons",
+          "E-Double Breasted 6 buttons",
+          "F-Double Breasted 6 buttons  with slant placket",
+          "G-Double Breasted  5 buttons",
+          "H-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A7:I7"
+      },
+      {
+        "sheet": "VE",
+        "row": 10,
+        "field": "Lapel width",
+        "options": [
+          "No",
+          "2in(5cm)",
+          "2.4in(6cm)",
+          "2.8in(7cm)",
+          "3 in(8cm)",
+          "3.5in(9cm)",
+          "4 in(10cm)",
+          "4.3in(11cm)",
+          "4.7in(12cm）"
+        ],
+        "range_hint": "VE!A10:J10"
+      },
+      {
+        "sheet": "VE",
+        "row": 13,
+        "field": "2.Chest Pocket",
+        "options": [
+          "A-No Pocket",
+          "B-Staight Pocket"
+        ],
+        "range_hint": "VE!A13:C13"
+      },
+      {
+        "sheet": "VE",
+        "row": 16,
+        "field": "4.Front Pocket",
+        "options": [
+          "A-Single Piping Pocket（2.5cm）",
+          "B-Double Piping Pockets（0.5cm）",
+          "C-Patch Pockets",
+          "D-Pockets&flaps",
+          "E-No Pockets"
+        ],
+        "range_hint": "VE!A16:F16"
+      },
+      {
+        "sheet": "VE",
+        "row": 19,
+        "field": "5.Vest Bottom",
+        "options": [
+          "A-Sharp Bottom+Straight Placket",
+          "B-Straight Bottom+Straight Placket",
+          "C-Sharp Bottom+Slant Placket",
+          "D-Straight Bottom+Slant Placket",
+          "E-Special Design (attach pic)"
+        ],
+        "range_hint": "VE!A19:F19"
+      },
+      {
+        "sheet": "VE",
+        "row": 22,
+        "field": "6.Back Material",
+        "options": [
+          "A-Same as lining",
+          "B-Fabric Back"
+        ],
+        "range_hint": "VE!A22:C22"
+      },
+      {
+        "sheet": "VE",
+        "row": 25,
+        "field": "7.Back Belt",
+        "options": [
+          "A-Belt",
+          "B-No Belt"
+        ],
+        "range_hint": "VE!A25:C25"
+      },
+      {
+        "sheet": "VE",
+        "row": 28,
+        "field": "8.Label Position",
+        "options": [
+          "A-Nothing",
+          "A-Nothing",
+          "B-Left Your Label & No Fabric Label",
+          "C-Left Your Logo & Right Fabric Label",
+          "D-No Your Label& Right Fabric Label",
+          "E-Right Your Label & No Fabric Label",
+          "F-Right Your Logo & Left Fabric Label",
+          "G-No Your Label& Left Fabric Label"
+        ],
+        "range_hint": "VE!A28:I28"
+      }
+    ],
+    "BS": [
+      {
+        "sheet": "BS",
+        "row": 3,
+        "field": "Body Shape",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Athletic",
+          "D-Slightly Fat",
+          "E-Very Fat",
+          "F-Super Fat",
+          "G-Slightly Thin",
+          "H-Super Thin"
+        ],
+        "range_hint": "BS!C3:J3"
+      },
+      {
+        "sheet": "BS",
+        "row": 5,
+        "field": "Posture",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Very Forward",
+          "E-Slightly Backword",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C5:H5"
+      },
+      {
+        "sheet": "BS",
+        "row": 8,
+        "field": "Head",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Very Forward",
+          "E-Slightly Backward",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C8:H8"
+      },
+      {
+        "sheet": "BS",
+        "row": 11,
+        "field": "Neck",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Thick",
+          "D-Very Thick",
+          "E-Slightly Thin",
+          "F-Very Thin"
+        ],
+        "range_hint": "BS!C11:H11"
+      },
+      {
+        "sheet": "BS",
+        "row": 14,
+        "field": "Left Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Sloping",
+          "D-Normal Sloping",
+          "E-Very Sloping",
+          "F-Slightly Square",
+          "G-Square",
+          "H-Very High square"
+        ],
+        "range_hint": "BS!C14:J14"
+      },
+      {
+        "sheet": "BS",
+        "row": 17,
+        "field": "Right Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Sloping",
+          "D-Normal Sloping",
+          "E-Very Sloping",
+          "F-Slightly Square",
+          "G-Square",
+          "H-Very High square"
+        ],
+        "range_hint": "BS!C17:J17"
+      },
+      {
+        "sheet": "BS",
+        "row": 20,
+        "field": "Forward Shoulder",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Forward",
+          "D-Normal Forward",
+          "E-Very Forward",
+          "F-Slightly Backward",
+          "G-Normal Backward",
+          "F-Very Backward"
+        ],
+        "range_hint": "BS!C20:J20"
+      },
+      {
+        "sheet": "BS",
+        "row": 23,
+        "field": "Arm Forward /Backward",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Backward",
+          "D-Normal Backward",
+          "E-Very Backward",
+          "F-Slightly Forward",
+          "G-Normal Forward",
+          "H-Very Forward"
+        ],
+        "range_hint": "BS!C23:J23"
+      },
+      {
+        "sheet": "BS",
+        "row": 26,
+        "field": "Chest",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Athletic",
+          "D-Super Athletic",
+          "E-Slightly Outward",
+          "F-Very Outward",
+          "G-Slightly Concave Chest",
+          "H-Very Concave Chest"
+        ],
+        "range_hint": "BS!C26:J26"
+      },
+      {
+        "sheet": "BS",
+        "row": 29,
+        "field": "Hunchback",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Hunched",
+          "D-Super Hunched"
+        ],
+        "range_hint": "BS!C29:F29"
+      },
+      {
+        "sheet": "BS",
+        "row": 32,
+        "field": "Round/Concave Back",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Round Back",
+          "D-Super Round Back",
+          "E-Slightly Concave Back",
+          "F-Super Concave Back"
+        ],
+        "range_hint": "BS!C32:H32"
+      },
+      {
+        "sheet": "BS",
+        "row": 35,
+        "field": "Shoulder Blade(Left)",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Convex Scapula",
+          "D-Very Convex Scapula"
+        ],
+        "range_hint": "BS!C35:F35"
+      },
+      {
+        "sheet": "BS",
+        "row": 38,
+        "field": "Shoulder Blade(Right)",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Convex Scapula",
+          "D-Very Convex Scapula"
+        ],
+        "range_hint": "BS!C38:F38"
+      },
+      {
+        "sheet": "BS",
+        "row": 41,
+        "field": "Stomach",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Big Belly",
+          "D-Big belly",
+          "E-Super Big Belly"
+        ],
+        "range_hint": "BS!C41:G41"
+      },
+      {
+        "sheet": "BS",
+        "row": 44,
+        "field": "Armhole Depth",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Up 0.3cm",
+          "D-Up 0.6cm",
+          "E-Up 0.8cm",
+          "F-Up 1cm",
+          "G-Up 1.2cm",
+          "H-Up 1.4cm",
+          "I-Up 1.8cm",
+          "J-Down 0.3cm",
+          "K-Down 0.6cm",
+          "L-Down 1cm",
+          "M-Down 1.2cm",
+          "N-Down 1.4cm",
+          "O-Down 1.8cm"
+        ],
+        "range_hint": "BS!C44:Q44"
+      },
+      {
+        "sheet": "BS",
+        "row": 47,
+        "field": "Concave Back Waist",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Concave Back Waist",
+          "D-Concave Back Waist",
+          "E-Very Concave Back Waist"
+        ],
+        "range_hint": "BS!C47:G47"
+      },
+      {
+        "sheet": "BS",
+        "row": 50,
+        "field": "Hips",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Upturned Hips",
+          "D-Very Upturned Hips",
+          "E-Slightly Low Hips",
+          "F-Very Low Hips",
+          "G-Slightly Flat",
+          "H-Very Flat"
+        ],
+        "range_hint": "BS!C50:J50"
+      },
+      {
+        "sheet": "BS",
+        "row": 53,
+        "field": "Thigh",
+        "options": [
+          "A-Unsure",
+          "B-Regular",
+          "C-Slightly Thick",
+          "D-Very Thick",
+          "E-Slightly Thin",
+          "F-Very Thin"
+        ],
+        "range_hint": "BS!C53:H53"
+      }
+    ]
+  },
+  "factory_pattern_adjustments_zh": [
+    {
+      "row": 57,
+      "id": "1.",
+      "field_zh": "领宽(整体)",
+      "purpose_zh": "处理脖子粗细问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1.0cm",
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1.0cm"
+      ]
+    },
+    {
+      "row": 58,
+      "id": "2.",
+      "field_zh": "后领下挖",
+      "purpose_zh": "处理后领起折问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1.0cm",
+        "-1.2cm",
+        "-1.4cm"
+      ]
+    },
+    {
+      "row": 59,
+      "id": "3.",
+      "field_zh": "前横开领",
+      "purpose_zh": null,
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1.0cm",
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1.0cm"
+      ]
+    },
+    {
+      "row": 60,
+      "id": "4.",
+      "field_zh": "后横开领",
+      "purpose_zh": "处理后领空或太紧卡脖子问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1.0cm",
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1.0cm"
+      ]
+    },
+    {
+      "row": 61,
+      "id": "5.",
+      "field_zh": "左肩斜",
+      "purpose_zh": "处理溜肩,平肩问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.5cm",
+        "-1.8cm",
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+1.8cm"
+      ]
+    },
+    {
+      "row": 62,
+      "id": "6.",
+      "field_zh": "右肩斜",
+      "purpose_zh": "处理溜肩,平肩问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.5cm",
+        "-1.8cm",
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+1.8cm"
+      ]
+    },
+    {
+      "row": 63,
+      "id": "7.",
+      "field_zh": "前冲肩",
+      "purpose_zh": "处理前冲肩问题",
+      "options": [
+        "0.3cm",
+        "0.6cm",
+        "0.8cm",
+        "1cm",
+        "1.2cm",
+        "1.5cm"
+      ]
+    },
+    {
+      "row": 64,
+      "id": "8.",
+      "field_zh": "后掰肩",
+      "purpose_zh": "处理挺胸导致的肩部往后问题",
+      "options": [
+        "0.3cm",
+        "0.6cm",
+        "0.8cm",
+        "1cm",
+        "1.2cm",
+        "1.5cm"
+      ]
+    },
+    {
+      "row": 65,
+      "id": "9.",
+      "field_zh": "后杠肩",
+      "purpose_zh": "处理后肩多量,前肩拉扯问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 66,
+      "id": "10.",
+      "field_zh": "驼背",
+      "purpose_zh": "处理整体驼背问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 67,
+      "id": "11.",
+      "field_zh": "圆背",
+      "purpose_zh": "处理背部肌肉发达或挺胸导致的多量问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 68,
+      "id": "12.",
+      "field_zh": "左肩胛骨",
+      "purpose_zh": "处理后背肩胛骨突出问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm"
+      ]
+    },
+    {
+      "row": 69,
+      "id": "13.",
+      "field_zh": "右肩胛骨",
+      "purpose_zh": "处理后背肩胛骨突出问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm"
+      ]
+    },
+    {
+      "row": 70,
+      "id": "14.",
+      "field_zh": "手臂向前",
+      "purpose_zh": "处理手臂靠前问题",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm"
+      ]
+    },
+    {
+      "row": 71,
+      "id": "15.",
+      "field_zh": "手臂向后",
+      "purpose_zh": "处理手臂靠后问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm"
+      ]
+    },
+    {
+      "row": 72,
+      "id": "16.",
+      "field_zh": "袖肘加减",
+      "purpose_zh": "处理袖肘大小问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.5cm",
+        "-2cm",
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 73,
+      "id": "17.",
+      "field_zh": "袖山头高度",
+      "purpose_zh": "处理二头肌处断袖问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm"
+      ]
+    },
+    {
+      "row": 74,
+      "id": "18.",
+      "field_zh": "袖肘弯势",
+      "purpose_zh": "处理肘关节至袖口的弯势",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm"
+      ]
+    },
+    {
+      "row": 75,
+      "id": "19.",
+      "field_zh": "袖笼深度",
+      "purpose_zh": "处理袖笼深浅,便于抬手",
+      "options": [
+        "改浅0.3cm",
+        "改浅0.6cm",
+        "改浅0.8cm",
+        "改浅1cm",
+        "改浅1.2cm",
+        "改浅1.4cm",
+        "改浅1.8cm",
+        "改深0.3cm",
+        "改深0.6cm",
+        "改深1cm",
+        "改深1.2cm",
+        "改深1.4cm",
+        "改深1.8cm"
+      ]
+    },
+    {
+      "row": 76,
+      "id": "20.",
+      "field_zh": "袖笼宽度",
+      "purpose_zh": "处理希望手臂能自由活动问题",
+      "options": [
+        "整圈+0.4cm",
+        "整圈+0.6cm",
+        "整圈+0.8cm",
+        "整圈+1cm",
+        "整圈+1.2cm",
+        "整圈+1.4cm"
+      ]
+    },
+    {
+      "row": 77,
+      "id": "21.",
+      "field_zh": "加减撇门-增加前襟（大肚腩）",
+      "purpose_zh": "处理凸肚体-加减侧缝",
+      "options": [
+        "减小撇门量0.6cm",
+        "减小撇门量1cm",
+        "减小撇门量1.6cm",
+        "减小撇门量2.2cm",
+        "增加撇门量0.6cm",
+        "增加撇门量1cm",
+        "增加撇门量1.6cm",
+        "增加撇门量2.2cm"
+      ]
+    },
+    {
+      "row": 78,
+      "id": "22.",
+      "field_zh": "加减肚省-增加腹褶（大肚腩）",
+      "purpose_zh": "处理凸肚体-加减肚省",
+      "options": [
+        "增加肚省0.6cm",
+        "增加肚省1cm",
+        "增加肚省1.6cm",
+        "增加肚省2.2cm",
+        "增加肚省2.8cm"
+      ]
+    },
+    {
+      "row": 79,
+      "id": "23.",
+      "field_zh": "后背长(后腰节高度)",
+      "purpose_zh": "配合处理圆背或腰高低问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 80,
+      "id": "24.",
+      "field_zh": "后背宽度(加减中缝)",
+      "purpose_zh": "辅助处理圆背或肩胛骨凸出等问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "+0.3cm",
+        "+0.6cm"
+      ]
+    },
+    {
+      "row": 81,
+      "id": "25.",
+      "field_zh": "后背宽度(加减两侧)",
+      "purpose_zh": "辅助处理圆背或肩胛骨凸出等问题",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "+0.3cm",
+        "+0.6cm"
+      ]
+    },
+    {
+      "row": 82,
+      "id": "26.",
+      "field_zh": "后胸围(加减两侧)",
+      "purpose_zh": "处理后背或后胸量不够问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "-0.5cm",
+        "-1cm"
+      ]
+    },
+    {
+      "row": 83,
+      "id": "27.",
+      "field_zh": "后凹腰(加减中缝)",
+      "purpose_zh": "处理凹腰问题",
+      "options": [
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm"
+      ]
+    },
+    {
+      "row": 84,
+      "id": "28.",
+      "field_zh": "后腹围(加减两侧)",
+      "purpose_zh": "处理凹腰问题",
+      "options": [
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm"
+      ]
+    },
+    {
+      "row": 85,
+      "id": "29.",
+      "field_zh": "后下摆(含后臀)",
+      "purpose_zh": "处理臀围过大或翘臀导致的问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 86,
+      "id": "30.",
+      "field_zh": "后肚围",
+      "purpose_zh": "处理胖体凹腰问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 87,
+      "id": "31.",
+      "field_zh": "前胸宽",
+      "purpose_zh": "处理前胸宽度宽窄",
+      "options": [
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.6cm",
+        "-2cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.6cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 88,
+      "id": "32.",
+      "field_zh": "驳头起空(多量）",
+      "purpose_zh": "处理含胸,驳头起空",
+      "options": [
+        "-0.3cm",
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 89,
+      "id": "33.",
+      "field_zh": "前胸省加减",
+      "purpose_zh": "处理胸肌发达或大奶胸",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 90,
+      "id": "34.",
+      "field_zh": "领口省",
+      "purpose_zh": "处理胸肌发达或大奶胸",
+      "options": [
+        "+0.3cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.5cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 91,
+      "id": "35.",
+      "field_zh": "前胸围加减",
+      "purpose_zh": "处理发达胸肌,大奶胸或修身问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 92,
+      "id": "36.",
+      "field_zh": "前腹围加减",
+      "purpose_zh": "处理发达腹肌或修身问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 93,
+      "id": "37.",
+      "field_zh": "前肚围加减",
+      "purpose_zh": "处理发达腹肌或修身问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 94,
+      "id": "38.",
+      "field_zh": "前下摆围",
+      "purpose_zh": "处理下摆起空或量不够外翘问题",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm"
+      ]
+    },
+    {
+      "row": 95,
+      "id": "39.",
+      "field_zh": "下口袋位置升降",
+      "purpose_zh": "处理口袋位置高低",
+      "options": [
+        "上升0.5cm",
+        "上升1cm",
+        "上升1.5cm",
+        "上升2cm",
+        "下移0.5cm",
+        "下移1cm",
+        "下移1.5cm",
+        "下移2cm"
+      ]
+    },
+    {
+      "row": 96,
+      "id": "40.",
+      "field_zh": "后叉高度升降",
+      "purpose_zh": "默认版基础上加减后叉高度",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "+2cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm",
+        "-2cm"
+      ]
+    },
+    {
+      "row": 97,
+      "id": "41.",
+      "field_zh": "川口高度升降",
+      "purpose_zh": "默认版基础上加减川口高度",
+      "options": [
+        "-0.6cm",
+        "-0.8cm",
+        "-1cm",
+        "-1.2cm",
+        "-1.6cm",
+        "-2cm",
+        "+0.6cm",
+        "+0.8cm",
+        "+1cm",
+        "+1.2cm",
+        "+1.6cm",
+        "+2cm"
+      ]
+    },
+    {
+      "row": 98,
+      "id": "42.",
+      "field_zh": "首扣距离高度升降",
+      "purpose_zh": "默认版基础上加减首扣距离",
+      "options": [
+        "+0.5cm",
+        "+1cm",
+        "+1.5cm",
+        "+2cm",
+        "+3cm",
+        "-0.5cm",
+        "-1cm",
+        "-1.5cm",
+        "-2cm",
+        "-3cm"
+      ]
+    },
+    {
+      "row": 99,
+      "id": "43.",
+      "field_zh": "备缝",
+      "purpose_zh": "指定三围预留备缝量",
+      "options": [
+        "2cm",
+        "3cm"
+      ]
+    }
+  ],
+  "shared_quantity": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ]
+}

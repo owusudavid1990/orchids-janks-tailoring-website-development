@@ -1,0 +1,508 @@
+import { listBookings, type BookingRow } from "@/lib/bookings-store";
+import {
+  archiveClient,
+  createClient,
+  getClient,
+  getCurrentProfile,
+  isSetupError,
+  listClients,
+  listPhotos,
+  saveProfileVersion,
+  signPhotoUrls,
+  updateClient,
+  uploadPhoto,
+  deletePhoto,
+  type ClientPhoto,
+  type ClientRecord,
+} from "@/lib/crm-store";
+import { supabaseAdmin } from "@/lib/supabase-admin";
+import { EXAMPLE_EMAIL, exampleDocument } from "@/lib/crm/example";
+import {
+  bookingsForClient,
+  buildReminders,
+  documentFromProfile,
+  encodePhotoMeta,
+  londonToday,
+  parsePhotoMeta,
+  type BookingMatchInput,
+  type CrmDocument,
+  type Order,
+  type PhotoMeta,
+  type Reminder,
+} from "@/lib/crm/logic";
+
+export interface CrmPhoto extends ClientPhoto {
+  url: string | null;
+  meta: PhotoMeta;
+}
+
+export interface ClientSummary {
+  id: string;
+  firstName: string;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
+  heightCm: number | null;
+  weightKg: number | null;
+  customerCode: string;
+  isExample: boolean;
+  updatedAt: string;
+  thumbnailUrl: string | null;
+  initials: string;
+  orders: {
+    id: string;
+    type: Order["type"];
+    orderNo: string;
+    status: Order["status"];
+    orderDate: string;
+    deliveryDate: string;
+    price: number | null;
+    deposit: number | null;
+    paidStatus: Order["payment"]["paidStatus"];
+  }[];
+  nextBooking: { id: string; date: string; time: string; service: string } | null;
+}
+
+export function fixtureEnabled(): boolean {
+  return process.env.CRM_FIXTURE === "1" && process.env.NODE_ENV !== "production";
+}
+
+interface FixtureRow {
+  client: ClientRecord;
+  doc: CrmDocument;
+  photos: CrmPhoto[];
+}
+
+const fixture = new Map<string, FixtureRow>();
+
+function ensureFixture() {
+  if (fixture.size > 0) return;
+  const seeded = exampleDocument();
+  const id = "example-james-hart";
+  const now = new Date().toISOString();
+  fixture.set(id, {
+    client: {
+      id,
+      created_at: now,
+      updated_at: now,
+      first_name: seeded.client.first_name,
+      last_name: seeded.client.last_name,
+      email: seeded.client.email,
+      phone: seeded.client.phone,
+      height_cm: seeded.client.height_cm,
+      weight_kg: seeded.client.weight_kg,
+      notes: seeded.client.notes,
+      archived: false,
+    },
+    doc: seeded.doc,
+    photos: [],
+  });
+}
+
+function toBookingInput(row: BookingRow): BookingMatchInput {
+  return {
+    id: row.id,
+    email: row.email,
+    phone: row.phone,
+    bookingDate: row.booking_date,
+    bookingTime: row.booking_time,
+    service: row.service,
+    firstName: row.first_name,
+    lastName: row.last_name,
+    status: row.status,
+  };
+}
+
+async function safeBookings(): Promise<BookingMatchInput[]> {
+  if (fixtureEnabled()) {
+    const today = londonToday();
+    return [{
+      id: "example-booking",
+      email: EXAMPLE_EMAIL,
+      phone: "07700900123",
+      bookingDate: today,
+      bookingTime: "14:00",
+      service: "EXAMPLE home consultation",
+      firstName: "James",
+      lastName: "Hart",
+      status: "confirmed",
+    }];
+  }
+  const result = await listBookings();
+  if (!result.ok) return [];
+  return result.bookings.map(toBookingInput);
+}
+
+function summarise(client: ClientRecord, doc: CrmDocument, thumbnailUrl: string | null, bookings: BookingMatchInput[]): ClientSummary {
+  const name = `${client.first_name} ${client.last_name ?? ""}`.trim();
+  const matched = bookingsForClient(
+    { email: client.email, phone: client.phone, links: doc.bookingLinks },
+    bookings
+  ).filter((item) => item.booking.status !== "cancelled" && item.booking.bookingDate >= londonToday());
+  const next = matched[0]?.booking;
+  return {
+    id: client.id,
+    firstName: client.first_name,
+    lastName: client.last_name,
+    email: client.email,
+    phone: client.phone,
+    heightCm: client.height_cm,
+    weightKg: client.weight_kg,
+    customerCode: doc.customerCode,
+    isExample: doc.isExample || /EXAMPLE/i.test(client.notes ?? ""),
+    updatedAt: client.updated_at,
+    thumbnailUrl,
+    initials: `${client.first_name.charAt(0)}${(client.last_name ?? "").charAt(0)}`.toUpperCase(),
+    orders: doc.orders.map((order) => ({
+      id: order.id,
+      type: order.type,
+      orderNo: order.orderNo,
+      status: order.status,
+      orderDate: order.orderDate,
+      deliveryDate: order.deliveryDate,
+      price: order.payment.price,
+      deposit: order.payment.deposit,
+      paidStatus: order.payment.paidStatus,
+    })),
+    nextBooking: next ? { id: next.id, date: next.bookingDate, time: next.bookingTime, service: next.service } : null,
+  };
+}
+
+async function thumbsFor(clients: ClientRecord[]): Promise<Map<string, string | null>> {
+  const urls = new Map<string, string | null>();
+  if (clients.length === 0 || fixtureEnabled()) return urls;
+  const { data, error } = await supabaseAdmin
+    .from("crm_client_photos")
+    .select("*")
+    .in("client_id", clients.map((client) => client.id));
+  if (error || !data) return urls;
+  const chosen = new Map<string, ClientPhoto>();
+  for (const photo of data as ClientPhoto[]) {
+    const meta = parsePhotoMeta(photo.caption);
+    const current = chosen.get(photo.client_id);
+    if (!current || (meta.kind === "front" && parsePhotoMeta(current.caption).kind !== "front")) {
+      chosen.set(photo.client_id, photo);
+    }
+  }
+  const signed = await signPhotoUrls([...chosen.values()]);
+  for (const photo of signed) urls.set(photo.client_id, photo.url);
+  return urls;
+}
+
+export async function listWorkspace(): Promise<{ clients: ClientSummary[]; reminders: Reminder[]; error?: string }> {
+  const bookings = await safeBookings();
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const clients = [...fixture.values()].filter((row) => !row.client.archived).map((row) => summarise(row.client, row.doc, null, bookings));
+    return { clients, reminders: remindersFor(clients, fixtureDocs(), bookings) };
+  }
+
+  try {
+    const records = await listClients();
+    const ids = records.map((client) => client.id);
+    const docs = new Map<string, CrmDocument>();
+    if (ids.length) {
+      const { data, error } = await supabaseAdmin.from("crm_profile_versions").select("*").in("client_id", ids).eq("is_current", true);
+      if (error) throw new Error(error.message);
+      for (const row of data ?? []) docs.set(row.client_id, documentFromProfile(row.data).doc);
+    }
+    const thumbs = await thumbsFor(records);
+    const clients = records.map((client) => summarise(client, docs.get(client.id) ?? documentFromProfile(null).doc, thumbs.get(client.id) ?? null, bookings));
+    const full = records.map((client) => ({
+      id: client.id,
+      name: `${client.first_name} ${client.last_name ?? ""}`.trim(),
+      email: client.email,
+      phone: client.phone,
+      doc: docs.get(client.id) ?? documentFromProfile(null).doc,
+    }));
+    return { clients, reminders: buildReminders({ clients: full, bookings, today: londonToday() }) };
+  } catch (err) {
+    const message = String(err);
+    return {
+      clients: [],
+      reminders: [],
+      error: isSetupError(message)
+        ? "The client tables haven't been created yet. Run docs/crm-clients-table.sql in the Supabase SQL editor, then refresh."
+        : message,
+    };
+  }
+}
+
+function fixtureDocs() {
+  return [...fixture.values()].map((row) => ({
+    id: row.client.id,
+    name: `${row.client.first_name} ${row.client.last_name ?? ""}`.trim(),
+    email: row.client.email,
+    phone: row.client.phone,
+    doc: row.doc,
+  }));
+}
+
+function remindersFor(clients: ClientSummary[], full: ReturnType<typeof fixtureDocs>, bookings: BookingMatchInput[]) {
+  void clients;
+  return buildReminders({ clients: full, bookings, today: londonToday() });
+}
+
+export async function loadClientBundle(id: string) {
+  const bookings = await safeBookings();
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const row = fixture.get(id);
+    if (!row) return null;
+    return { client: row.client, doc: row.doc, legacy: Boolean(row.doc.legacyProfile), photos: row.photos, bookings };
+  }
+  const client = await getClient(id);
+  if (!client || client.archived) return null;
+  const profile = await getCurrentProfile(id);
+  const parsed = documentFromProfile(profile?.data);
+  const photos = await signPhotoUrls(await listPhotos(id));
+  return {
+    client,
+    doc: parsed.doc,
+    legacy: parsed.legacy,
+    photos: photos.map((photo) => ({ ...photo, meta: parsePhotoMeta(photo.caption) })),
+    bookings,
+  };
+}
+
+async function persist(id: string, doc: CrmDocument, email: string, label: string) {
+  if (fixtureEnabled()) {
+    const row = fixture.get(id);
+    if (!row) throw new Error("Client not found");
+    row.doc = doc;
+    row.client.updated_at = new Date().toISOString();
+    return;
+  }
+  await saveProfileVersion(id, doc as unknown as Record<string, unknown>, email, label);
+}
+
+export async function saveDocument(id: string, doc: CrmDocument, email: string, label: string) {
+  await persist(id, doc, email, label);
+}
+
+export async function saveClientDetails(id: string, input: {
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+  phone?: string;
+  height_cm?: number | null;
+  weight_kg?: number | null;
+  notes?: string;
+  doc: CrmDocument;
+}, email: string) {
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const row = fixture.get(id);
+    if (!row) throw new Error("Client not found");
+    if (input.first_name) row.client.first_name = input.first_name;
+    if (input.last_name !== undefined) row.client.last_name = input.last_name || null;
+    if (input.email !== undefined) row.client.email = input.email || null;
+    if (input.phone !== undefined) row.client.phone = input.phone || null;
+    if (input.height_cm !== undefined) row.client.height_cm = input.height_cm;
+    if (input.weight_kg !== undefined) row.client.weight_kg = input.weight_kg;
+    if (input.notes !== undefined) row.client.notes = input.notes;
+    row.doc = input.doc;
+    return row.client;
+  }
+  const client = await updateClient(id, {
+    first_name: input.first_name,
+    last_name: input.last_name,
+    email: input.email,
+    phone: input.phone,
+    height_cm: input.height_cm ?? undefined,
+    weight_kg: input.weight_kg ?? undefined,
+    notes: input.notes,
+  });
+  await persist(id, input.doc, email, "Client details");
+  return client;
+}
+
+export async function createClientRecord(input: {
+  first_name: string;
+  last_name?: string;
+  email?: string;
+  phone?: string;
+  notes?: string;
+  doc?: CrmDocument;
+}, email: string) {
+  const doc = input.doc ?? documentFromProfile(null).doc;
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const id = `fixture-${Date.now()}`;
+    const now = new Date().toISOString();
+    const client: ClientRecord = {
+      id,
+      created_at: now,
+      updated_at: now,
+      first_name: input.first_name,
+      last_name: input.last_name ?? null,
+      email: input.email ?? null,
+      phone: input.phone ?? null,
+      height_cm: null,
+      weight_kg: null,
+      notes: input.notes ?? null,
+      archived: false,
+    };
+    fixture.set(id, { client, doc, photos: [] });
+    return client;
+  }
+  const client = await createClient({
+    first_name: input.first_name,
+    last_name: input.last_name,
+    email: input.email,
+    phone: input.phone,
+    notes: input.notes,
+  });
+  await persist(client.id, doc, email, "Client opened");
+  return client;
+}
+
+export async function upsertOrder(clientId: string, order: Order, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  const orders = bundle.doc.orders.filter((item) => item.id !== order.id);
+  orders.unshift(order);
+  bundle.doc.orders = orders;
+  bundle.doc.measurements = { ...bundle.doc.measurements, ...order.measurements };
+  if (Object.keys(order.bodyShape).length) {
+    bundle.doc.bodyShape = { ...bundle.doc.bodyShape, ...order.bodyShape };
+  }
+  await persist(clientId, bundle.doc, email, `Order ${order.orderNo || order.type}`);
+  return bundle.doc;
+}
+
+export async function removeOrder(clientId: string, orderId: string, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  bundle.doc.orders = bundle.doc.orders.filter((order) => order.id !== orderId);
+  await persist(clientId, bundle.doc, email, "Order removed");
+  return bundle.doc;
+}
+
+export async function seedExampleClient(email: string) {
+  if (!fixtureEnabled()) {
+    const existing = await listClients();
+    const found = existing.find((client) => (client.email ?? "").toLowerCase() === EXAMPLE_EMAIL);
+    if (found) return found;
+  } else {
+    ensureFixture();
+    const found = [...fixture.values()].find((row) => row.client.email === EXAMPLE_EMAIL);
+    if (found) return found.client;
+  }
+  const seeded = exampleDocument();
+  return createClientRecord({ ...seeded.client, doc: seeded.doc }, email);
+}
+
+export async function dismissReminder(clientId: string, key: string, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  if (!bundle.doc.reminderAcks.includes(key)) bundle.doc.reminderAcks.push(key);
+  await persist(clientId, bundle.doc, email, "Reminder dismissed");
+}
+
+export async function linkBooking(clientId: string, bookingId: string, orderId: string | undefined, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  bundle.doc.bookingLinks = bundle.doc.bookingLinks.filter((link) => link.bookingId !== bookingId);
+  bundle.doc.bookingLinks.push({ bookingId, orderId });
+  await persist(clientId, bundle.doc, email, "Booking linked");
+}
+
+export async function unlinkBooking(clientId: string, bookingId: string, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  bundle.doc.bookingLinks = bundle.doc.bookingLinks.filter((link) => link.bookingId !== bookingId);
+  await persist(clientId, bundle.doc, email, "Booking unlinked");
+}
+
+export async function addClientPhoto(clientId: string, file: Buffer, mime: string, extension: string, meta: PhotoMeta) {
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const row = fixture.get(clientId);
+    if (!row) throw new Error("Client not found");
+    const photo: CrmPhoto = {
+      id: `photo-${Date.now()}`,
+      client_id: clientId,
+      created_at: new Date().toISOString(),
+      storage_path: "fixture",
+      caption: encodePhotoMeta(meta),
+      url: `data:${mime};base64,${file.toString("base64")}`,
+      meta,
+    };
+    row.photos.unshift(photo);
+    return photo;
+  }
+  const photo = await uploadPhoto(clientId, file, mime, extension, encodePhotoMeta(meta));
+  const [signed] = await signPhotoUrls([photo]);
+  return { ...signed, meta };
+}
+
+export async function removeClientPhoto(clientId: string, photoId: string) {
+  if (fixtureEnabled()) {
+    const row = fixture.get(clientId);
+    if (row) row.photos = row.photos.filter((photo) => photo.id !== photoId);
+    return;
+  }
+  await deletePhoto(clientId, photoId);
+}
+
+export async function archiveClientRecord(id: string) {
+  if (fixtureEnabled()) {
+    const row = fixture.get(id);
+    if (row) row.client.archived = true;
+    return;
+  }
+  await archiveClient(id);
+}
+
+export async function bookingIndex() {
+  const workspace = await listWorkspace();
+  const index: { bookingId: string; clientId: string; clientName: string }[] = [];
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const bookings = await safeBookings();
+    for (const row of fixture.values()) {
+      for (const match of bookingsForClient({ email: row.client.email, phone: row.client.phone, links: row.doc.bookingLinks }, bookings)) {
+        index.push({
+          bookingId: match.booking.id,
+          clientId: row.client.id,
+          clientName: `${row.client.first_name} ${row.client.last_name ?? ""}`.trim(),
+        });
+      }
+    }
+    return index;
+  }
+  for (const client of workspace.clients) {
+    if (client.nextBooking) {
+      index.push({ bookingId: client.nextBooking.id, clientId: client.id, clientName: `${client.firstName} ${client.lastName ?? ""}`.trim() });
+    }
+  }
+  // Also include linked bookings that are not the next upcoming one.
+  try {
+    const records = await listClients();
+    const bookings = await safeBookings();
+    const { data } = await supabaseAdmin.from("crm_profile_versions").select("client_id,data").in("client_id", records.map((c) => c.id)).eq("is_current", true);
+    for (const row of data ?? []) {
+      const doc = documentFromProfile(row.data).doc;
+      const client = records.find((item) => item.id === row.client_id);
+      if (!client) continue;
+      for (const match of bookingsForClient({ email: client.email, phone: client.phone, links: doc.bookingLinks }, bookings)) {
+        if (!index.some((item) => item.bookingId === match.booking.id && item.clientId === client.id)) {
+          index.push({
+            bookingId: match.booking.id,
+            clientId: client.id,
+            clientName: `${client.first_name} ${client.last_name ?? ""}`.trim(),
+          });
+        }
+      }
+    }
+  } catch {
+    /* the list above is enough when the profile query fails */
+  }
+  return index;
+}
+
+export async function clientsForDigest() {
+  const workspace = await listWorkspace();
+  return workspace.reminders.filter((reminder) => reminder.severity !== "info");
+}

@@ -1,0 +1,5309 @@
+[
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "T26",
+    "cell_range": "T26:T26",
+    "label": "image16.png",
+    "all_labels": [],
+    "src_media": "image16.png",
+    "size": "207x206",
+    "rel_path": "suit/jacket_vent_buttonholes/T26_image16.png.png",
+    "md5": "71ba7560f1f405d5a7f69eb854db9d9f"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "I42",
+    "cell_range": "I42:I42",
+    "label": "E-Special Design(Attach Pictures)",
+    "all_labels": [
+      "E-Special Design(Attach Pictures)"
+    ],
+    "src_media": "image6.png",
+    "size": "325x325",
+    "rel_path": "suit/trousers_waistband/I42_E-Special_Design_Attach_Pictures.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "P51",
+    "cell_range": "P51:P51",
+    "label": "No",
+    "all_labels": [
+      "No"
+    ],
+    "src_media": "image42.png",
+    "size": "304x303",
+    "rel_path": "suit/trousers_bottom_suspenders/P51_No.png",
+    "md5": "4f52e5c4ea2ef798ab1d8472f538dfe9"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "T51",
+    "cell_range": "T51:T51",
+    "label": "No",
+    "all_labels": [
+      "No"
+    ],
+    "src_media": "image42.png",
+    "size": "304x303",
+    "rel_path": "suit/trousers_bottom_suspenders/T51_No.png",
+    "md5": "4f52e5c4ea2ef798ab1d8472f538dfe9"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "O88",
+    "cell_range": "O88:O88",
+    "label": "I-Special Design / (attach pic)",
+    "all_labels": [
+      "I-Special Design / (attach pic)"
+    ],
+    "src_media": "image6.png",
+    "size": "325x325",
+    "rel_path": "suit/vest_lapel/O88_I-Special_Design_-_attach_pic.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "T91",
+    "cell_range": "T91:T91",
+    "label": "H-Special Design / (attach pic)",
+    "all_labels": [
+      "H-Special Design / (attach pic)"
+    ],
+    "src_media": "image6.png",
+    "size": "325x325",
+    "rel_path": "suit/vest_chest_pocket_placket/T91_H-Special_Design_-_attach_pic.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "D8",
+    "cell_range": "D8:D8",
+    "label": "A-Tight Fit",
+    "all_labels": [
+      "A-Tight Fit"
+    ],
+    "src_media": "image17.png",
+    "size": "399x455",
+    "rel_path": "suit/jacket_fit_craft_lining/D8_A-Tight_Fit.png",
+    "md5": "64925922a9e49e96eca990ea9afb10ef"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "E8",
+    "cell_range": "E8:E8",
+    "label": "B-Slim Fit(default)",
+    "all_labels": [
+      "B-Slim Fit(default)"
+    ],
+    "src_media": "image10.png",
+    "size": "403x459",
+    "rel_path": "suit/jacket_fit_craft_lining/E8_B-Slim_Fit_default.png",
+    "md5": "f84209aa8f1e80d49e77b56117471c4a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "F8",
+    "cell_range": "F8:F8",
+    "label": "C-Regular",
+    "all_labels": [
+      "C-Regular"
+    ],
+    "src_media": "image12.png",
+    "size": "403x462",
+    "rel_path": "suit/jacket_fit_craft_lining/F8_C-Regular.png",
+    "md5": "428fb9534878af3c5e8b8217c99e5a70"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "L8",
+    "cell_range": "L8:L8",
+    "label": "A-Half Canvas",
+    "all_labels": [
+      "A-Half Canvas"
+    ],
+    "src_media": "image2.png",
+    "size": "529x616",
+    "rel_path": "suit/jacket_fit_craft_lining/L8_A-Half_Canvas.png",
+    "md5": "574357cedd50c38bc7813e405b63d56f"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "R8",
+    "cell_range": "R8:R8",
+    "label": "A-Fully Lining(default)",
+    "all_labels": [
+      "A-Fully Lining(default)"
+    ],
+    "src_media": "image13.png",
+    "size": "431x349",
+    "rel_path": "suit/jacket_fit_craft_lining/R8_A-Fully_Lining_default.png",
+    "md5": "a761885fadbaa69e2ad751fe6960c157"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "S8",
+    "cell_range": "S8:S8",
+    "label": "B-Half Lining",
+    "all_labels": [
+      "B-Half Lining"
+    ],
+    "src_media": "image14.png",
+    "size": "417x345",
+    "rel_path": "suit/jacket_fit_craft_lining/S8_B-Half_Lining.png",
+    "md5": "841f7f7a256cc711ed63366af5422619"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "D17",
+    "cell_range": "D17:D17",
+    "label": "2.8in(7cm)",
+    "all_labels": [
+      "2.8in(7cm)"
+    ],
+    "src_media": "image8.png",
+    "size": "260x266",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/D17_2.8in_7cm.png",
+    "md5": "5f97e844e456c369fe0dd02f3ba3a9c4"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "E17",
+    "cell_range": "E17:E17",
+    "label": "3in(8cm)",
+    "all_labels": [
+      "3in(8cm)"
+    ],
+    "src_media": "image19.png",
+    "size": "269x262",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/E17_3in_8cm.png",
+    "md5": "95e7671913806d87f80209fd5160e17a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "G17",
+    "cell_range": "G17:G17",
+    "label": "4in(10cm)",
+    "all_labels": [
+      "4in(10cm)"
+    ],
+    "src_media": "image23.png",
+    "size": "256x270",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/G17_4in_10cm.png",
+    "md5": "dffce246c349fa30b6bc39ae10f4dc4e"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "I17",
+    "cell_range": "I17:I17",
+    "label": "image1.png",
+    "all_labels": [],
+    "src_media": "image1.png",
+    "size": "248x269",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/I17_image1.png.png",
+    "md5": "7abd9e542d0ea687cf616d7b71079287"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "S14",
+    "cell_range": "S14:S14",
+    "label": "A-Tone Fabric Color（0.15cm）",
+    "all_labels": [
+      "A-Tone Fabric Color（0.15cm）"
+    ],
+    "src_media": "image18.png",
+    "size": "169x176",
+    "rel_path": "suit/jacket_lapel_stitching/S14_A-Tone_Fabric_Color_0.15cm.png",
+    "md5": "d7eb9782b9d6065d93907e16a5fd4b43"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "T14",
+    "cell_range": "T14:T14",
+    "label": "B-No  Stitching",
+    "all_labels": [
+      "B-No  Stitching"
+    ],
+    "src_media": "image9.png",
+    "size": "173x181",
+    "rel_path": "suit/jacket_lapel_stitching/T14_B-No_Stitching.png",
+    "md5": "3cfd9390ed35d56f27ba45bc0c718c89"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "D20",
+    "cell_range": "D20:D20",
+    "label": "A-Single 2 Buttons（default）",
+    "all_labels": [
+      "A-Single 2 Buttons（default）"
+    ],
+    "src_media": "image5.png",
+    "size": "222x178",
+    "rel_path": "suit/jacket_placket_bottom/D20_A-Single_2_Buttons_default.png",
+    "md5": "4bef7744bc818203e1639bc2ead4e8c5"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "E20",
+    "cell_range": "E20:E20",
+    "label": "B-Single 1 Button",
+    "all_labels": [
+      "B-Single 1 Button"
+    ],
+    "src_media": "image7.png",
+    "size": "223x172",
+    "rel_path": "suit/jacket_placket_bottom/E20_B-Single_1_Button.png",
+    "md5": "414e669147e984ea4d8f76ab560646a2"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "I20",
+    "cell_range": "I20:I20",
+    "label": "E-Double Breasted 2 Roll 1 Buttons",
+    "all_labels": [
+      "E-Double Breasted 2 Roll 1 Buttons"
+    ],
+    "src_media": "image11.png",
+    "size": "213x174",
+    "rel_path": "suit/jacket_placket_bottom/I20_E-Double_Breasted_2_Roll_1_Buttons.png",
+    "md5": "171c2e8b9bbdaf090baadd3ba254ebcf"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "J20",
+    "cell_range": "J20:J20",
+    "label": "F-Double Breasted 4 Roll 1 Buttons(mock 2 top buttons)",
+    "all_labels": [
+      "F-Double Breasted 4 Roll 1 Buttons(mock 2 top buttons)"
+    ],
+    "src_media": "image3.png",
+    "size": "216x170",
+    "rel_path": "suit/jacket_placket_bottom/J20_F-Double_Breasted_4_Roll_1_Buttons_mock_2_top_buttons.png",
+    "md5": "94a7f4e121b27d4dd8058ec7e7fb5d6d"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "G20",
+    "cell_range": "G20:G20",
+    "label": "D-Double Breasted 4 Roll 2  Buttons",
+    "all_labels": [
+      "D-Double Breasted 4 Roll 2  Buttons"
+    ],
+    "src_media": "image34.png",
+    "size": "224x173",
+    "rel_path": "suit/jacket_placket_bottom/G20_D-Double_Breasted_4_Roll_2_Buttons.png",
+    "md5": "8379cf59a857b57e011ae32ce54e0173"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "F20",
+    "cell_range": "F20:F20",
+    "label": "C-Double Breasted 6 Roll 2 Buttons(mock 2 top buttons)",
+    "all_labels": [
+      "C-Double Breasted 6 Roll 2 Buttons(mock 2 top buttons)"
+    ],
+    "src_media": "image15.png",
+    "size": "222x211",
+    "rel_path": "suit/jacket_placket_bottom/F20_C-Double_Breasted_6_Roll_2_Buttons_mock_2_top_buttons.png",
+    "md5": "1c59c41ab519e4d07702f8a5c167583b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "R20",
+    "cell_range": "R20:R20",
+    "label": "A-Standard  Rounded Bottom",
+    "all_labels": [
+      "A-Standard  Rounded Bottom"
+    ],
+    "src_media": "image4.png",
+    "size": "346x243",
+    "rel_path": "suit/jacket_placket_bottom/R20_A-Standard_Rounded_Bottom.png",
+    "md5": "d90b4e389220018568ba0dfd5d770d96"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "T20",
+    "cell_range": "T20:T20",
+    "label": "C-Big Rounded Bottom",
+    "all_labels": [
+      "C-Big Rounded Bottom"
+    ],
+    "src_media": "image24.png",
+    "size": "359x234",
+    "rel_path": "suit/jacket_placket_bottom/T20_C-Big_Rounded_Bottom.png",
+    "md5": "c6185b88d007a3c680cb57d73ad8192c"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "S20",
+    "cell_range": "S20:S20",
+    "label": "B-Squared Bottom",
+    "all_labels": [
+      "B-Squared Bottom"
+    ],
+    "src_media": "image30.png",
+    "size": "364x239",
+    "rel_path": "suit/jacket_placket_bottom/S20_B-Squared_Bottom.png",
+    "md5": "a76b655eeddfa14d624b6ceabab50589"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "D26",
+    "cell_range": "D26:D26",
+    "label": "A-Double Vents",
+    "all_labels": [
+      "A-Double Vents"
+    ],
+    "src_media": "image22.png",
+    "size": "367x273",
+    "rel_path": "suit/jacket_vent_buttonholes/D26_A-Double_Vents.png",
+    "md5": "0f775a369a3059d7fce65657bfc94d4f"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "E26",
+    "cell_range": "E26:E26",
+    "label": "B-Double vents+Anti Fork Belt",
+    "all_labels": [
+      "B-Double vents+Anti Fork Belt"
+    ],
+    "src_media": "image27.png",
+    "size": "314x255",
+    "rel_path": "suit/jacket_vent_buttonholes/E26_B-Double_vents+Anti_Fork_Belt.png",
+    "md5": "cc9935658deb9da3cc915cb9e72ce2ab"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "F26",
+    "cell_range": "F26:F26",
+    "label": "C-No Vent",
+    "all_labels": [
+      "C-No Vent"
+    ],
+    "src_media": "image21.png",
+    "size": "328x274",
+    "rel_path": "suit/jacket_vent_buttonholes/F26_C-No_Vent.png",
+    "md5": "077f7a54df74644fe5c070ac1893441f"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "G26",
+    "cell_range": "G26:G26",
+    "label": "D-Single Vent",
+    "all_labels": [
+      "D-Single Vent"
+    ],
+    "src_media": "image25.png",
+    "size": "331x265",
+    "rel_path": "suit/jacket_vent_buttonholes/G26_D-Single_Vent.png",
+    "md5": "54420aa2ccc2b3bc34d6442eec05a1ea"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "D32",
+    "cell_range": "D32:D32",
+    "label": "A-Machine Function Buttonhole（default）",
+    "all_labels": [
+      "A-Machine Function Buttonhole（default）"
+    ],
+    "src_media": "image20.png",
+    "size": "243x259",
+    "rel_path": "suit/jacket_lapel_buttonhole/D32_A-Machine_Function_Buttonhole_default.png",
+    "md5": "edc3e7e3455da2109028dfef546b0fbe"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "F32",
+    "cell_range": "F32:F32",
+    "label": "C-No Buttonhole",
+    "all_labels": [
+      "C-No Buttonhole"
+    ],
+    "src_media": "image26.png",
+    "size": "239x258",
+    "rel_path": "suit/jacket_lapel_buttonhole/F32_C-No_Buttonhole.png",
+    "md5": "5e1f12b96ac33ce509585513c3fe6839"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "R32",
+    "cell_range": "R32:R32",
+    "label": "image31.png",
+    "all_labels": [],
+    "src_media": "image31.png",
+    "size": "198x200",
+    "rel_path": "suit/jacket_lapel_buttonhole/R32_image31.png.png",
+    "md5": "d043db6870ed306b3d8eceac952a4306"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "P32",
+    "cell_range": "P32:P32",
+    "label": "image28.png",
+    "all_labels": [],
+    "src_media": "image28.png",
+    "size": "183x185",
+    "rel_path": "suit/jacket_lapel_buttonhole/P32_image28.png.png",
+    "md5": "0c51a70133a03ce6ac03df81b69a22ac"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "J32",
+    "cell_range": "J32:J32",
+    "label": "F-06 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "F-06 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image35.png",
+    "size": "176x181",
+    "rel_path": "suit/jacket_lapel_buttonhole/J32_F-06_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "4b533e81fa5dec569409510934a6addb"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "N32",
+    "cell_range": "N32:N32",
+    "label": "H-08 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "H-08 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image33.png",
+    "size": "179x186",
+    "rel_path": "suit/jacket_lapel_buttonhole/N32_H-08_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "230e43ecbe077626b0c44775f11e2789"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "L32",
+    "cell_range": "L32:L32",
+    "label": "G-10 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "G-10 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image29.png",
+    "size": "177x180",
+    "rel_path": "suit/jacket_lapel_buttonhole/L32_G-10_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "54c7b99bed6c37574bfdd8d88765eca0"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "R39",
+    "cell_range": "R39:R39",
+    "label": "B-Single Pleats / (Pleats Outward)",
+    "all_labels": [
+      "B-Single Pleats / (Pleats Outward)"
+    ],
+    "src_media": "image32.png",
+    "size": "312x298",
+    "rel_path": "suit/trousers_side_pocket_pleats/R39_B-Single_Pleats_-_Pleats_Outward.png",
+    "md5": "44db8e0ce1d208765ea657ff58f3ebbf"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "D45",
+    "cell_range": "D45:D45",
+    "label": "A-6 Belt Loops（default）",
+    "all_labels": [
+      "A-6 Belt Loops（default）"
+    ],
+    "src_media": "image106.png",
+    "size": "296x257",
+    "rel_path": "suit/trousers_loops_watch_lining/D45_A-6_Belt_Loops_default.png",
+    "md5": "6eec509366fae2700490f474fbda4611"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "E45",
+    "cell_range": "E45:E45",
+    "label": "B-8 Belt Loops",
+    "all_labels": [
+      "B-8 Belt Loops"
+    ],
+    "src_media": "image53.png",
+    "size": "286x263",
+    "rel_path": "suit/trousers_loops_watch_lining/E45_B-8_Belt_Loops.png",
+    "md5": "ae0e690c520fe6d657714dc33f348730"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "F45",
+    "cell_range": "F45:F45",
+    "label": "C-No Belt Loops",
+    "all_labels": [
+      "C-No Belt Loops"
+    ],
+    "src_media": "image44.png",
+    "size": "301x253",
+    "rel_path": "suit/trousers_loops_watch_lining/F45_C-No_Belt_Loops.png",
+    "md5": "d5214f42d331110b26b1c7426cd6a306"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "N42",
+    "cell_range": "N42:N42",
+    "label": "A-Sharp waistband extension",
+    "all_labels": [
+      "A-Sharp waistband extension"
+    ],
+    "src_media": "image52.png",
+    "size": "256x263",
+    "rel_path": "suit/trousers_waistband/N42_A-Sharp_waistband_extension.png",
+    "md5": "5c75269c9b6898088f9d0548ea7822b5"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "P42",
+    "cell_range": "P42:P42",
+    "label": "B-Square waistband extension",
+    "all_labels": [
+      "B-Square waistband extension"
+    ],
+    "src_media": "image36.png",
+    "size": "288x308",
+    "rel_path": "suit/trousers_waistband/P42_B-Square_waistband_extension.png",
+    "md5": "d5d844d2ba0bccb58a484691f36209e2"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "R42",
+    "cell_range": "R42:R42",
+    "label": "C-Rounded waistband extension",
+    "all_labels": [
+      "C-Rounded waistband extension"
+    ],
+    "src_media": "image43.png",
+    "size": "339x344",
+    "rel_path": "suit/trousers_waistband/R42_C-Rounded_waistband_extension.png",
+    "md5": "8ed76bdb85e5cbf3c2e8d7f2cb55744c"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "S42",
+    "cell_range": "S42:S42",
+    "label": "D-No  waistband extension",
+    "all_labels": [
+      "D-No  waistband extension"
+    ],
+    "src_media": "image37.png",
+    "size": "288x288",
+    "rel_path": "suit/trousers_waistband/S42_D-No_waistband_extension.png",
+    "md5": "635ae64df3ab29cb4fcaa3c92164e086"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "D42",
+    "cell_range": "D42:D42",
+    "label": "A-Belt Loops / (default)",
+    "all_labels": [
+      "A-Belt Loops / (default)"
+    ],
+    "src_media": "image38.png",
+    "size": "248x207",
+    "rel_path": "suit/trousers_waistband/D42_A-Belt_Loops_-_default.png",
+    "md5": "d3d4f39e8f9c8f88201df45a24d78b47"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "E42",
+    "cell_range": "E42:E42",
+    "label": "B-Side Adjusters  / 1.6 in(4cm)",
+    "all_labels": [
+      "B-Side Adjusters  / 1.6 in(4cm)"
+    ],
+    "src_media": "image48.png",
+    "size": "245x209",
+    "rel_path": "suit/trousers_waistband/E42_B-Side_Adjusters_-_1.6_in_4cm.png",
+    "md5": "7f33a73871e672b4d23baedca0583bfa"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "F42",
+    "cell_range": "F42:F42",
+    "label": "C-Side Adjusters / 2 in(5.5cm)",
+    "all_labels": [
+      "C-Side Adjusters / 2 in(5.5cm)"
+    ],
+    "src_media": "image50.png",
+    "size": "265x241",
+    "rel_path": "suit/trousers_waistband/F42_C-Side_Adjusters_-_2_in_5.5cm.png",
+    "md5": "08dff22de807fe0a0ae47941dc59a7ba"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "G42",
+    "cell_range": "G42:G42",
+    "label": "D-Gurkha waist / 2 in(5.5cm)",
+    "all_labels": [
+      "D-Gurkha waist / 2 in(5.5cm)"
+    ],
+    "src_media": "image46.png",
+    "size": "259x230",
+    "rel_path": "suit/trousers_waistband/G42_D-Gurkha_waist_-_2_in_5.5cm.png",
+    "md5": "5ac7d1abe74eea75867d9bc42603fa20"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "D48",
+    "cell_range": "D48:D48",
+    "label": "A-Double piping pockets+ / buttonholes+ / buttons（default）",
+    "all_labels": [
+      "A-Double piping pockets+ / buttonholes+ / buttons（default）"
+    ],
+    "src_media": "image40.png",
+    "size": "213x192",
+    "rel_path": "suit/trousers_back_pockets_extras/D48_A-Double_piping_pockets+_-_buttonholes+_-_buttons_default.png",
+    "md5": "8cb02fdba4f84e983dde710173f5ea25"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "E48",
+    "cell_range": "E48:E48",
+    "label": "B-Single piping pockets+ / buttonholes+ / buttons",
+    "all_labels": [
+      "B-Single piping pockets+ / buttonholes+ / buttons"
+    ],
+    "src_media": "image76.png",
+    "size": "234x208",
+    "rel_path": "suit/trousers_back_pockets_extras/E48_B-Single_piping_pockets+_-_buttonholes+_-_buttons.png",
+    "md5": "933878b84494604879e61c05290b7b42"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "F48",
+    "cell_range": "F48:F48",
+    "label": "C-Double piping pockets / （No buttons）",
+    "all_labels": [
+      "C-Double piping pockets / （No buttons）"
+    ],
+    "src_media": "image45.png",
+    "size": "243x214",
+    "rel_path": "suit/trousers_back_pockets_extras/F48_C-Double_piping_pockets_-_No_buttons.png",
+    "md5": "74fb54ed24af23bbaea9c90d21796f91"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "G48",
+    "cell_range": "G48:G48",
+    "label": "D-Single piping pockets / （No buttons）",
+    "all_labels": [
+      "D-Single piping pockets / （No buttons）"
+    ],
+    "src_media": "image65.png",
+    "size": "255x224",
+    "rel_path": "suit/trousers_back_pockets_extras/G48_D-Single_piping_pockets_-_No_buttons.png",
+    "md5": "30388fc82283007874e2dc0093fbf859"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "I48",
+    "cell_range": "I48:I48",
+    "label": "E-Double piping pockets+peach pockets+buttonholes+buttons",
+    "all_labels": [
+      "E-Double piping pockets+peach pockets+buttonholes+buttons"
+    ],
+    "src_media": "image57.png",
+    "size": "244x208",
+    "rel_path": "suit/trousers_back_pockets_extras/I48_E-Double_piping_pockets+peach_pockets+buttonholes+buttons.png",
+    "md5": "3a66af43d131a2db93217d95ffac10b7"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "D51",
+    "cell_range": "D51:D51",
+    "label": "A-Inner hem 6cm(Default )",
+    "all_labels": [
+      "A-Inner hem 6cm(Default )"
+    ],
+    "src_media": "image47.png",
+    "size": "285x272",
+    "rel_path": "suit/trousers_bottom_suspenders/D51_A-Inner_hem_6cm_Default.png",
+    "md5": "a36a3eef816eae4d0056ef0c00d4dd4a"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "E51",
+    "cell_range": "E51:E51",
+    "label": "B-pant cuffs 4cm",
+    "all_labels": [
+      "B-pant cuffs 4cm"
+    ],
+    "src_media": "image39.png",
+    "size": "288x290",
+    "rel_path": "suit/trousers_bottom_suspenders/E51_B-pant_cuffs_4cm.png",
+    "md5": "88c903dc7fc19a416a21b08dde8fd43e"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "F51",
+    "cell_range": "F51:F51",
+    "label": "C-Pant cuffs  5cm",
+    "all_labels": [
+      "C-Pant cuffs  5cm"
+    ],
+    "src_media": "image49.png",
+    "size": "281x298",
+    "rel_path": "suit/trousers_bottom_suspenders/F51_C-Pant_cuffs_5cm.png",
+    "md5": "e833c0cb69d0c502ff4638a386e3b100"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "G51",
+    "cell_range": "G51:G51",
+    "label": "D-Horseshoes cuffs",
+    "all_labels": [
+      "D-Horseshoes cuffs"
+    ],
+    "src_media": "image87.png",
+    "size": "284x312",
+    "rel_path": "suit/trousers_bottom_suspenders/G51_D-Horseshoes_cuffs.png",
+    "md5": "3d237881bff00b114f2fe09f58b881ae"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "P45",
+    "cell_range": "P45:P45",
+    "label": "A-Front half lining（default）",
+    "all_labels": [
+      "A-Front half lining（default）"
+    ],
+    "src_media": "image63.png",
+    "size": "309x508",
+    "rel_path": "suit/trousers_loops_watch_lining/P45_A-Front_half_lining_default.png",
+    "md5": "22f2a87b504022fc81b3fc008f6443a8"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "R45",
+    "cell_range": "R45:R45",
+    "label": "image68.png",
+    "all_labels": [],
+    "src_media": "image68.png",
+    "size": "358x512",
+    "rel_path": "suit/trousers_loops_watch_lining/R45_image68.png.png",
+    "md5": "769e225ddb366b01900a15c80d243c3c"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "S45",
+    "cell_range": "S45:S45",
+    "label": "C-Full lining",
+    "all_labels": [
+      "C-Full lining"
+    ],
+    "src_media": "image51.png",
+    "size": "338x509",
+    "rel_path": "suit/trousers_loops_watch_lining/S45_C-Full_lining.png",
+    "md5": "143e267bb407bdb0a7ba667321fbbb2e"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "T45",
+    "cell_range": "T45:T45",
+    "label": "D-No lining",
+    "all_labels": [
+      "D-No lining"
+    ],
+    "src_media": "image104.png",
+    "size": "276x491",
+    "rel_path": "suit/trousers_loops_watch_lining/T45_D-No_lining.png",
+    "md5": "8c8b4d187a26a7860afba211f1df1458"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "N51",
+    "cell_range": "N51:N51",
+    "label": "Yes",
+    "all_labels": [
+      "Yes"
+    ],
+    "src_media": "image92.png",
+    "size": "381x342",
+    "rel_path": "suit/trousers_bottom_suspenders/N51_Yes.png",
+    "md5": "f1f534387c48fa09c4f6cff789804d90"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "G45",
+    "cell_range": "G45:G45",
+    "label": "D-1 Belt Loops",
+    "all_labels": [
+      "D-1 Belt Loops"
+    ],
+    "src_media": "image41.png",
+    "size": "227x221",
+    "rel_path": "suit/trousers_loops_watch_lining/G45_D-1_Belt_Loops.png",
+    "md5": "93a45e10c62c18a3c5f5553328ae70c6"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "P48",
+    "cell_range": "P48:P48",
+    "label": "image86.png",
+    "all_labels": [],
+    "src_media": "image86.png",
+    "size": "239x217",
+    "rel_path": "suit/trousers_back_pockets_extras/P48_image86.png.png",
+    "md5": "cbfe654a551769d40bb5f7c39c0ae8d0"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "R48",
+    "cell_range": "R48:R48",
+    "label": "image67.png",
+    "all_labels": [],
+    "src_media": "image67.png",
+    "size": "234x217",
+    "rel_path": "suit/trousers_back_pockets_extras/R48_image67.png.png",
+    "md5": "d0baac49be786dce5f5201247846e684"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "E91",
+    "cell_range": "E91:E91",
+    "label": "B-Straight Pocket",
+    "all_labels": [
+      "B-Straight Pocket"
+    ],
+    "src_media": "image61.png",
+    "size": "263x293",
+    "rel_path": "suit/vest_chest_pocket_placket/E91_B-Straight_Pocket.png",
+    "md5": "5b41ba560371df83077096c3382ec69d"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "D91",
+    "cell_range": "D91:D91",
+    "label": "A-No Pocket",
+    "all_labels": [
+      "A-No Pocket"
+    ],
+    "src_media": "image62.png",
+    "size": "278x320",
+    "rel_path": "suit/vest_chest_pocket_placket/D91_A-No_Pocket.png",
+    "md5": "1d7c568965cfe92c243f1b3040eda43c"
+  },
+  {
+    "book": "suit",
+    "section": "vest_back_belt_label",
+    "cell": "D97",
+    "cell_range": "D97:D97",
+    "label": "A-Same as lining",
+    "all_labels": [
+      "A-Same as lining"
+    ],
+    "src_media": "image126.png",
+    "size": "553x505",
+    "rel_path": "suit/vest_back_belt_label/D97_A-Same_as_lining.png",
+    "md5": "c4169c49994af8a509df36a080c4bdf5"
+  },
+  {
+    "book": "suit",
+    "section": "vest_back_belt_label",
+    "cell": "E97",
+    "cell_range": "E97:E97",
+    "label": "B-Fabric Back",
+    "all_labels": [
+      "B-Fabric Back"
+    ],
+    "src_media": "image114.png",
+    "size": "554x511",
+    "rel_path": "suit/vest_back_belt_label/E97_B-Fabric_Back.png",
+    "md5": "9619edab6a60fc1c80721cdf5576e24e"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_waistband",
+    "cell": "T42",
+    "cell_range": "T42:T42",
+    "label": "image71.png",
+    "all_labels": [],
+    "src_media": "image71.png",
+    "size": "224x201",
+    "rel_path": "suit/trousers_waistband/T42_image71.png.png",
+    "md5": "4034cd7780238017da8a5f4477a4ef9a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "N14",
+    "cell_range": "N14:N14",
+    "label": "image6.png",
+    "all_labels": [],
+    "src_media": "image6.png",
+    "size": "325x325",
+    "rel_path": "suit/jacket_lapel_stitching/N14_image6.png.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "F17",
+    "cell_range": "F17:F17",
+    "label": "3.5in(9cm)",
+    "all_labels": [
+      "3.5in(9cm)"
+    ],
+    "src_media": "image64.png",
+    "size": "246x270",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/F17_3.5in_9cm.png",
+    "md5": "59a347bfd57047d5cb24a58908f19f23"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "K17",
+    "cell_range": "K17:K17",
+    "label": "5.1in(13cm)",
+    "all_labels": [
+      "5.1in(13cm)"
+    ],
+    "src_media": "image56.png",
+    "size": "200x208",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/K17_5.1in_13cm.png",
+    "md5": "459eca6d9fefa1953f87a20b5f279dc7"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "P39",
+    "cell_range": "P39:P39",
+    "label": "A-No Pleats（default）",
+    "all_labels": [
+      "A-No Pleats（default）"
+    ],
+    "src_media": "image66.png",
+    "size": "253x250",
+    "rel_path": "suit/trousers_side_pocket_pleats/P39_A-No_Pleats_default.png",
+    "md5": "e87631f3541bca470451a4b895fbc5e5"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "D14",
+    "cell_range": "D14:D14",
+    "label": "A-Notch Lapel",
+    "all_labels": [
+      "A-Notch Lapel"
+    ],
+    "src_media": "image54.png",
+    "size": "205x202",
+    "rel_path": "suit/jacket_lapel_stitching/D14_A-Notch_Lapel.png",
+    "md5": "7778d60979d23c37df28a4519acf7189"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "L14",
+    "cell_range": "L14:L14",
+    "label": "image55.png",
+    "all_labels": [],
+    "src_media": "image55.png",
+    "size": "212x220",
+    "rel_path": "suit/jacket_lapel_stitching/L14_image55.png.png",
+    "md5": "accc797bb18990117dc861041ea9693c"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "E14",
+    "cell_range": "E14:E14",
+    "label": "B-Peak Lapel / (Classic Slight Curves)",
+    "all_labels": [
+      "B-Peak Lapel / (Classic Slight Curves)"
+    ],
+    "src_media": "image58.png",
+    "size": "212x228",
+    "rel_path": "suit/jacket_lapel_stitching/E14_B-Peak_Lapel_-_Classic_Slight_Curves.png",
+    "md5": "a3ce966de32b74238f596babdfd14943"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "D11",
+    "cell_range": "D11:D11",
+    "label": "A-Standard  Padded(Default)",
+    "all_labels": [
+      "A-Standard  Padded(Default)"
+    ],
+    "src_media": "image59.png",
+    "size": "101x103",
+    "rel_path": "suit/jacket_shoulder_canvas/D11_A-Standard_Padded_Default.png",
+    "md5": "5a18c6ee44babf2a12d41262032a78af"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "E11",
+    "cell_range": "E11:E11",
+    "label": "B-Pleated&No Padded",
+    "all_labels": [
+      "B-Pleated&No Padded"
+    ],
+    "src_media": "image60.png",
+    "size": "97x101",
+    "rel_path": "suit/jacket_shoulder_canvas/E11_B-Pleated_No_Padded.png",
+    "md5": "2f6e744464ddb596b8d949e063fc18cf"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "F11",
+    "cell_range": "F11:F11",
+    "label": "C-Roped Shoulders",
+    "all_labels": [
+      "C-Roped Shoulders"
+    ],
+    "src_media": "image70.png",
+    "size": "100x97",
+    "rel_path": "suit/jacket_shoulder_canvas/F11_C-Roped_Shoulders.png",
+    "md5": "a735b7d8961b0fc1e59bbe556e9e5cd5"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "P29",
+    "cell_range": "P29:P29",
+    "label": "I-No Buttons",
+    "all_labels": [
+      "I-No Buttons"
+    ],
+    "src_media": "image73.png",
+    "size": "110x110",
+    "rel_path": "suit/jacket_sleeve_buttons/P29_I-No_Buttons.png",
+    "md5": "9a5400b03a12ba7630ae975589565914"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "N29",
+    "cell_range": "N29:N29",
+    "label": "H-5 Slanted / &Stacked Buttons",
+    "all_labels": [
+      "H-5 Slanted / &Stacked Buttons"
+    ],
+    "src_media": "image72.png",
+    "size": "101x101",
+    "rel_path": "suit/jacket_sleeve_buttons/N29_H-5_Slanted_-_Stacked_Buttons.png",
+    "md5": "de2cc35ba4245652858399433bcc992e"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "L29",
+    "cell_range": "L29:L29",
+    "label": "G-5 Slanted&Normal Buttons",
+    "all_labels": [
+      "G-5 Slanted&Normal Buttons"
+    ],
+    "src_media": "image78.png",
+    "size": "98x102",
+    "rel_path": "suit/jacket_sleeve_buttons/L29_G-5_Slanted_Normal_Buttons.png",
+    "md5": "9b261fb37f913d49d3fbf075105c6a70"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "F29",
+    "cell_range": "F29:F29",
+    "label": "C-4 Slanted&Normal Buttons",
+    "all_labels": [
+      "C-4 Slanted&Normal Buttons"
+    ],
+    "src_media": "image80.png",
+    "size": "99x101",
+    "rel_path": "suit/jacket_sleeve_buttons/F29_C-4_Slanted_Normal_Buttons.png",
+    "md5": "e1a10339c577d95d2056685b30526b1d"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "G29",
+    "cell_range": "G29:G29",
+    "label": "D-4 Slanted&Stacked Buttons",
+    "all_labels": [
+      "D-4 Slanted&Stacked Buttons"
+    ],
+    "src_media": "image69.png",
+    "size": "100x99",
+    "rel_path": "suit/jacket_sleeve_buttons/G29_D-4_Slanted_Stacked_Buttons.png",
+    "md5": "e03aec9e23c5de393ffb2d1bd8c52c12"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "J29",
+    "cell_range": "J29:J29",
+    "label": "F-5 Stacked Buttons",
+    "all_labels": [
+      "F-5 Stacked Buttons"
+    ],
+    "src_media": "image74.png",
+    "size": "105x100",
+    "rel_path": "suit/jacket_sleeve_buttons/J29_F-5_Stacked_Buttons.png",
+    "md5": "27e78182a38608398cf6dba54b7d495b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "I29",
+    "cell_range": "I29:I29",
+    "label": "E-5 Normal Buttons",
+    "all_labels": [
+      "E-5 Normal Buttons"
+    ],
+    "src_media": "image79.png",
+    "size": "103x104",
+    "rel_path": "suit/jacket_sleeve_buttons/I29_E-5_Normal_Buttons.png",
+    "md5": "fb9b22d9ac4fdd28d8fb3107fa82c988"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "E29",
+    "cell_range": "E29:E29",
+    "label": "B-4 Stacked Buttons",
+    "all_labels": [
+      "B-4 Stacked Buttons"
+    ],
+    "src_media": "image84.png",
+    "size": "103x100",
+    "rel_path": "suit/jacket_sleeve_buttons/E29_B-4_Stacked_Buttons.png",
+    "md5": "97ad6cef4f2884d9b33d310579f92b43"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "D29",
+    "cell_range": "D29:D29",
+    "label": "A-4 Normal Buttons（default）",
+    "all_labels": [
+      "A-4 Normal Buttons（default）"
+    ],
+    "src_media": "image75.png",
+    "size": "98x98",
+    "rel_path": "suit/jacket_sleeve_buttons/D29_A-4_Normal_Buttons_default.png",
+    "md5": "d109f6fd08cf0050a45d99ec12ada75f"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "P26",
+    "cell_range": "P26:P26",
+    "label": "A-Machine Function Buttonholes /",
+    "all_labels": [
+      "A-Machine Function Buttonholes /"
+    ],
+    "src_media": "image83.png",
+    "size": "206x210",
+    "rel_path": "suit/jacket_vent_buttonholes/P26_A-Machine_Function_Buttonholes_-.png",
+    "md5": "341bb116af528bca53da3b43ed240f3a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "S26",
+    "cell_range": "S26:S26",
+    "label": "C-Handmade Function Buttonholes / (Extra Charge)",
+    "all_labels": [
+      "C-Handmade Function Buttonholes / (Extra Charge)"
+    ],
+    "src_media": "image77.png",
+    "size": "191x196",
+    "rel_path": "suit/jacket_vent_buttonholes/S26_C-Handmade_Function_Buttonholes_-_Extra_Charge.png",
+    "md5": "894413034ed607288cf44a82a836762b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "L26",
+    "cell_range": "L26:L26",
+    "label": "B-Handmade Function Buttonholes / (Extra Charge)",
+    "all_labels": [
+      "B-Handmade Function Buttonholes / (Extra Charge)"
+    ],
+    "src_media": "image103.png",
+    "size": "317x173",
+    "rel_path": "suit/jacket_vent_buttonholes/L26_B-Handmade_Function_Buttonholes_-_Extra_Charge.png",
+    "md5": "34f7e6df1bd7cc11eb5368b37c86ceb9"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "G32",
+    "cell_range": "G32:G32",
+    "label": "D-Handmade  Function / Buttonhole / (Extra Charge)",
+    "all_labels": [
+      "D-Handmade  Function / Buttonhole / (Extra Charge)"
+    ],
+    "src_media": "image85.png",
+    "size": "187x190",
+    "rel_path": "suit/jacket_lapel_buttonhole/G32_D-Handmade_Function_-_Buttonhole_-_Extra_Charge.png",
+    "md5": "1e85c880c867b6560ac0e454bf1c95c2"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "S23",
+    "cell_range": "S23:S23",
+    "label": "A-Straight(default)",
+    "all_labels": [
+      "A-Straight(default)"
+    ],
+    "src_media": "image82.png",
+    "size": "168x176",
+    "rel_path": "suit/jacket_front_pocket_flaps/S23_A-Straight_default.png",
+    "md5": "19b51b891b0ef38a40863bef1dc4fe01"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "T23",
+    "cell_range": "T23:T23",
+    "label": "B-Slanted Pocket(1.5cm)",
+    "all_labels": [
+      "B-Slanted Pocket(1.5cm)"
+    ],
+    "src_media": "image90.png",
+    "size": "176x169",
+    "rel_path": "suit/jacket_front_pocket_flaps/T23_B-Slanted_Pocket_1.5cm.png",
+    "md5": "f7667c74e0fb52315c6d73f18c3c7783"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_placket_bottom",
+    "cell": "L20",
+    "cell_range": "L20:L20",
+    "label": "image81.png",
+    "all_labels": [],
+    "src_media": "image81.png",
+    "size": "228x230",
+    "rel_path": "suit/jacket_placket_bottom/L20_image81.png.png",
+    "md5": "84b56ce03cb56125c89ecf8e8d7934f9"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "C110",
+    "cell_range": "C110:C110",
+    "label": "Style1",
+    "all_labels": [
+      "Style1"
+    ],
+    "src_media": "image112.png",
+    "size": "230x280",
+    "rel_path": "suit/vest_style_gallery_1/C110_Style1.png",
+    "md5": "a3adb94352fa084ae4c2dd68155f75c2"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "D110",
+    "cell_range": "D110:D110",
+    "label": "Style2",
+    "all_labels": [
+      "Style2"
+    ],
+    "src_media": "image105.png",
+    "size": "229x285",
+    "rel_path": "suit/vest_style_gallery_1/D110_Style2.png",
+    "md5": "b49aaa9100998599de30d4372cee5602"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "E110",
+    "cell_range": "E110:E110",
+    "label": "Style3",
+    "all_labels": [
+      "Style3"
+    ],
+    "src_media": "image132.png",
+    "size": "235x287",
+    "rel_path": "suit/vest_style_gallery_1/E110_Style3.png",
+    "md5": "85652fd57f93a21ec40cb9be4137f20c"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "F110",
+    "cell_range": "F110:F110",
+    "label": "Style4",
+    "all_labels": [
+      "Style4"
+    ],
+    "src_media": "image97.png",
+    "size": "230x290",
+    "rel_path": "suit/vest_style_gallery_1/F110_Style4.png",
+    "md5": "f72c8a8aa2c9e19ee3c8c0ec9746fbd0"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "I113",
+    "cell_range": "I113:I113",
+    "label": "Style19",
+    "all_labels": [
+      "Style19"
+    ],
+    "src_media": "image117.png",
+    "size": "244x294",
+    "rel_path": "suit/vest_style_gallery_2/I113_Style19.png",
+    "md5": "fefd8bd2aab78a9f18c11bb2b194d56f"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "G113",
+    "cell_range": "G113:G113",
+    "label": "Style18",
+    "all_labels": [
+      "Style18"
+    ],
+    "src_media": "image160.png",
+    "size": "231x280",
+    "rel_path": "suit/vest_style_gallery_2/G113_Style18.png",
+    "md5": "ac5cc76d6e99bbd1e609b3ae8cf7e2db"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "D113",
+    "cell_range": "D113:D113",
+    "label": "Style15",
+    "all_labels": [
+      "Style15"
+    ],
+    "src_media": "image108.png",
+    "size": "223x284",
+    "rel_path": "suit/vest_style_gallery_2/D113_Style15.png",
+    "md5": "c36a10e4d50aa28fb5d270c2c16efa06"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "C113",
+    "cell_range": "C113:C113",
+    "label": "Style14",
+    "all_labels": [
+      "Style14"
+    ],
+    "src_media": "image102.png",
+    "size": "223x284",
+    "rel_path": "suit/vest_style_gallery_2/C113_Style14.png",
+    "md5": "3b3cee47968ef4fad9befeb98cff928b"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "E113",
+    "cell_range": "E113:E113",
+    "label": "Style16",
+    "all_labels": [
+      "Style16"
+    ],
+    "src_media": "image100.png",
+    "size": "249x272",
+    "rel_path": "suit/vest_style_gallery_2/E113_Style16.png",
+    "md5": "96ba6674813cfdff7e7420e1ff7eea20"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "G110",
+    "cell_range": "G110:G110",
+    "label": "Style5",
+    "all_labels": [
+      "Style5"
+    ],
+    "src_media": "image111.png",
+    "size": "228x277",
+    "rel_path": "suit/vest_style_gallery_1/G110_Style5.png",
+    "md5": "d569498c73f69039695d57113f1427de"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "R17",
+    "cell_range": "R17:R17",
+    "label": "B-Straight",
+    "all_labels": [
+      "B-Straight"
+    ],
+    "src_media": "image89.png",
+    "size": "99x107",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/R17_B-Straight.png",
+    "md5": "6c99a6ad8291433f5ad63ff5a9923ec1"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "P17",
+    "cell_range": "P17:P17",
+    "label": "A-Curved(default)",
+    "all_labels": [
+      "A-Curved(default)"
+    ],
+    "src_media": "image96.png",
+    "size": "95x96",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/P17_A-Curved_default.png",
+    "md5": "e19b9f886cb392162f51dc19711ac249"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "S17",
+    "cell_range": "S17:S17",
+    "label": "C-Patch",
+    "all_labels": [
+      "C-Patch"
+    ],
+    "src_media": "image88.png",
+    "size": "108x109",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/S17_C-Patch.png",
+    "md5": "1daad1bda5ce113416cd06b0ca4db5bd"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "T17",
+    "cell_range": "T17:T17",
+    "label": "D-No",
+    "all_labels": [
+      "D-No"
+    ],
+    "src_media": "image91.png",
+    "size": "93x92",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/T17_D-No.png",
+    "md5": "68d99a5b395a76f643117cde8768d499"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "L23",
+    "cell_range": "L23:L23",
+    "label": "G-Regular Patch Pockets",
+    "all_labels": [
+      "G-Regular Patch Pockets"
+    ],
+    "src_media": "image93.png",
+    "size": "151x148",
+    "rel_path": "suit/jacket_front_pocket_flaps/L23_G-Regular_Patch_Pockets.png",
+    "md5": "c1514f6f1b418d183b9a92d011557d14"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "D23",
+    "cell_range": "D23:D23",
+    "label": "A-2 Pockets&flaps",
+    "all_labels": [
+      "A-2 Pockets&flaps"
+    ],
+    "src_media": "image95.png",
+    "size": "156x154",
+    "rel_path": "suit/jacket_front_pocket_flaps/D23_A-2_Pockets_flaps.png",
+    "md5": "8a8d1a09eb79b87fb7c6b21c458356a8"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "E23",
+    "cell_range": "E23:E23",
+    "label": "B-2 Pockets(double piping)&no flaps",
+    "all_labels": [
+      "B-2 Pockets(double piping)&no flaps"
+    ],
+    "src_media": "image98.png",
+    "size": "165x167",
+    "rel_path": "suit/jacket_front_pocket_flaps/E23_B-2_Pockets_double_piping_no_flaps.png",
+    "md5": "513509d5c334fd62fe41f0326ec70463"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "F23",
+    "cell_range": "F23:F23",
+    "label": "C-2 Pockets(single piping)&no flaps",
+    "all_labels": [
+      "C-2 Pockets(single piping)&no flaps"
+    ],
+    "src_media": "image94.png",
+    "size": "167x164",
+    "rel_path": "suit/jacket_front_pocket_flaps/F23_C-2_Pockets_single_piping_no_flaps.png",
+    "md5": "e5f8a4781b47f4ad7ee86cbc2fab93c8"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "G23",
+    "cell_range": "G23:G23",
+    "label": "D-3 Pockets / (with flaps)",
+    "all_labels": [
+      "D-3 Pockets / (with flaps)"
+    ],
+    "src_media": "image99.png",
+    "size": "174x171",
+    "rel_path": "suit/jacket_front_pocket_flaps/G23_D-3_Pockets_-_with_flaps.png",
+    "md5": "86bf8caccd8639b13dabfdd2f5e682e4"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "J23",
+    "cell_range": "J23:J23",
+    "label": "F-Fashion Patch Pockets",
+    "all_labels": [
+      "F-Fashion Patch Pockets"
+    ],
+    "src_media": "image101.png",
+    "size": "169x164",
+    "rel_path": "suit/jacket_front_pocket_flaps/J23_F-Fashion_Patch_Pockets.png",
+    "md5": "c314947e2819ddaa49f6e73d7c0be75d"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "D88",
+    "cell_range": "D88:D88",
+    "label": "A-\"V\"",
+    "all_labels": [
+      "A-\"V\""
+    ],
+    "src_media": "image158.png",
+    "size": "143x142",
+    "rel_path": "suit/vest_lapel/D88_A-_V.png",
+    "md5": "110096c6dfed34d0c0407aae41bae5f7"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "E88",
+    "cell_range": "E88:E88",
+    "label": "B-\"U\"",
+    "all_labels": [
+      "B-\"U\""
+    ],
+    "src_media": "image110.png",
+    "size": "138x139",
+    "rel_path": "suit/vest_lapel/E88_B-_U.png",
+    "md5": "55c6250aaec55c225b24a805bb931608"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "J88",
+    "cell_range": "J88:J88",
+    "label": "F-Notch lapel",
+    "all_labels": [
+      "F-Notch lapel"
+    ],
+    "src_media": "image113.png",
+    "size": "143x140",
+    "rel_path": "suit/vest_lapel/J88_F-Notch_lapel.png",
+    "md5": "84149cd30ceed15a9c5f1676af2fd638"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "L88",
+    "cell_range": "L88:L88",
+    "label": "G-Peak lapel",
+    "all_labels": [
+      "G-Peak lapel"
+    ],
+    "src_media": "image130.png",
+    "size": "139x139",
+    "rel_path": "suit/vest_lapel/L88_G-Peak_lapel.png",
+    "md5": "a6d9d62ae8e86c1214d46dc6337eba77"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "I91",
+    "cell_range": "I91:I91",
+    "label": "A-Single Breasted /  3 buttons",
+    "all_labels": [
+      "A-Single Breasted /  3 buttons"
+    ],
+    "src_media": "image109.png",
+    "size": "126x129",
+    "rel_path": "suit/vest_chest_pocket_placket/I91_A-Single_Breasted_-_3_buttons.png",
+    "md5": "ca72c4c7ecfd02391ba21d5247e0b993"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "J91",
+    "cell_range": "J91:J91",
+    "label": "B-Single Breasted /  4 buttons",
+    "all_labels": [
+      "B-Single Breasted /  4 buttons"
+    ],
+    "src_media": "image121.png",
+    "size": "121x121",
+    "rel_path": "suit/vest_chest_pocket_placket/J91_B-Single_Breasted_-_4_buttons.png",
+    "md5": "f67dcedc0bb03623e2e4946b04019c55"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "L91",
+    "cell_range": "L91:L91",
+    "label": "image120.png",
+    "all_labels": [],
+    "src_media": "image120.png",
+    "size": "126x126",
+    "rel_path": "suit/vest_chest_pocket_placket/L91_image120.png.png",
+    "md5": "0b409ec09a38954c787c5d47f3bb9566"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "N91",
+    "cell_range": "N91:N91",
+    "label": "image119.png",
+    "all_labels": [],
+    "src_media": "image119.png",
+    "size": "130x134",
+    "rel_path": "suit/vest_chest_pocket_placket/N91_image119.png.png",
+    "md5": "144f3d2a9138774ee66c45173ec8e425"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "P91",
+    "cell_range": "P91:P91",
+    "label": "image116.png",
+    "all_labels": [],
+    "src_media": "image116.png",
+    "size": "134x132",
+    "rel_path": "suit/vest_chest_pocket_placket/P91_image116.png.png",
+    "md5": "7b99be79901d28d966176d4cd32960da"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "S91",
+    "cell_range": "S91:S91",
+    "label": "G-Double Breasted /  5 buttons",
+    "all_labels": [
+      "G-Double Breasted /  5 buttons"
+    ],
+    "src_media": "image118.png",
+    "size": "108x105",
+    "rel_path": "suit/vest_chest_pocket_placket/S91_G-Double_Breasted_-_5_buttons.png",
+    "md5": "a74a6c4d6831955088780078f6022fea"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "D94",
+    "cell_range": "D94:D94",
+    "label": "A-Single Piping Pocket（2.5cm）",
+    "all_labels": [
+      "A-Single Piping Pocket（2.5cm）"
+    ],
+    "src_media": "image122.png",
+    "size": "103x103",
+    "rel_path": "suit/vest_front_pocket_bottom/D94_A-Single_Piping_Pocket_2.5cm.png",
+    "md5": "31d7d236da4eb7ab628a94a9bfce2924"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "E94",
+    "cell_range": "E94:E94",
+    "label": "B-Double Piping Pockets（0.5cm）",
+    "all_labels": [
+      "B-Double Piping Pockets（0.5cm）"
+    ],
+    "src_media": "image115.png",
+    "size": "111x115",
+    "rel_path": "suit/vest_front_pocket_bottom/E94_B-Double_Piping_Pockets_0.5cm.png",
+    "md5": "11cd658d629cb7096479d0d9e1106380"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "F94",
+    "cell_range": "F94:F94",
+    "label": "C-Patch Pockets",
+    "all_labels": [
+      "C-Patch Pockets"
+    ],
+    "src_media": "image107.png",
+    "size": "103x105",
+    "rel_path": "suit/vest_front_pocket_bottom/F94_C-Patch_Pockets.png",
+    "md5": "fd751d7062cb2b81a83bbf7ea0cbc8ca"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "G94",
+    "cell_range": "G94:G94",
+    "label": "D-Pockets&flaps",
+    "all_labels": [
+      "D-Pockets&flaps"
+    ],
+    "src_media": "image128.png",
+    "size": "101x107",
+    "rel_path": "suit/vest_front_pocket_bottom/G94_D-Pockets_flaps.png",
+    "md5": "a9c0b1a9f3ab1663d3763a63c4794c2c"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "I94",
+    "cell_range": "I94:I94",
+    "label": "image151.png",
+    "all_labels": [],
+    "src_media": "image151.png",
+    "size": "103x102",
+    "rel_path": "suit/vest_front_pocket_bottom/I94_image151.png.png",
+    "md5": "d1fa33c1495c10feb198b8647681397d"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "R94",
+    "cell_range": "R94:R94",
+    "label": "A-Sharp Bottom",
+    "all_labels": [
+      "A-Sharp Bottom"
+    ],
+    "src_media": "image125.png",
+    "size": "103x103",
+    "rel_path": "suit/vest_front_pocket_bottom/R94_A-Sharp_Bottom.png",
+    "md5": "b1ac1bf80ca59fca19261791ce420d9e"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "S94",
+    "cell_range": "S94:S94",
+    "label": "B-Straight Bottom",
+    "all_labels": [
+      "B-Straight Bottom"
+    ],
+    "src_media": "image179.png",
+    "size": "113x113",
+    "rel_path": "suit/vest_front_pocket_bottom/S94_B-Straight_Bottom.png",
+    "md5": "36b77542234111de8b1f1274d44e269e"
+  },
+  {
+    "book": "suit",
+    "section": "vest_front_pocket_bottom",
+    "cell": "T94",
+    "cell_range": "T94:T94",
+    "label": "E-Special Design / (attach pic)",
+    "all_labels": [
+      "E-Special Design / (attach pic)"
+    ],
+    "src_media": "image6.png",
+    "size": "325x325",
+    "rel_path": "suit/vest_front_pocket_bottom/T94_E-Special_Design_-_attach_pic.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "suit",
+    "section": "vest_back_belt_label",
+    "cell": "J97",
+    "cell_range": "J97:J97",
+    "label": "A-Belt（default）",
+    "all_labels": [
+      "A-Belt（default）"
+    ],
+    "src_media": "image142.png",
+    "size": "125x122",
+    "rel_path": "suit/vest_back_belt_label/J97_A-Belt_default.png",
+    "md5": "4d179b6c3727d6a4d7a3ceb81568e27c"
+  },
+  {
+    "book": "suit",
+    "section": "vest_back_belt_label",
+    "cell": "L97",
+    "cell_range": "L97:L97",
+    "label": "B-No Belt",
+    "all_labels": [
+      "B-No Belt"
+    ],
+    "src_media": "image146.png",
+    "size": "130x129",
+    "rel_path": "suit/vest_back_belt_label/L97_B-No_Belt.png",
+    "md5": "04172d6d5701b55a6169ead06eba5384"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "N88",
+    "cell_range": "N88:N88",
+    "label": "H-Shawl lapel with \"U\"",
+    "all_labels": [
+      "H-Shawl lapel with \"U\""
+    ],
+    "src_media": "image134.png",
+    "size": "147x144",
+    "rel_path": "suit/vest_lapel/N88_H-Shawl_lapel_with_U.png",
+    "md5": "f6ceec2a9ae8974f169d8de794ab415e"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_2",
+    "cell": "F113",
+    "cell_range": "F113:F113",
+    "label": "Style17",
+    "all_labels": [
+      "Style17"
+    ],
+    "src_media": "image139.png",
+    "size": "213x253",
+    "rel_path": "suit/vest_style_gallery_2/F113_Style17.png",
+    "md5": "024ab5ab5f14c5c7f53c864ff765d2fb"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "I110",
+    "cell_range": "I110:I110",
+    "label": "Style6",
+    "all_labels": [
+      "Style6"
+    ],
+    "src_media": "image144.png",
+    "size": "198x251",
+    "rel_path": "suit/vest_style_gallery_1/I110_Style6.png",
+    "md5": "83dc8c0f214d66cbab46cf64b495cb92"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "J110",
+    "cell_range": "J110:J110",
+    "label": "Style7",
+    "all_labels": [
+      "Style7"
+    ],
+    "src_media": "image145.png",
+    "size": "206x248",
+    "rel_path": "suit/vest_style_gallery_1/J110_Style7.png",
+    "md5": "da57c1833b30ae48cc5ea94f237fb71e"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "L110",
+    "cell_range": "L110:L110",
+    "label": "Style8",
+    "all_labels": [
+      "Style8"
+    ],
+    "src_media": "image135.png",
+    "size": "202x250",
+    "rel_path": "suit/vest_style_gallery_1/L110_Style8.png",
+    "md5": "f5eafc40adaef48322ae21694b98664a"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "N110",
+    "cell_range": "N110:N110",
+    "label": "Style9",
+    "all_labels": [
+      "Style9"
+    ],
+    "src_media": "image164.png",
+    "size": "214x253",
+    "rel_path": "suit/vest_style_gallery_1/N110_Style9.png",
+    "md5": "62437acc967601e27872967e678dabbc"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "P110",
+    "cell_range": "P110:P110",
+    "label": "Style10",
+    "all_labels": [
+      "Style10"
+    ],
+    "src_media": "image173.png",
+    "size": "210x264",
+    "rel_path": "suit/vest_style_gallery_1/P110_Style10.png",
+    "md5": "62e1a2739b6304938ae5c4a5493a731f"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "R110",
+    "cell_range": "R110:R110",
+    "label": "Style11",
+    "all_labels": [
+      "Style11"
+    ],
+    "src_media": "image153.png",
+    "size": "211x255",
+    "rel_path": "suit/vest_style_gallery_1/R110_Style11.png",
+    "md5": "2cbfd98c7c0257ffabb3294bb9476122"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "S110",
+    "cell_range": "S110:S110",
+    "label": "Style12",
+    "all_labels": [
+      "Style12"
+    ],
+    "src_media": "image129.png",
+    "size": "214x255",
+    "rel_path": "suit/vest_style_gallery_1/S110_Style12.png",
+    "md5": "8bc70d0b9f9c3e18695f597ef54a6c17"
+  },
+  {
+    "book": "suit",
+    "section": "vest_style_gallery_1",
+    "cell": "T110",
+    "cell_range": "T110:T110",
+    "label": "Style13",
+    "all_labels": [
+      "Style13"
+    ],
+    "src_media": "image161.png",
+    "size": "207x258",
+    "rel_path": "suit/vest_style_gallery_1/T110_Style13.png",
+    "md5": "766f87eb78f8055fdacaa97dd127d47f"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "G8",
+    "cell_range": "G8:G8",
+    "label": "D-Loose",
+    "all_labels": [
+      "D-Loose"
+    ],
+    "src_media": "image12.png",
+    "size": "403x462",
+    "rel_path": "suit/jacket_fit_craft_lining/G8_D-Loose.png",
+    "md5": "428fb9534878af3c5e8b8217c99e5a70"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "G11",
+    "cell_range": "G11:G11",
+    "label": "D-Natural /  (No Padded / &No Pleated)",
+    "all_labels": [
+      "D-Natural /  (No Padded / &No Pleated)"
+    ],
+    "src_media": "image123.png",
+    "size": "101x104",
+    "rel_path": "suit/jacket_shoulder_canvas/G11_D-Natural_-_No_Padded_-_No_Pleated.png",
+    "md5": "255958f1ee1b7c28ada7751d38d2b9e6"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "N23",
+    "cell_range": "N23:N23",
+    "label": "image127.png",
+    "all_labels": [],
+    "src_media": "image127.png",
+    "size": "173x167",
+    "rel_path": "suit/jacket_front_pocket_flaps/N23_image127.png.png",
+    "md5": "80cfb0c97d129180555ebdb9e1af5823"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "O23",
+    "cell_range": "O23:O23",
+    "label": "I-2 Patch Pockets / &1 Small Patch Pocket",
+    "all_labels": [
+      "I-2 Patch Pockets / &1 Small Patch Pocket"
+    ],
+    "src_media": "image124.png",
+    "size": "145x147",
+    "rel_path": "suit/jacket_front_pocket_flaps/O23_I-2_Patch_Pockets_-_1_Small_Patch_Pocket.png",
+    "md5": "97d1f5461045fee83ba8c193364e3e99"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "J14",
+    "cell_range": "J14:J14",
+    "label": "F-Below Round Shawl Lapel / (provide pictures)",
+    "all_labels": [
+      "F-Below Round Shawl Lapel / (provide pictures)"
+    ],
+    "src_media": "image131.png",
+    "size": "225x216",
+    "rel_path": "suit/jacket_lapel_stitching/J14_F-Below_Round_Shawl_Lapel_-_provide_pictures.png",
+    "md5": "c648190c495631278a19223f625c14f5"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "G14",
+    "cell_range": "G14:G14",
+    "label": "D- Peak Lapel / (Wide Curve)",
+    "all_labels": [
+      "D- Peak Lapel / (Wide Curve)"
+    ],
+    "src_media": "image172.png",
+    "size": "212x213",
+    "rel_path": "suit/jacket_lapel_stitching/G14_D-_Peak_Lapel_-_Wide_Curve.png",
+    "md5": "895adc377b41fe2876e813ce08a3e068"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "J48",
+    "cell_range": "J48:J48",
+    "label": "F-Right double  pocket +peach flap,no left pocket",
+    "all_labels": [
+      "F-Right double  pocket +peach flap,no left pocket"
+    ],
+    "src_media": "image176.png",
+    "size": "244x208",
+    "rel_path": "suit/trousers_back_pockets_extras/J48_F-Right_double_pocket_+peach_flap_no_left_pocket.png",
+    "md5": "94e511362a5f7fa076156a64ccb6d156"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "L48",
+    "cell_range": "L48:L48",
+    "label": "G-Left double pocket +peach flap,no right pocket",
+    "all_labels": [
+      "G-Left double pocket +peach flap,no right pocket"
+    ],
+    "src_media": "image162.png",
+    "size": "244x208",
+    "rel_path": "suit/trousers_back_pockets_extras/L48_G-Left_double_pocket_+peach_flap_no_right_pocket.png",
+    "md5": "a8eea9159bb27300f36947902bea019c"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "R29",
+    "cell_range": "R29:R29",
+    "label": "image133.png",
+    "all_labels": [],
+    "src_media": "image133.png",
+    "size": "97x96",
+    "rel_path": "suit/jacket_sleeve_buttons/R29_image133.png.png",
+    "md5": "f29282b602bda6d8bd4057b1430bb238"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_sleeve_buttons",
+    "cell": "S29",
+    "cell_range": "S29:S29",
+    "label": "K-Turnup /  Square(1.8 in)",
+    "all_labels": [
+      "K-Turnup /  Square(1.8 in)"
+    ],
+    "src_media": "image170.png",
+    "size": "129x121",
+    "rel_path": "suit/jacket_sleeve_buttons/S29_K-Turnup_-_Square_1.8_in.png",
+    "md5": "0aa847f329ffa7d60e04b61852094280"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "T8",
+    "cell_range": "T8:T8",
+    "label": "C-No Lining",
+    "all_labels": [
+      "C-No Lining"
+    ],
+    "src_media": "image137.png",
+    "size": "410x412",
+    "rel_path": "suit/jacket_fit_craft_lining/T8_C-No_Lining.png",
+    "md5": "7c69b8de9edeca3867fd4740d647fe9e"
+  },
+  {
+    "book": "suit",
+    "section": "monogram_font_sheet",
+    "cell": "S56",
+    "cell_range": "S56:S56",
+    "label": "image169.png",
+    "all_labels": [],
+    "src_media": "image169.png",
+    "size": "167x362",
+    "rel_path": "suit/monogram_font_sheet/S56_image169.png.png",
+    "md5": "203f9ab116f3e7d5a08cd51587177a69"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "R26",
+    "cell_range": "R26:R26",
+    "label": "B-Machine Fake Button holes",
+    "all_labels": [
+      "B-Machine Fake Button holes"
+    ],
+    "src_media": "image77.png",
+    "size": "191x196",
+    "rel_path": "suit/jacket_vent_buttonholes/R26_B-Machine_Fake_Button_holes.png",
+    "md5": "894413034ed607288cf44a82a836762b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "P35",
+    "cell_range": "P35:P35",
+    "label": "20.Sleeve Lining",
+    "all_labels": [
+      "20.Sleeve Lining"
+    ],
+    "src_media": "image138.png",
+    "size": "304x318",
+    "rel_path": "suit/jacket_tuxedo_and_extras/P35_20.Sleeve_Lining.png",
+    "md5": "0bce855a879ac1ecb32594abd3bfb24b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "R35",
+    "cell_range": "R35:R35",
+    "label": "21.Label Position",
+    "all_labels": [
+      "21.Label Position"
+    ],
+    "src_media": "image136.png",
+    "size": "213x214",
+    "rel_path": "suit/jacket_tuxedo_and_extras/R35_21.Label_Position.png",
+    "md5": "c11e9adffaa0b9354d2542453671ecf8"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "S35",
+    "cell_range": "S35:S35",
+    "label": "22.Flaps Height",
+    "all_labels": [
+      "22.Flaps Height"
+    ],
+    "src_media": "image140.png",
+    "size": "135x136",
+    "rel_path": "suit/jacket_tuxedo_and_extras/S35_22.Flaps_Height.png",
+    "md5": "1bbeb880a37dfafa5e6607d610ad94e4"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "T35",
+    "cell_range": "T35:T35",
+    "label": "23.Sweat Pads",
+    "all_labels": [
+      "23.Sweat Pads"
+    ],
+    "src_media": "image141.png",
+    "size": "96x101",
+    "rel_path": "suit/jacket_tuxedo_and_extras/T35_23.Sweat_Pads.png",
+    "md5": "d5dd3d64a59530a949abc326e3f5f0a3"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "M11",
+    "cell_range": "M11:M11",
+    "label": "A-Normal Canvas",
+    "all_labels": [
+      "A-Normal Canvas"
+    ],
+    "src_media": "image143.png",
+    "size": "187x191",
+    "rel_path": "suit/jacket_shoulder_canvas/M11_A-Normal_Canvas.png",
+    "md5": "39a4b225276860ac4f109032f9cec07b"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "O11",
+    "cell_range": "O11:O11",
+    "label": "B-Soft Canvas",
+    "all_labels": [
+      "B-Soft Canvas"
+    ],
+    "src_media": "image147.png",
+    "size": "202x208",
+    "rel_path": "suit/jacket_shoulder_canvas/O11_B-Soft_Canvas.png",
+    "md5": "7a8b2f238e8916f4f471ee5611067a07"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "Q11",
+    "cell_range": "Q11:Q11",
+    "label": "C-Super  / Soft Canvas",
+    "all_labels": [
+      "C-Super  / Soft Canvas"
+    ],
+    "src_media": "image148.png",
+    "size": "201x201",
+    "rel_path": "suit/jacket_shoulder_canvas/Q11_C-Super_-_Soft_Canvas.png",
+    "md5": "d96a8dc01575ff798485f3349f4ff5ab"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_shoulder_canvas",
+    "cell": "S11",
+    "cell_range": "S11:S11",
+    "label": "D-Unstructured / (Nothing)",
+    "all_labels": [
+      "D-Unstructured / (Nothing)"
+    ],
+    "src_media": "image154.png",
+    "size": "212x210",
+    "rel_path": "suit/jacket_shoulder_canvas/S11_D-Unstructured_-_Nothing.png",
+    "md5": "99113d2c73f35701eecca4d73d133870"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_front_pocket_flaps",
+    "cell": "I23",
+    "cell_range": "I23:I23",
+    "label": "E-3 Pockets / (double piping)",
+    "all_labels": [
+      "E-3 Pockets / (double piping)"
+    ],
+    "src_media": "image149.png",
+    "size": "152x163",
+    "rel_path": "suit/jacket_front_pocket_flaps/I23_E-3_Pockets_-_double_piping.png",
+    "md5": "f7ec7e499f7ee414647fdadd3582d9b6"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "G39",
+    "cell_range": "G39:G39",
+    "label": "D-Side Pocket / (single piping)",
+    "all_labels": [
+      "D-Side Pocket / (single piping)"
+    ],
+    "src_media": "image155.png",
+    "size": "192x193",
+    "rel_path": "suit/trousers_side_pocket_pleats/G39_D-Side_Pocket_-_single_piping.png",
+    "md5": "29d9bb6f97b3bc447755d9c22a78b207"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "F39",
+    "cell_range": "F39:F39",
+    "label": "C-Side Pocket / (double piping)",
+    "all_labels": [
+      "C-Side Pocket / (double piping)"
+    ],
+    "src_media": "image156.png",
+    "size": "193x195",
+    "rel_path": "suit/trousers_side_pocket_pleats/F39_C-Side_Pocket_-_double_piping.png",
+    "md5": "2c9656e51ed83f85ca73885e90c82a6b"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "I39",
+    "cell_range": "I39:I39",
+    "label": "E-Side Pocket / (seam)",
+    "all_labels": [
+      "E-Side Pocket / (seam)"
+    ],
+    "src_media": "image150.png",
+    "size": "197x197",
+    "rel_path": "suit/trousers_side_pocket_pleats/I39_E-Side_Pocket_-_seam.png",
+    "md5": "061e8afc3b52465a9911f06fe08ad3d8"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "D39",
+    "cell_range": "D39:D39",
+    "label": "A-Slant pockets（default）",
+    "all_labels": [
+      "A-Slant pockets（default）"
+    ],
+    "src_media": "image152.png",
+    "size": "190x191",
+    "rel_path": "suit/trousers_side_pocket_pleats/D39_A-Slant_pockets_default.png",
+    "md5": "fa8bdf2866864b8ad4299e878d07cec3"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "E39",
+    "cell_range": "E39:E39",
+    "label": "B-Slant pockets+inside phone pocket",
+    "all_labels": [
+      "B-Slant pockets+inside phone pocket"
+    ],
+    "src_media": "image157.png",
+    "size": "190x191",
+    "rel_path": "suit/trousers_side_pocket_pleats/E39_B-Slant_pockets+inside_phone_pocket.png",
+    "md5": "e0e4555759110457f566fe7964753238"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "J39",
+    "cell_range": "J39:J39",
+    "label": "F-Jeans pockets",
+    "all_labels": [
+      "F-Jeans pockets"
+    ],
+    "src_media": "image159.png",
+    "size": "190x188",
+    "rel_path": "suit/trousers_side_pocket_pleats/J39_F-Jeans_pockets.png",
+    "md5": "6298579b76c0c5c81ae65e276d5f1961"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "I51",
+    "cell_range": "I51:I51",
+    "label": "E-Unfinished cuffs",
+    "all_labels": [
+      "E-Unfinished cuffs"
+    ],
+    "src_media": "image167.png",
+    "size": "285x272",
+    "rel_path": "suit/trousers_bottom_suspenders/I51_E-Unfinished_cuffs.png",
+    "md5": "74f51b99c23ddf95bd8f011517ca8840"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_bottom_suspenders",
+    "cell": "S51",
+    "cell_range": "S51:S51",
+    "label": "Yes",
+    "all_labels": [
+      "Yes"
+    ],
+    "src_media": "image191.png",
+    "size": "202x199",
+    "rel_path": "suit/trousers_bottom_suspenders/S51_Yes.png",
+    "md5": "3069d2c374afc161dbfe754df4ebe352"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "I88",
+    "cell_range": "I88:I88",
+    "label": "E-Point Shawl lapel",
+    "all_labels": [
+      "E-Point Shawl lapel"
+    ],
+    "src_media": "image171.png",
+    "size": "164x166",
+    "rel_path": "suit/vest_lapel/I88_E-Point_Shawl_lapel.png",
+    "md5": "8fc58ef730250e40085954c412793d04"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "F88",
+    "cell_range": "F88:F88",
+    "label": "C-Middle Shawl lapel",
+    "all_labels": [
+      "C-Middle Shawl lapel"
+    ],
+    "src_media": "image189.png",
+    "size": "166x165",
+    "rel_path": "suit/vest_lapel/F88_C-Middle_Shawl_lapel.png",
+    "md5": "b387287e8509e4ee1609847dcd9bb8f7"
+  },
+  {
+    "book": "suit",
+    "section": "vest_lapel",
+    "cell": "G88",
+    "cell_range": "G88:G88",
+    "label": "D-Big Shawl lapel /",
+    "all_labels": [
+      "D-Big Shawl lapel /"
+    ],
+    "src_media": "image186.png",
+    "size": "166x166",
+    "rel_path": "suit/vest_lapel/G88_D-Big_Shawl_lapel_-.png",
+    "md5": "4e1f28bbbae3caf0f85221ab312b7531"
+  },
+  {
+    "book": "suit",
+    "section": "vest_chest_pocket_placket",
+    "cell": "R91",
+    "cell_range": "R91:R91",
+    "label": "F-Double Breasted 6 buttons  / with slant placket",
+    "all_labels": [
+      "F-Double Breasted 6 buttons  / with slant placket"
+    ],
+    "src_media": "image195.png",
+    "size": "160x164",
+    "rel_path": "suit/vest_chest_pocket_placket/R91_F-Double_Breasted_6_buttons_-_with_slant_placket.png",
+    "md5": "9905e46b2a619a0d38eabf46c1904243"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "I14",
+    "cell_range": "I14:I14",
+    "label": "image163.png",
+    "all_labels": [],
+    "src_media": "image163.png",
+    "size": "500x500",
+    "rel_path": "suit/jacket_lapel_stitching/I14_image163.png.png",
+    "md5": "f79f78211ecf8e7ec99e229bcf5e9c5a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_stitching",
+    "cell": "F14",
+    "cell_range": "F14:F14",
+    "label": "C-Peak Lapel / (No Curve)",
+    "all_labels": [
+      "C-Peak Lapel / (No Curve)"
+    ],
+    "src_media": "image165.png",
+    "size": "500x500",
+    "rel_path": "suit/jacket_lapel_stitching/F14_C-Peak_Lapel_-_No_Curve.png",
+    "md5": "a980bace1d6e37bb720b7e906cb61058"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "T39",
+    "cell_range": "T39:T39",
+    "label": "D-Point Pleats（Face to face pleats）",
+    "all_labels": [
+      "D-Point Pleats（Face to face pleats）"
+    ],
+    "src_media": "image178.png",
+    "size": "500x500",
+    "rel_path": "suit/trousers_side_pocket_pleats/T39_D-Point_Pleats_Face_to_face_pleats.png",
+    "md5": "faed962843434e0dfe7b2b02c959b24d"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_side_pocket_pleats",
+    "cell": "S39",
+    "cell_range": "S39:S39",
+    "label": "C-Double Pleats / (Pleats Outward)",
+    "all_labels": [
+      "C-Double Pleats / (Pleats Outward)"
+    ],
+    "src_media": "image168.png",
+    "size": "500x500",
+    "rel_path": "suit/trousers_side_pocket_pleats/S39_C-Double_Pleats_-_Pleats_Outward.png",
+    "md5": "78cc991e28ad46256b880d969e6f1e45"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "S48",
+    "cell_range": "S48:S48",
+    "label": "11.Inner Waistbamd",
+    "all_labels": [
+      "11.Inner Waistbamd"
+    ],
+    "src_media": "image194.png",
+    "size": "125x121",
+    "rel_path": "suit/trousers_back_pockets_extras/S48_11.Inner_Waistbamd.png",
+    "md5": "02eb2692bc733a69dfeabffb2bf5b9a2"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "L45",
+    "cell_range": "L45:L45",
+    "label": "image193.png",
+    "all_labels": [],
+    "src_media": "image193.png",
+    "size": "500x500",
+    "rel_path": "suit/trousers_loops_watch_lining/L45_image193.png.png",
+    "md5": "3e1a478243125cdd112c834bdcbd2518"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_loops_watch_lining",
+    "cell": "J45",
+    "cell_range": "J45:J45",
+    "label": "A-No Watch Pockets",
+    "all_labels": [
+      "A-No Watch Pockets"
+    ],
+    "src_media": "image42.png",
+    "size": "304x303",
+    "rel_path": "suit/trousers_loops_watch_lining/J45_A-No_Watch_Pockets.png",
+    "md5": "4f52e5c4ea2ef798ab1d8472f538dfe9"
+  },
+  {
+    "book": "suit",
+    "section": "trousers_back_pockets_extras",
+    "cell": "T48",
+    "cell_range": "T48:T48",
+    "label": "12.Label Position",
+    "all_labels": [
+      "12.Label Position"
+    ],
+    "src_media": "image187.png",
+    "size": "105x107",
+    "rel_path": "suit/trousers_back_pockets_extras/T48_12.Label_Position.png",
+    "md5": "db898b131b0776d992bc7873332cd378"
+  },
+  {
+    "book": "suit",
+    "section": "vest_back_belt_label",
+    "cell": "P97",
+    "cell_range": "P97:P97",
+    "label": "8.Label Position",
+    "all_labels": [
+      "8.Label Position"
+    ],
+    "src_media": "image192.png",
+    "size": "89x91",
+    "rel_path": "suit/vest_back_belt_label/P97_8.Label_Position.png",
+    "md5": "877b364f614622ba7af21ad18a55e71a"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "I32",
+    "cell_range": "I32:I32",
+    "label": "E-05 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "E-05 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image166.png",
+    "size": "142x156",
+    "rel_path": "suit/jacket_lapel_buttonhole/I32_E-05_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "02774d9f0d3f379ab1618584489df1ea"
+  },
+  {
+    "book": "suit",
+    "section": "monogram_font_sheet",
+    "cell": "T56",
+    "cell_range": "T56:T56",
+    "label": "image180.png",
+    "all_labels": [],
+    "src_media": "image180.png",
+    "size": "120x289",
+    "rel_path": "suit/monogram_font_sheet/T56_image180.png.png",
+    "md5": "36137ce8426851bcfb16b21c8a165ae3"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_vent_buttonholes",
+    "cell": "J26",
+    "cell_range": "J26:J26",
+    "label": "A-Machine Function Buttonholes /",
+    "all_labels": [
+      "A-Machine Function Buttonholes /"
+    ],
+    "src_media": "image177.png",
+    "size": "342x345",
+    "rel_path": "suit/jacket_vent_buttonholes/J26_A-Machine_Function_Buttonholes_-.png",
+    "md5": "29dfec35957b0173f13d42e705a9af85"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_fit_craft_lining",
+    "cell": "N8",
+    "cell_range": "N8:N8",
+    "label": "B-Full Canvas",
+    "all_labels": [
+      "B-Full Canvas"
+    ],
+    "src_media": "image182.png",
+    "size": "543x642",
+    "rel_path": "suit/jacket_fit_craft_lining/N8_B-Full_Canvas.png",
+    "md5": "0d3aef83dbf84d335744dc4b06077faf"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_width_chest_pocket",
+    "cell": "J17",
+    "cell_range": "J17:J17",
+    "label": "4.7in(12cm)",
+    "all_labels": [
+      "4.7in(12cm)"
+    ],
+    "src_media": "image174.png",
+    "size": "238x253",
+    "rel_path": "suit/jacket_lapel_width_chest_pocket/J17_4.7in_12cm.png",
+    "md5": "f7040f729c777303910736a5d841283d"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_lapel_buttonhole",
+    "cell": "E32",
+    "cell_range": "E32:E32",
+    "label": "B-Machine  / Fake Buttonhole",
+    "all_labels": [
+      "B-Machine  / Fake Buttonhole"
+    ],
+    "src_media": "image175.png",
+    "size": "262x266",
+    "rel_path": "suit/jacket_lapel_buttonhole/E32_B-Machine_-_Fake_Buttonhole.png",
+    "md5": "c768615e8256a05dbc49723e43905e41"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "D35",
+    "cell_range": "D35:D35",
+    "label": "A-Lapel",
+    "all_labels": [
+      "A-Lapel"
+    ],
+    "src_media": "image190.png",
+    "size": "238x256",
+    "rel_path": "suit/jacket_tuxedo_and_extras/D35_A-Lapel.png",
+    "md5": "19e81958649d3eba567fd379071d221d"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "E35",
+    "cell_range": "E35:E35",
+    "label": "B-Lapel+Pocket piping",
+    "all_labels": [
+      "B-Lapel+Pocket piping"
+    ],
+    "src_media": "image181.png",
+    "size": "241x279",
+    "rel_path": "suit/jacket_tuxedo_and_extras/E35_B-Lapel+Pocket_piping.png",
+    "md5": "f5916b738e14a7ca51a29686586c06e8"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "F35",
+    "cell_range": "F35:F35",
+    "label": "C-Lapel+Pocket piping+Chest pocket",
+    "all_labels": [
+      "C-Lapel+Pocket piping+Chest pocket"
+    ],
+    "src_media": "image183.png",
+    "size": "218x258",
+    "rel_path": "suit/jacket_tuxedo_and_extras/F35_C-Lapel+Pocket_piping+Chest_pocket.png",
+    "md5": "e500754cb5c4af774f2073000ed7d75c"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "G35",
+    "cell_range": "G35:G35",
+    "label": "D-Collar+Lapel",
+    "all_labels": [
+      "D-Collar+Lapel"
+    ],
+    "src_media": "image185.png",
+    "size": "232x251",
+    "rel_path": "suit/jacket_tuxedo_and_extras/G35_D-Collar+Lapel.png",
+    "md5": "28c7d35d5d71f1c9b45a465e146a46b5"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "I35",
+    "cell_range": "I35:I35",
+    "label": "E-Collar+Lapel / +Pocket piping",
+    "all_labels": [
+      "E-Collar+Lapel / +Pocket piping"
+    ],
+    "src_media": "image188.png",
+    "size": "223x260",
+    "rel_path": "suit/jacket_tuxedo_and_extras/I35_E-Collar+Lapel_-_+Pocket_piping.png",
+    "md5": "8e43c4cc7c011d99f5bc81b6acb1699e"
+  },
+  {
+    "book": "suit",
+    "section": "jacket_tuxedo_and_extras",
+    "cell": "J35",
+    "cell_range": "J35:J35",
+    "label": "F-Collar+Lapel / +Chest pocket / +Pocket piping",
+    "all_labels": [
+      "F-Collar+Lapel / +Chest pocket / +Pocket piping"
+    ],
+    "src_media": "image184.png",
+    "size": "230x256",
+    "rel_path": "suit/jacket_tuxedo_and_extras/J35_F-Collar+Lapel_-_+Chest_pocket_-_+Pocket_piping.png",
+    "md5": "3004dd9027adbe48db4524491a146a44"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "D14",
+    "cell_range": "D14:D14",
+    "label": "B-Point Pocket",
+    "all_labels": [
+      "B-Point Pocket"
+    ],
+    "src_media": "image1.png",
+    "size": "223x238",
+    "rel_path": "shirt/pocket_placket_bottom/D14_B-Point_Pocket.png",
+    "md5": "a61bd9767a478d54e1a52612b9ec52fa"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "E14",
+    "cell_range": "E14:E14",
+    "label": "C-Mitered Pocket",
+    "all_labels": [
+      "C-Mitered Pocket"
+    ],
+    "src_media": "image2.png",
+    "size": "223x238",
+    "rel_path": "shirt/pocket_placket_bottom/E14_C-Mitered_Pocket.png",
+    "md5": "2d39b85bccea0e7468b23fc2020e4de0"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "F14",
+    "cell_range": "F14:F14",
+    "label": "D-Round Pocket",
+    "all_labels": [
+      "D-Round Pocket"
+    ],
+    "src_media": "image3.png",
+    "size": "223x238",
+    "rel_path": "shirt/pocket_placket_bottom/F14_D-Round_Pocket.png",
+    "md5": "e215f7af3f5a5e2c024ee82098aa9790"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "O11",
+    "cell_range": "O11:O11",
+    "label": "K-Short Sleeve",
+    "all_labels": [
+      "K-Short Sleeve"
+    ],
+    "src_media": "image4.png",
+    "size": "212x236",
+    "rel_path": "shirt/cuffs/O11_K-Short_Sleeve.png",
+    "md5": "5421d085fb9dea7a16cf5ceee2960380"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_position",
+    "cell": "J24",
+    "cell_range": "J24:J26",
+    "label": "A-Left Cuff",
+    "all_labels": [
+      "A-Left Cuff"
+    ],
+    "src_media": "image5.png",
+    "size": "227x191",
+    "rel_path": "shirt/monogram_position/J24_A-Left_Cuff.png",
+    "md5": "c5a95bd34aa06eb8944fd7cab47b99ef"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_position",
+    "cell": "M24",
+    "cell_range": "M24:N26",
+    "label": "C-Left French Cuff",
+    "all_labels": [
+      "C-Left French Cuff",
+      "D-Left Belly"
+    ],
+    "src_media": "image6.png",
+    "size": "227x191",
+    "rel_path": "shirt/monogram_position/M24_C-Left_French_Cuff.png",
+    "md5": "877b99dda9ecc2e42fc81702cb9d9482"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_position",
+    "cell": "O24",
+    "cell_range": "O24:O26",
+    "label": "E-Right Cuff",
+    "all_labels": [
+      "E-Right Cuff"
+    ],
+    "src_media": "image7.png",
+    "size": "227x191",
+    "rel_path": "shirt/monogram_position/O24_E-Right_Cuff.png",
+    "md5": "771035f9d9eabefcacfa440785187db4"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "N6",
+    "cell_range": "N6:N8",
+    "label": "J-Special Design",
+    "all_labels": [
+      "J-Special Design"
+    ],
+    "src_media": "image8.png",
+    "size": "325x325",
+    "rel_path": "shirt/collar/N6_J-Special_Design.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "J14",
+    "cell_range": "J14:J14",
+    "label": "B-French Placket",
+    "all_labels": [
+      "B-French Placket"
+    ],
+    "src_media": "image9.jpeg",
+    "size": "193x193",
+    "rel_path": "shirt/pocket_placket_bottom/J14_B-French_Placket.jpeg",
+    "md5": "9326d2606a6c231f879ccf5af2be5814"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "K14",
+    "cell_range": "K14:K14",
+    "label": "C-Cover Placket",
+    "all_labels": [
+      "C-Cover Placket"
+    ],
+    "src_media": "image10.jpeg",
+    "size": "192x192",
+    "rel_path": "shirt/pocket_placket_bottom/K14_C-Cover_Placket.jpeg",
+    "md5": "f3794358fc64bb8fc57836db9858e6d6"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "I14",
+    "cell_range": "I14:J14",
+    "label": "A-Attached Placket(3cm)",
+    "all_labels": [
+      "A-Attached Placket(3cm)",
+      "B-French Placket"
+    ],
+    "src_media": "image11.jpeg",
+    "size": "192x193",
+    "rel_path": "shirt/pocket_placket_bottom/I14_A-Attached_Placket_3cm.jpeg",
+    "md5": "e946eee93031b53e9be99a079422f32d"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "N14",
+    "cell_range": "N14:N14",
+    "label": "A-Round Bottom",
+    "all_labels": [
+      "A-Round Bottom"
+    ],
+    "src_media": "image12.jpeg",
+    "size": "190x192",
+    "rel_path": "shirt/pocket_placket_bottom/N14_A-Round_Bottom.jpeg",
+    "md5": "17695cdc03d5629abfb86c99374d6053"
+  },
+  {
+    "book": "shirt",
+    "section": "pocket_placket_bottom",
+    "cell": "O14",
+    "cell_range": "O14:O14",
+    "label": "B-Straight Bottom",
+    "all_labels": [
+      "B-Straight Bottom"
+    ],
+    "src_media": "image13.jpeg",
+    "size": "190x192",
+    "rel_path": "shirt/pocket_placket_bottom/O14_B-Straight_Bottom.jpeg",
+    "md5": "e1cb487f5fed3fc230fc18d4e9a13bfa"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "N11",
+    "cell_range": "N11:O11",
+    "label": "J-Turn Back / (2 buttons)",
+    "all_labels": [
+      "J-Turn Back / (2 buttons)",
+      "K-Short Sleeve"
+    ],
+    "src_media": "image14.png",
+    "size": "214x212",
+    "rel_path": "shirt/cuffs/N11_J-Turn_Back_-_2_buttons.png",
+    "md5": "9bbadcfafeedd760f8ab3f82623a6470"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "C11",
+    "cell_range": "C11:C11",
+    "label": "A-1 Button Round",
+    "all_labels": [
+      "A-1 Button Round"
+    ],
+    "src_media": "image15.png",
+    "size": "89x91",
+    "rel_path": "shirt/cuffs/C11_A-1_Button_Round.png",
+    "md5": "230764458dcc26c7c27b632bf13e245f"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "D11",
+    "cell_range": "D11:D11",
+    "label": "B-1 Button Angle",
+    "all_labels": [
+      "B-1 Button Angle"
+    ],
+    "src_media": "image16.png",
+    "size": "92x89",
+    "rel_path": "shirt/cuffs/D11_B-1_Button_Angle.png",
+    "md5": "df93fe20c1a72ab0f4fcfd33bd254259"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "E11",
+    "cell_range": "E11:E11",
+    "label": "C-1 Button Square",
+    "all_labels": [
+      "C-1 Button Square"
+    ],
+    "src_media": "image17.png",
+    "size": "89x91",
+    "rel_path": "shirt/cuffs/E11_C-1_Button_Square.png",
+    "md5": "7088a84d29fd3b0d0fdf1f0e17415773"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "F11",
+    "cell_range": "F11:G11",
+    "label": "D-2 Button Round",
+    "all_labels": [
+      "D-2 Button Round"
+    ],
+    "src_media": "image18.png",
+    "size": "88x88",
+    "rel_path": "shirt/cuffs/F11_D-2_Button_Round.png",
+    "md5": "26387cd2ec2f0c8edcb47065f6796c0f"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "H11",
+    "cell_range": "H11:H11",
+    "label": "E-2 Button Angle",
+    "all_labels": [
+      "E-2 Button Angle"
+    ],
+    "src_media": "image19.png",
+    "size": "93x94",
+    "rel_path": "shirt/cuffs/H11_E-2_Button_Angle.png",
+    "md5": "b1fa5225ecf4238b0bfd408c4aba3171"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "I11",
+    "cell_range": "I11:I11",
+    "label": "F-2 Button Square",
+    "all_labels": [
+      "F-2 Button Square"
+    ],
+    "src_media": "image20.png",
+    "size": "93x91",
+    "rel_path": "shirt/cuffs/I11_F-2_Button_Square.png",
+    "md5": "91745792f272340796a415dae78618ce"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "J11",
+    "cell_range": "J11:J11",
+    "label": "G-French Round",
+    "all_labels": [
+      "G-French Round"
+    ],
+    "src_media": "image21.png",
+    "size": "97x93",
+    "rel_path": "shirt/cuffs/J11_G-French_Round.png",
+    "md5": "83586383219c1d99c501fde658b0947c"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "K11",
+    "cell_range": "K11:L11",
+    "label": "H-French Angle",
+    "all_labels": [
+      "H-French Angle"
+    ],
+    "src_media": "image22.png",
+    "size": "97x92",
+    "rel_path": "shirt/cuffs/K11_H-French_Angle.png",
+    "md5": "7d26806445de65575307812cc984df0c"
+  },
+  {
+    "book": "shirt",
+    "section": "cuffs",
+    "cell": "M11",
+    "cell_range": "M11:N11",
+    "label": "I-French Square",
+    "all_labels": [
+      "I-French Square",
+      "J-Turn Back / (2 buttons)"
+    ],
+    "src_media": "image23.png",
+    "size": "99x96",
+    "rel_path": "shirt/cuffs/M11_I-French_Square.png",
+    "md5": "f13d7a455495ad9774568699ac21ec71"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "C17",
+    "cell_range": "C17:C17",
+    "label": "A-No Pleat",
+    "all_labels": [
+      "A-No Pleat"
+    ],
+    "src_media": "image24.png",
+    "size": "205x206",
+    "rel_path": "shirt/pleat_contrast/C17_A-No_Pleat.png",
+    "md5": "d10cb2a71c52e1bd51927ca446676b7f"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "D17",
+    "cell_range": "D17:D17",
+    "label": "B-2 Back Darts",
+    "all_labels": [
+      "B-2 Back Darts"
+    ],
+    "src_media": "image25.png",
+    "size": "187x176",
+    "rel_path": "shirt/pleat_contrast/D17_B-2_Back_Darts.png",
+    "md5": "466b6d5833470b0cf9c1e4908435f498"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "E17",
+    "cell_range": "E17:E17",
+    "label": "C-Center Pleat",
+    "all_labels": [
+      "C-Center Pleat"
+    ],
+    "src_media": "image26.png",
+    "size": "204x190",
+    "rel_path": "shirt/pleat_contrast/E17_C-Center_Pleat.png",
+    "md5": "1643f83b1e2299cf512edb3b19f277f1"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "F17",
+    "cell_range": "F17:G17",
+    "label": "D-2 Side Pleats",
+    "all_labels": [
+      "D-2 Side Pleats"
+    ],
+    "src_media": "image27.png",
+    "size": "208x197",
+    "rel_path": "shirt/pleat_contrast/F17_D-2_Side_Pleats.png",
+    "md5": "c282a35627669d0cf9545d465b3d2e43"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "H17",
+    "cell_range": "H17:I17",
+    "label": "E-Center Pleat&2 Darts",
+    "all_labels": [
+      "E-Center Pleat&2 Darts",
+      "F-2 Side Pleats&2 Darts"
+    ],
+    "src_media": "image28.png",
+    "size": "223x212",
+    "rel_path": "shirt/pleat_contrast/H17_E-Center_Pleat_2_Darts.png",
+    "md5": "339ae360157418ac22a1a4f38f54c103"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "I17",
+    "cell_range": "I17:I17",
+    "label": "F-2 Side Pleats&2 Darts",
+    "all_labels": [
+      "F-2 Side Pleats&2 Darts"
+    ],
+    "src_media": "image29.png",
+    "size": "231x217",
+    "rel_path": "shirt/pleat_contrast/I17_F-2_Side_Pleats_2_Darts.png",
+    "md5": "cb814524ccfe4f31e5700fdb4db26314"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "M17",
+    "cell_range": "M17:N17",
+    "label": "A-Collar&Cuffs",
+    "all_labels": [
+      "A-Collar&Cuffs",
+      "B-Collar"
+    ],
+    "src_media": "image30.png",
+    "size": "240x263",
+    "rel_path": "shirt/pleat_contrast/M17_A-Collar_Cuffs.png",
+    "md5": "9fff74c5975941f9b4b75296832ec15e"
+  },
+  {
+    "book": "shirt",
+    "section": "pleat_contrast",
+    "cell": "N17",
+    "cell_range": "N17:N17",
+    "label": "B-Collar",
+    "all_labels": [
+      "B-Collar"
+    ],
+    "src_media": "image31.png",
+    "size": "141x146",
+    "rel_path": "shirt/pleat_contrast/N17_B-Collar.png",
+    "md5": "47afe78f8d423a94585d3a99bde3d5d6"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "C6",
+    "cell_range": "C6:C8",
+    "label": "A-Classic",
+    "all_labels": [
+      "A-Classic"
+    ],
+    "src_media": "image32.png",
+    "size": "442x391",
+    "rel_path": "shirt/collar/C6_A-Classic.png",
+    "md5": "69511200472cbfe53b1874b6b2c588f8"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "D6",
+    "cell_range": "D6:D8",
+    "label": "B-Spread",
+    "all_labels": [
+      "B-Spread"
+    ],
+    "src_media": "image33.png",
+    "size": "444x383",
+    "rel_path": "shirt/collar/D6_B-Spread.png",
+    "md5": "c72ecf4c01aa968f613b296ca64dddd3"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "E6",
+    "cell_range": "E6:E8",
+    "label": "C-Wide Spread",
+    "all_labels": [
+      "C-Wide Spread"
+    ],
+    "src_media": "image34.png",
+    "size": "442x384",
+    "rel_path": "shirt/collar/E6_C-Wide_Spread.png",
+    "md5": "8893f2010d3efbf456b6f4602510afe9"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "F6",
+    "cell_range": "F6:G8",
+    "label": "D-Cutaway",
+    "all_labels": [
+      "D-Cutaway"
+    ],
+    "src_media": "image35.png",
+    "size": "188x168",
+    "rel_path": "shirt/collar/F6_D-Cutaway.png",
+    "md5": "38ad5f65788cc095e9c92a58a163415f"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "H6",
+    "cell_range": "H6:I8",
+    "label": "E-Club Collar",
+    "all_labels": [
+      "E-Club Collar",
+      "F-Button-Down"
+    ],
+    "src_media": "image36.png",
+    "size": "443x388",
+    "rel_path": "shirt/collar/H6_E-Club_Collar.png",
+    "md5": "5e2ff30e2646cc6d5257b8d2ec51fc6f"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "J6",
+    "cell_range": "J6:J8",
+    "label": "G-Hidden  / Button-Down",
+    "all_labels": [
+      "G-Hidden  / Button-Down"
+    ],
+    "src_media": "image37.png",
+    "size": "442x385",
+    "rel_path": "shirt/collar/J6_G-Hidden_-_Button-Down.png",
+    "md5": "936717497a0f65ec351aac6c2b6d7454"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "I6",
+    "cell_range": "I6:J8",
+    "label": "F-Button-Down",
+    "all_labels": [
+      "F-Button-Down",
+      "G-Hidden  / Button-Down"
+    ],
+    "src_media": "image38.png",
+    "size": "441x387",
+    "rel_path": "shirt/collar/I6_F-Button-Down.png",
+    "md5": "7f0bc9ae3c661fd1d65dec6b990ace26"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "K6",
+    "cell_range": "K6:L8",
+    "label": "H-Wing Collar",
+    "all_labels": [
+      "H-Wing Collar"
+    ],
+    "src_media": "image39.png",
+    "size": "443x382",
+    "rel_path": "shirt/collar/K6_H-Wing_Collar.png",
+    "md5": "1c32c73ffe63a828e9bcf521fc581353"
+  },
+  {
+    "book": "shirt",
+    "section": "collar",
+    "cell": "M6",
+    "cell_range": "M6:N8",
+    "label": "I-Stand Collar",
+    "all_labels": [
+      "I-Stand Collar",
+      "J-Special Design"
+    ],
+    "src_media": "image40.png",
+    "size": "441x387",
+    "rel_path": "shirt/collar/M6_I-Stand_Collar.png",
+    "md5": "f212075408d61adae6aa4a5f5d0822d2"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_font_sheet",
+    "cell": "O20",
+    "cell_range": "O20:O23",
+    "label": "ID_9552CC5099AA4B63B48790C1BCFDF270",
+    "all_labels": [],
+    "src_media": "image41.png",
+    "size": "167x362",
+    "rel_path": "shirt/monogram_font_sheet/O20_ID_9552CC5099AA4B63B48790C1BCFDF270.png",
+    "md5": "203f9ab116f3e7d5a08cd51587177a69"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_position",
+    "cell": "K24",
+    "cell_range": "K24:L26",
+    "label": "B-Left Chest",
+    "all_labels": [
+      "B-Left Chest"
+    ],
+    "src_media": "image42.png",
+    "size": "138x141",
+    "rel_path": "shirt/monogram_position/K24_B-Left_Chest.png",
+    "md5": "b98dee8ac827b1d690711fcbe8cfd4c9"
+  },
+  {
+    "book": "shirt",
+    "section": "monogram_position",
+    "cell": "N24",
+    "cell_range": "N24:N26",
+    "label": "D-Left Belly",
+    "all_labels": [
+      "D-Left Belly"
+    ],
+    "src_media": "image43.png",
+    "size": "141x144",
+    "rel_path": "shirt/monogram_position/N24_D-Left_Belly.png",
+    "md5": "53bb027c606aca042e9a4d669828f19d"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "T26",
+    "cell_range": "T26:T26",
+    "label": "ID_F0A48A5072614FF7989B31C8B7CDEBD9",
+    "all_labels": [],
+    "src_media": "image1.png",
+    "size": "207x206",
+    "rel_path": "coat/coat_vent_buttonholes/T26_ID_F0A48A5072614FF7989B31C8B7CDEBD9.png",
+    "md5": "71ba7560f1f405d5a7f69eb854db9d9f"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "D8",
+    "cell_range": "D8:D8",
+    "label": "A-Tight Fit",
+    "all_labels": [
+      "A-Tight Fit"
+    ],
+    "src_media": "image2.png",
+    "size": "399x455",
+    "rel_path": "coat/coat_fit_craft_lining/D8_A-Tight_Fit.png",
+    "md5": "64925922a9e49e96eca990ea9afb10ef"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "E8",
+    "cell_range": "E8:E8",
+    "label": "B-Slim Fit(default)",
+    "all_labels": [
+      "B-Slim Fit(default)"
+    ],
+    "src_media": "image3.png",
+    "size": "403x459",
+    "rel_path": "coat/coat_fit_craft_lining/E8_B-Slim_Fit_default.png",
+    "md5": "f84209aa8f1e80d49e77b56117471c4a"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "F8",
+    "cell_range": "F8:F8",
+    "label": "C-Regular",
+    "all_labels": [
+      "C-Regular"
+    ],
+    "src_media": "image4.png",
+    "size": "403x462",
+    "rel_path": "coat/coat_fit_craft_lining/F8_C-Regular.png",
+    "md5": "428fb9534878af3c5e8b8217c99e5a70"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "L8",
+    "cell_range": "L8:L8",
+    "label": "A-Half Canvas",
+    "all_labels": [
+      "A-Half Canvas"
+    ],
+    "src_media": "image5.png",
+    "size": "529x616",
+    "rel_path": "coat/coat_fit_craft_lining/L8_A-Half_Canvas.png",
+    "md5": "574357cedd50c38bc7813e405b63d56f"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "N8",
+    "cell_range": "N8:N8",
+    "label": "B-Full Canvas",
+    "all_labels": [
+      "B-Full Canvas"
+    ],
+    "src_media": "image6.png",
+    "size": "543x642",
+    "rel_path": "coat/coat_fit_craft_lining/N8_B-Full_Canvas.png",
+    "md5": "0d3aef83dbf84d335744dc4b06077faf"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "R8",
+    "cell_range": "R8:R8",
+    "label": "A-Fully Lining(default)",
+    "all_labels": [
+      "A-Fully Lining(default)"
+    ],
+    "src_media": "image7.png",
+    "size": "431x349",
+    "rel_path": "coat/coat_fit_craft_lining/R8_A-Fully_Lining_default.png",
+    "md5": "a761885fadbaa69e2ad751fe6960c157"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "S8",
+    "cell_range": "S8:S8",
+    "label": "B-Half Lining",
+    "all_labels": [
+      "B-Half Lining"
+    ],
+    "src_media": "image8.png",
+    "size": "417x345",
+    "rel_path": "coat/coat_fit_craft_lining/S8_B-Half_Lining.png",
+    "md5": "841f7f7a256cc711ed63366af5422619"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "D17",
+    "cell_range": "D17:D17",
+    "label": "3in(8cm)",
+    "all_labels": [
+      "3in(8cm)"
+    ],
+    "src_media": "image9.png",
+    "size": "260x266",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/D17_3in_8cm.png",
+    "md5": "5f97e844e456c369fe0dd02f3ba3a9c4"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "E17",
+    "cell_range": "E17:E17",
+    "label": "3.5in(9cm)",
+    "all_labels": [
+      "3.5in(9cm)"
+    ],
+    "src_media": "image10.png",
+    "size": "269x262",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/E17_3.5in_9cm.png",
+    "md5": "95e7671913806d87f80209fd5160e17a"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "G17",
+    "cell_range": "G17:G17",
+    "label": "4.3in(11cm)",
+    "all_labels": [
+      "4.3in(11cm)"
+    ],
+    "src_media": "image11.png",
+    "size": "256x270",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/G17_4.3in_11cm.png",
+    "md5": "dffce246c349fa30b6bc39ae10f4dc4e"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "I17",
+    "cell_range": "I17:I17",
+    "label": "图片 25",
+    "all_labels": [],
+    "src_media": "image12.png",
+    "size": "248x269",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/I17_25.png",
+    "md5": "7abd9e542d0ea687cf616d7b71079287"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "J17",
+    "cell_range": "J17:J17",
+    "label": "5.1in(13cm)",
+    "all_labels": [
+      "5.1in(13cm)"
+    ],
+    "src_media": "image13.png",
+    "size": "238x253",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/J17_5.1in_13cm.png",
+    "md5": "f7040f729c777303910736a5d841283d"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "R14",
+    "cell_range": "R14:R14",
+    "label": "A-Pick Stitching（0.9cm）",
+    "all_labels": [
+      "A-Pick Stitching（0.9cm）"
+    ],
+    "src_media": "image14.png",
+    "size": "169x176",
+    "rel_path": "coat/coat_lapel_stitching/R14_A-Pick_Stitching_0.9cm.png",
+    "md5": "d7eb9782b9d6065d93907e16a5fd4b43"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "T14",
+    "cell_range": "T14:T14",
+    "label": "B-No  Stitching",
+    "all_labels": [
+      "B-No  Stitching"
+    ],
+    "src_media": "image15.png",
+    "size": "173x181",
+    "rel_path": "coat/coat_lapel_stitching/T14_B-No_Stitching.png",
+    "md5": "3cfd9390ed35d56f27ba45bc0c718c89"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "S20",
+    "cell_range": "S20:S20",
+    "label": "A-Squared Bottom",
+    "all_labels": [
+      "A-Squared Bottom"
+    ],
+    "src_media": "image16.png",
+    "size": "364x239",
+    "rel_path": "coat/coat_placket_bottom/S20_A-Squared_Bottom.png",
+    "md5": "a76b655eeddfa14d624b6ceabab50589"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "E32",
+    "cell_range": "E32:E32",
+    "label": "B-Machine  / Fake Buttonhole",
+    "all_labels": [
+      "B-Machine  / Fake Buttonhole"
+    ],
+    "src_media": "image17.png",
+    "size": "262x266",
+    "rel_path": "coat/coat_lapel_buttonhole/E32_B-Machine_-_Fake_Buttonhole.png",
+    "md5": "c768615e8256a05dbc49723e43905e41"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "D32",
+    "cell_range": "D32:D32",
+    "label": "A-Machine Function Buttonhole（default）",
+    "all_labels": [
+      "A-Machine Function Buttonhole（default）"
+    ],
+    "src_media": "image18.png",
+    "size": "243x259",
+    "rel_path": "coat/coat_lapel_buttonhole/D32_A-Machine_Function_Buttonhole_default.png",
+    "md5": "edc3e7e3455da2109028dfef546b0fbe"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "F32",
+    "cell_range": "F32:F32",
+    "label": "C-No Buttonhole",
+    "all_labels": [
+      "C-No Buttonhole"
+    ],
+    "src_media": "image19.png",
+    "size": "239x258",
+    "rel_path": "coat/coat_lapel_buttonhole/F32_C-No_Buttonhole.png",
+    "md5": "5e1f12b96ac33ce509585513c3fe6839"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "R32",
+    "cell_range": "R32:R32",
+    "label": "图片 120",
+    "all_labels": [],
+    "src_media": "image20.png",
+    "size": "198x200",
+    "rel_path": "coat/coat_lapel_buttonhole/R32_120.png",
+    "md5": "d043db6870ed306b3d8eceac952a4306"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "P32",
+    "cell_range": "P32:P32",
+    "label": "图片 121",
+    "all_labels": [],
+    "src_media": "image21.png",
+    "size": "183x185",
+    "rel_path": "coat/coat_lapel_buttonhole/P32_121.png",
+    "md5": "0c51a70133a03ce6ac03df81b69a22ac"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "J32",
+    "cell_range": "J32:J32",
+    "label": "F-06 Handmade  Function Milanese / (Extra Charge)",
+    "all_labels": [
+      "F-06 Handmade  Function Milanese / (Extra Charge)"
+    ],
+    "src_media": "image22.png",
+    "size": "176x181",
+    "rel_path": "coat/coat_lapel_buttonhole/J32_F-06_Handmade_Function_Milanese_-_Extra_Charge.png",
+    "md5": "4b533e81fa5dec569409510934a6addb"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "N32",
+    "cell_range": "N32:N32",
+    "label": "H-08 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "H-08 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image23.png",
+    "size": "179x186",
+    "rel_path": "coat/coat_lapel_buttonhole/N32_H-08_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "230e43ecbe077626b0c44775f11e2789"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "L32",
+    "cell_range": "L32:L32",
+    "label": "G-10 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "G-10 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image24.png",
+    "size": "177x180",
+    "rel_path": "coat/coat_lapel_buttonhole/L32_G-10_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "54c7b99bed6c37574bfdd8d88765eca0"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "L14",
+    "cell_range": "L14:L14",
+    "label": "ID_6BDA7692F92544569FAC6E329A99D99E",
+    "all_labels": [],
+    "src_media": "image25.png",
+    "size": "325x325",
+    "rel_path": "coat/coat_lapel_stitching/L14_ID_6BDA7692F92544569FAC6E329A99D99E.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "F17",
+    "cell_range": "F17:F17",
+    "label": "4in(10cm)",
+    "all_labels": [
+      "4in(10cm)"
+    ],
+    "src_media": "image26.png",
+    "size": "246x270",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/F17_4in_10cm.png",
+    "md5": "59a347bfd57047d5cb24a58908f19f23"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "K17",
+    "cell_range": "K17:L17",
+    "label": "5.5in(14cm)",
+    "all_labels": [
+      "5.5in(14cm)"
+    ],
+    "src_media": "image27.png",
+    "size": "200x208",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/K17_5.5in_14cm.png",
+    "md5": "459eca6d9fefa1953f87a20b5f279dc7"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "D14",
+    "cell_range": "D14:D14",
+    "label": "A-Notch Lapel",
+    "all_labels": [
+      "A-Notch Lapel"
+    ],
+    "src_media": "image28.png",
+    "size": "205x202",
+    "rel_path": "coat/coat_lapel_stitching/D14_A-Notch_Lapel.png",
+    "md5": "7778d60979d23c37df28a4519acf7189"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "E14",
+    "cell_range": "E14:E14",
+    "label": "B-Peak Lapel / (Classic Slight Curves)",
+    "all_labels": [
+      "B-Peak Lapel / (Classic Slight Curves)"
+    ],
+    "src_media": "image29.png",
+    "size": "212x228",
+    "rel_path": "coat/coat_lapel_stitching/E14_B-Peak_Lapel_-_Classic_Slight_Curves.png",
+    "md5": "a3ce966de32b74238f596babdfd14943"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "D11",
+    "cell_range": "D11:D11",
+    "label": "A-Standard  Padded(Default)",
+    "all_labels": [
+      "A-Standard  Padded(Default)"
+    ],
+    "src_media": "image30.png",
+    "size": "101x103",
+    "rel_path": "coat/coat_shoulder_canvas/D11_A-Standard_Padded_Default.png",
+    "md5": "5a18c6ee44babf2a12d41262032a78af"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "E11",
+    "cell_range": "E11:E11",
+    "label": "B-Pleated&No Padded",
+    "all_labels": [
+      "B-Pleated&No Padded"
+    ],
+    "src_media": "image31.png",
+    "size": "97x101",
+    "rel_path": "coat/coat_shoulder_canvas/E11_B-Pleated_No_Padded.png",
+    "md5": "2f6e744464ddb596b8d949e063fc18cf"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "F11",
+    "cell_range": "F11:F11",
+    "label": "C-Roped Shoulders",
+    "all_labels": [
+      "C-Roped Shoulders"
+    ],
+    "src_media": "image32.png",
+    "size": "100x97",
+    "rel_path": "coat/coat_shoulder_canvas/F11_C-Roped_Shoulders.png",
+    "md5": "a735b7d8961b0fc1e59bbe556e9e5cd5"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "P29",
+    "cell_range": "P29:P29",
+    "label": "I-No Buttons",
+    "all_labels": [
+      "I-No Buttons"
+    ],
+    "src_media": "image33.png",
+    "size": "110x110",
+    "rel_path": "coat/coat_sleeve_buttons/P29_I-No_Buttons.png",
+    "md5": "9a5400b03a12ba7630ae975589565914"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "N29",
+    "cell_range": "N29:N29",
+    "label": "H-5 Slanted / &Stacked Buttons",
+    "all_labels": [
+      "H-5 Slanted / &Stacked Buttons"
+    ],
+    "src_media": "image34.png",
+    "size": "101x101",
+    "rel_path": "coat/coat_sleeve_buttons/N29_H-5_Slanted_-_Stacked_Buttons.png",
+    "md5": "de2cc35ba4245652858399433bcc992e"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "L29",
+    "cell_range": "L29:L29",
+    "label": "G-5 Slanted&Normal Buttons",
+    "all_labels": [
+      "G-5 Slanted&Normal Buttons"
+    ],
+    "src_media": "image35.png",
+    "size": "98x102",
+    "rel_path": "coat/coat_sleeve_buttons/L29_G-5_Slanted_Normal_Buttons.png",
+    "md5": "9b261fb37f913d49d3fbf075105c6a70"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "F29",
+    "cell_range": "F29:F29",
+    "label": "C-4 Slanted&Normal Buttons",
+    "all_labels": [
+      "C-4 Slanted&Normal Buttons"
+    ],
+    "src_media": "image36.png",
+    "size": "99x101",
+    "rel_path": "coat/coat_sleeve_buttons/F29_C-4_Slanted_Normal_Buttons.png",
+    "md5": "e1a10339c577d95d2056685b30526b1d"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "G29",
+    "cell_range": "G29:G29",
+    "label": "D-4 Slanted&Stacked Buttons",
+    "all_labels": [
+      "D-4 Slanted&Stacked Buttons"
+    ],
+    "src_media": "image37.png",
+    "size": "100x99",
+    "rel_path": "coat/coat_sleeve_buttons/G29_D-4_Slanted_Stacked_Buttons.png",
+    "md5": "e03aec9e23c5de393ffb2d1bd8c52c12"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "J29",
+    "cell_range": "J29:J29",
+    "label": "F-5 Stacked Buttons",
+    "all_labels": [
+      "F-5 Stacked Buttons"
+    ],
+    "src_media": "image38.png",
+    "size": "105x100",
+    "rel_path": "coat/coat_sleeve_buttons/J29_F-5_Stacked_Buttons.png",
+    "md5": "27e78182a38608398cf6dba54b7d495b"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "I29",
+    "cell_range": "I29:I29",
+    "label": "E-5 Normal Buttons",
+    "all_labels": [
+      "E-5 Normal Buttons"
+    ],
+    "src_media": "image39.png",
+    "size": "103x104",
+    "rel_path": "coat/coat_sleeve_buttons/I29_E-5_Normal_Buttons.png",
+    "md5": "fb9b22d9ac4fdd28d8fb3107fa82c988"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "E29",
+    "cell_range": "E29:E29",
+    "label": "B-4 Stacked Buttons",
+    "all_labels": [
+      "B-4 Stacked Buttons"
+    ],
+    "src_media": "image40.png",
+    "size": "103x100",
+    "rel_path": "coat/coat_sleeve_buttons/E29_B-4_Stacked_Buttons.png",
+    "md5": "97ad6cef4f2884d9b33d310579f92b43"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "D29",
+    "cell_range": "D29:D29",
+    "label": "A-4 Normal Buttons（default）",
+    "all_labels": [
+      "A-4 Normal Buttons（default）"
+    ],
+    "src_media": "image41.png",
+    "size": "98x98",
+    "rel_path": "coat/coat_sleeve_buttons/D29_A-4_Normal_Buttons_default.png",
+    "md5": "d109f6fd08cf0050a45d99ec12ada75f"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "P26",
+    "cell_range": "P26:P26",
+    "label": "A-Machine Function Buttonholes /",
+    "all_labels": [
+      "A-Machine Function Buttonholes /"
+    ],
+    "src_media": "image42.png",
+    "size": "206x210",
+    "rel_path": "coat/coat_vent_buttonholes/P26_A-Machine_Function_Buttonholes_-.png",
+    "md5": "341bb116af528bca53da3b43ed240f3a"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "S26",
+    "cell_range": "S26:S26",
+    "label": "C-Handmade Function Buttonholes / (Extra Charge)",
+    "all_labels": [
+      "C-Handmade Function Buttonholes / (Extra Charge)"
+    ],
+    "src_media": "image43.png",
+    "size": "191x196",
+    "rel_path": "coat/coat_vent_buttonholes/S26_C-Handmade_Function_Buttonholes_-_Extra_Charge.png",
+    "md5": "894413034ed607288cf44a82a836762b"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "J26",
+    "cell_range": "J26:J26",
+    "label": "A-Machine Function Buttonholes",
+    "all_labels": [
+      "A-Machine Function Buttonholes"
+    ],
+    "src_media": "image44.png",
+    "size": "345x342",
+    "rel_path": "coat/coat_vent_buttonholes/J26_A-Machine_Function_Buttonholes.png",
+    "md5": "33d9b40700f4007172148a914d85794a"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "L26",
+    "cell_range": "L26:L26",
+    "label": "B-Handmade Function Buttonholes / (Extra Charge)",
+    "all_labels": [
+      "B-Handmade Function Buttonholes / (Extra Charge)"
+    ],
+    "src_media": "image45.png",
+    "size": "317x173",
+    "rel_path": "coat/coat_vent_buttonholes/L26_B-Handmade_Function_Buttonholes_-_Extra_Charge.png",
+    "md5": "34f7e6df1bd7cc11eb5368b37c86ceb9"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "G32",
+    "cell_range": "G32:G32",
+    "label": "D-Handmade  Function / Buttonhole / (Extra Charge)",
+    "all_labels": [
+      "D-Handmade  Function / Buttonhole / (Extra Charge)"
+    ],
+    "src_media": "image46.png",
+    "size": "187x190",
+    "rel_path": "coat/coat_lapel_buttonhole/G32_D-Handmade_Function_-_Buttonhole_-_Extra_Charge.png",
+    "md5": "1e85c880c867b6560ac0e454bf1c95c2"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "E35",
+    "cell_range": "E35:E35",
+    "label": "B-Lapel+Pocket piping",
+    "all_labels": [
+      "B-Lapel+Pocket piping"
+    ],
+    "src_media": "image47.png",
+    "size": "241x279",
+    "rel_path": "coat/coat_tuxedo_and_extras/E35_B-Lapel+Pocket_piping.png",
+    "md5": "f5916b738e14a7ca51a29686586c06e8"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "F35",
+    "cell_range": "F35:F35",
+    "label": "C-Lapel+Pocket piping+Chest pocket",
+    "all_labels": [
+      "C-Lapel+Pocket piping+Chest pocket"
+    ],
+    "src_media": "image48.png",
+    "size": "218x258",
+    "rel_path": "coat/coat_tuxedo_and_extras/F35_C-Lapel+Pocket_piping+Chest_pocket.png",
+    "md5": "e500754cb5c4af774f2073000ed7d75c"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "D35",
+    "cell_range": "D35:D35",
+    "label": "A-Lapel",
+    "all_labels": [
+      "A-Lapel"
+    ],
+    "src_media": "image49.png",
+    "size": "238x256",
+    "rel_path": "coat/coat_tuxedo_and_extras/D35_A-Lapel.png",
+    "md5": "19e81958649d3eba567fd379071d221d"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "G35",
+    "cell_range": "G35:G35",
+    "label": "D-Collar+Lapel",
+    "all_labels": [
+      "D-Collar+Lapel"
+    ],
+    "src_media": "image50.png",
+    "size": "232x251",
+    "rel_path": "coat/coat_tuxedo_and_extras/G35_D-Collar+Lapel.png",
+    "md5": "28c7d35d5d71f1c9b45a465e146a46b5"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "J35",
+    "cell_range": "J35:J35",
+    "label": "F-Collar+Lapel / +Chest pocket / +Pocket piping",
+    "all_labels": [
+      "F-Collar+Lapel / +Chest pocket / +Pocket piping"
+    ],
+    "src_media": "image51.png",
+    "size": "230x256",
+    "rel_path": "coat/coat_tuxedo_and_extras/J35_F-Collar+Lapel_-_+Chest_pocket_-_+Pocket_piping.png",
+    "md5": "3004dd9027adbe48db4524491a146a44"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "I35",
+    "cell_range": "I35:I35",
+    "label": "E-Collar+Lapel / +Pocket piping",
+    "all_labels": [
+      "E-Collar+Lapel / +Pocket piping"
+    ],
+    "src_media": "image52.png",
+    "size": "223x260",
+    "rel_path": "coat/coat_tuxedo_and_extras/I35_E-Collar+Lapel_-_+Pocket_piping.png",
+    "md5": "8e43c4cc7c011d99f5bc81b6acb1699e"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "S23",
+    "cell_range": "S23:S23",
+    "label": "A-Straight(default)",
+    "all_labels": [
+      "A-Straight(default)"
+    ],
+    "src_media": "image53.png",
+    "size": "168x176",
+    "rel_path": "coat/coat_front_pocket_flaps/S23_A-Straight_default.png",
+    "md5": "19b51b891b0ef38a40863bef1dc4fe01"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "T23",
+    "cell_range": "T23:T23",
+    "label": "B-Slanted Pocket(1.5cm)",
+    "all_labels": [
+      "B-Slanted Pocket(1.5cm)"
+    ],
+    "src_media": "image54.png",
+    "size": "176x169",
+    "rel_path": "coat/coat_front_pocket_flaps/T23_B-Slanted_Pocket_1.5cm.png",
+    "md5": "f7667c74e0fb52315c6d73f18c3c7783"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "R17",
+    "cell_range": "R17:R17",
+    "label": "B-Straight",
+    "all_labels": [
+      "B-Straight"
+    ],
+    "src_media": "image55.png",
+    "size": "99x107",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/R17_B-Straight.png",
+    "md5": "6c99a6ad8291433f5ad63ff5a9923ec1"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "P17",
+    "cell_range": "P17:P17",
+    "label": "A-Curved(default)",
+    "all_labels": [
+      "A-Curved(default)"
+    ],
+    "src_media": "image56.png",
+    "size": "95x96",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/P17_A-Curved_default.png",
+    "md5": "e19b9f886cb392162f51dc19711ac249"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "S17",
+    "cell_range": "S17:S17",
+    "label": "C-Patch",
+    "all_labels": [
+      "C-Patch"
+    ],
+    "src_media": "image57.png",
+    "size": "108x109",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/S17_C-Patch.png",
+    "md5": "1daad1bda5ce113416cd06b0ca4db5bd"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_width_chest_pocket",
+    "cell": "T17",
+    "cell_range": "T17:T17",
+    "label": "D-No",
+    "all_labels": [
+      "D-No"
+    ],
+    "src_media": "image58.png",
+    "size": "93x92",
+    "rel_path": "coat/coat_lapel_width_chest_pocket/T17_D-No.png",
+    "md5": "68d99a5b395a76f643117cde8768d499"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "J23",
+    "cell_range": "J23:J23",
+    "label": "F-Regular Patch Pockets",
+    "all_labels": [
+      "F-Regular Patch Pockets"
+    ],
+    "src_media": "image59.png",
+    "size": "151x148",
+    "rel_path": "coat/coat_front_pocket_flaps/J23_F-Regular_Patch_Pockets.png",
+    "md5": "c1514f6f1b418d183b9a92d011557d14"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "D23",
+    "cell_range": "D23:D23",
+    "label": "A-2 Pockets&flaps",
+    "all_labels": [
+      "A-2 Pockets&flaps"
+    ],
+    "src_media": "image60.png",
+    "size": "156x154",
+    "rel_path": "coat/coat_front_pocket_flaps/D23_A-2_Pockets_flaps.png",
+    "md5": "8a8d1a09eb79b87fb7c6b21c458356a8"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "E23",
+    "cell_range": "E23:E23",
+    "label": "B-2 Pockets(double piping)&no flaps",
+    "all_labels": [
+      "B-2 Pockets(double piping)&no flaps"
+    ],
+    "src_media": "image61.png",
+    "size": "165x167",
+    "rel_path": "coat/coat_front_pocket_flaps/E23_B-2_Pockets_double_piping_no_flaps.png",
+    "md5": "513509d5c334fd62fe41f0326ec70463"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "F23",
+    "cell_range": "F23:F23",
+    "label": "C-2 Pockets(single piping)&no flaps",
+    "all_labels": [
+      "C-2 Pockets(single piping)&no flaps"
+    ],
+    "src_media": "image62.png",
+    "size": "167x164",
+    "rel_path": "coat/coat_front_pocket_flaps/F23_C-2_Pockets_single_piping_no_flaps.png",
+    "md5": "e5f8a4781b47f4ad7ee86cbc2fab93c8"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "G23",
+    "cell_range": "G23:G23",
+    "label": "D-3 Pockets / (with flaps)",
+    "all_labels": [
+      "D-3 Pockets / (with flaps)"
+    ],
+    "src_media": "image63.png",
+    "size": "174x171",
+    "rel_path": "coat/coat_front_pocket_flaps/G23_D-3_Pockets_-_with_flaps.png",
+    "md5": "86bf8caccd8639b13dabfdd2f5e682e4"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "G8",
+    "cell_range": "G8:G8",
+    "label": "D-Loose",
+    "all_labels": [
+      "D-Loose"
+    ],
+    "src_media": "image4.png",
+    "size": "403x462",
+    "rel_path": "coat/coat_fit_craft_lining/G8_D-Loose.png",
+    "md5": "428fb9534878af3c5e8b8217c99e5a70"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "G11",
+    "cell_range": "G11:G11",
+    "label": "D-Natural /  (No Padded / &No Pleated)",
+    "all_labels": [
+      "D-Natural /  (No Padded / &No Pleated)"
+    ],
+    "src_media": "image64.png",
+    "size": "101x104",
+    "rel_path": "coat/coat_shoulder_canvas/G11_D-Natural_-_No_Padded_-_No_Pleated.png",
+    "md5": "255958f1ee1b7c28ada7751d38d2b9e6"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "R29",
+    "cell_range": "R29:R29",
+    "label": "图片 42",
+    "all_labels": [],
+    "src_media": "image65.png",
+    "size": "97x96",
+    "rel_path": "coat/coat_sleeve_buttons/R29_42.png",
+    "md5": "f29282b602bda6d8bd4057b1430bb238"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "S29",
+    "cell_range": "S29:S29",
+    "label": "K-Turnup /  Square(1.8 in)",
+    "all_labels": [
+      "K-Turnup /  Square(1.8 in)"
+    ],
+    "src_media": "image66.png",
+    "size": "129x121",
+    "rel_path": "coat/coat_sleeve_buttons/S29_K-Turnup_-_Square_1.8_in.png",
+    "md5": "0aa847f329ffa7d60e04b61852094280"
+  },
+  {
+    "book": "coat",
+    "section": "coat_fit_craft_lining",
+    "cell": "T8",
+    "cell_range": "T8:T8",
+    "label": "C-No Lining",
+    "all_labels": [
+      "C-No Lining"
+    ],
+    "src_media": "image67.png",
+    "size": "410x412",
+    "rel_path": "coat/coat_fit_craft_lining/T8_C-No_Lining.png",
+    "md5": "7c69b8de9edeca3867fd4740d647fe9e"
+  },
+  {
+    "book": "coat",
+    "section": "monogram_font_sheet",
+    "cell": "S41",
+    "cell_range": "S41:S45",
+    "label": "ID_9552CC5099AA4B63B48790C1BCFDF270",
+    "all_labels": [],
+    "src_media": "image68.png",
+    "size": "167x362",
+    "rel_path": "coat/monogram_font_sheet/S41_ID_9552CC5099AA4B63B48790C1BCFDF270.png",
+    "md5": "203f9ab116f3e7d5a08cd51587177a69"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "R26",
+    "cell_range": "R26:R26",
+    "label": "B-Machine Fake Button holes",
+    "all_labels": [
+      "B-Machine Fake Button holes"
+    ],
+    "src_media": "image43.png",
+    "size": "191x196",
+    "rel_path": "coat/coat_vent_buttonholes/R26_B-Machine_Fake_Button_holes.png",
+    "md5": "894413034ed607288cf44a82a836762b"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "P35",
+    "cell_range": "P35:P35",
+    "label": "20.Sleeve Lining",
+    "all_labels": [
+      "20.Sleeve Lining"
+    ],
+    "src_media": "image69.png",
+    "size": "304x318",
+    "rel_path": "coat/coat_tuxedo_and_extras/P35_20.Sleeve_Lining.png",
+    "md5": "0bce855a879ac1ecb32594abd3bfb24b"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "R35",
+    "cell_range": "R35:R35",
+    "label": "21.Label Position",
+    "all_labels": [
+      "21.Label Position"
+    ],
+    "src_media": "image70.png",
+    "size": "213x214",
+    "rel_path": "coat/coat_tuxedo_and_extras/R35_21.Label_Position.png",
+    "md5": "c11e9adffaa0b9354d2542453671ecf8"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "S35",
+    "cell_range": "S35:S35",
+    "label": "22.Flaps Height",
+    "all_labels": [
+      "22.Flaps Height"
+    ],
+    "src_media": "image71.png",
+    "size": "135x136",
+    "rel_path": "coat/coat_tuxedo_and_extras/S35_22.Flaps_Height.png",
+    "md5": "1bbeb880a37dfafa5e6607d610ad94e4"
+  },
+  {
+    "book": "coat",
+    "section": "coat_tuxedo_and_extras",
+    "cell": "T35",
+    "cell_range": "T35:T35",
+    "label": "23.Sweat Pads",
+    "all_labels": [
+      "23.Sweat Pads"
+    ],
+    "src_media": "image72.png",
+    "size": "96x101",
+    "rel_path": "coat/coat_tuxedo_and_extras/T35_23.Sweat_Pads.png",
+    "md5": "d5dd3d64a59530a949abc326e3f5f0a3"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "M11",
+    "cell_range": "M11:N11",
+    "label": "A-Normal Canvas",
+    "all_labels": [
+      "A-Normal Canvas"
+    ],
+    "src_media": "image73.png",
+    "size": "187x191",
+    "rel_path": "coat/coat_shoulder_canvas/M11_A-Normal_Canvas.png",
+    "md5": "39a4b225276860ac4f109032f9cec07b"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "O11",
+    "cell_range": "O11:P11",
+    "label": "B-Soft Canvas",
+    "all_labels": [
+      "B-Soft Canvas"
+    ],
+    "src_media": "image74.png",
+    "size": "202x208",
+    "rel_path": "coat/coat_shoulder_canvas/O11_B-Soft_Canvas.png",
+    "md5": "7a8b2f238e8916f4f471ee5611067a07"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "Q11",
+    "cell_range": "Q11:R11",
+    "label": "C-Super  / Soft Canvas",
+    "all_labels": [
+      "C-Super  / Soft Canvas"
+    ],
+    "src_media": "image75.png",
+    "size": "201x201",
+    "rel_path": "coat/coat_shoulder_canvas/Q11_C-Super_-_Soft_Canvas.png",
+    "md5": "d96a8dc01575ff798485f3349f4ff5ab"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "S11",
+    "cell_range": "S11:S11",
+    "label": "D-Unstructured / (Nothing)",
+    "all_labels": [
+      "D-Unstructured / (Nothing)"
+    ],
+    "src_media": "image76.png",
+    "size": "212x210",
+    "rel_path": "coat/coat_shoulder_canvas/S11_D-Unstructured_-_Nothing.png",
+    "md5": "99113d2c73f35701eecca4d73d133870"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "I23",
+    "cell_range": "I23:I23",
+    "label": "E-3 Pockets / (double piping)",
+    "all_labels": [
+      "E-3 Pockets / (double piping)"
+    ],
+    "src_media": "image77.png",
+    "size": "152x163",
+    "rel_path": "coat/coat_front_pocket_flaps/I23_E-3_Pockets_-_double_piping.png",
+    "md5": "f7ec7e499f7ee414647fdadd3582d9b6"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_buttonhole",
+    "cell": "I32",
+    "cell_range": "I32:I32",
+    "label": "E-05 Handmade  Milanese / (Extra Charge)",
+    "all_labels": [
+      "E-05 Handmade  Milanese / (Extra Charge)"
+    ],
+    "src_media": "image78.png",
+    "size": "142x156",
+    "rel_path": "coat/coat_lapel_buttonhole/I32_E-05_Handmade_Milanese_-_Extra_Charge.png",
+    "md5": "02774d9f0d3f379ab1618584489df1ea"
+  },
+  {
+    "book": "coat",
+    "section": "monogram_font_sheet",
+    "cell": "T41",
+    "cell_range": "T41:T45",
+    "label": "图片 80",
+    "all_labels": [],
+    "src_media": "image79.png",
+    "size": "120x289",
+    "rel_path": "coat/monogram_font_sheet/T41_80.png",
+    "md5": "0008388d22a04c69f1448f5400361c91"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "F14",
+    "cell_range": "F14:F14",
+    "label": "C-Half Peak Lapel",
+    "all_labels": [
+      "C-Half Peak Lapel"
+    ],
+    "src_media": "image80.png",
+    "size": "179x183",
+    "rel_path": "coat/coat_lapel_stitching/F14_C-Half_Peak_Lapel.png",
+    "md5": "f13713479a4812de52245c8ee1d5b731"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "G14",
+    "cell_range": "G14:H14",
+    "label": "D-Classic Lapel",
+    "all_labels": [
+      "D-Classic Lapel"
+    ],
+    "src_media": "image81.png",
+    "size": "172x162",
+    "rel_path": "coat/coat_lapel_stitching/G14_D-Classic_Lapel.png",
+    "md5": "974d5e3ad58938def1b8b0500ab3e82d"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "I14",
+    "cell_range": "I14:I14",
+    "label": "E-Shawl Lapel / (Provide Pictures)",
+    "all_labels": [
+      "E-Shawl Lapel / (Provide Pictures)"
+    ],
+    "src_media": "image82.png",
+    "size": "172x170",
+    "rel_path": "coat/coat_lapel_stitching/I14_E-Shawl_Lapel_-_Provide_Pictures.png",
+    "md5": "c62018a0bff9512135caf46a306a5205"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "J14",
+    "cell_range": "J14:J14",
+    "label": "F-Turndonw Collar",
+    "all_labels": [
+      "F-Turndonw Collar"
+    ],
+    "src_media": "image83.png",
+    "size": "159x144",
+    "rel_path": "coat/coat_lapel_stitching/J14_F-Turndonw_Collar.png",
+    "md5": "121da8c97538e8b48be4addaa552abcf"
+  },
+  {
+    "book": "coat",
+    "section": "coat_lapel_stitching",
+    "cell": "S14",
+    "cell_range": "S14:S14",
+    "label": "B-Sewing（0.9cm）",
+    "all_labels": [
+      "B-Sewing（0.9cm）"
+    ],
+    "src_media": "image14.png",
+    "size": "169x176",
+    "rel_path": "coat/coat_lapel_stitching/S14_B-Sewing_0.9cm.png",
+    "md5": "d7eb9782b9d6065d93907e16a5fd4b43"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "D20",
+    "cell_range": "D20:D20",
+    "label": "A-Single 2 Buttons（default）",
+    "all_labels": [
+      "A-Single 2 Buttons（default）"
+    ],
+    "src_media": "image84.png",
+    "size": "180x182",
+    "rel_path": "coat/coat_placket_bottom/D20_A-Single_2_Buttons_default.png",
+    "md5": "697b973508fa52172112028dece3e232"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "E20",
+    "cell_range": "E20:E20",
+    "label": "B-Single 3 Buttons",
+    "all_labels": [
+      "B-Single 3 Buttons"
+    ],
+    "src_media": "image85.png",
+    "size": "182x183",
+    "rel_path": "coat/coat_placket_bottom/E20_B-Single_3_Buttons.png",
+    "md5": "a5028a8571cefb9c570a69d86fbc3214"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "F20",
+    "cell_range": "F20:F20",
+    "label": "C-Single 3 Roll 2",
+    "all_labels": [
+      "C-Single 3 Roll 2"
+    ],
+    "src_media": "image86.png",
+    "size": "180x182",
+    "rel_path": "coat/coat_placket_bottom/F20_C-Single_3_Roll_2.png",
+    "md5": "e9d646071bf1e2a6f5d398ab33e9b6d3"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "G20",
+    "cell_range": "G20:H20",
+    "label": "D-Double Breasted 4 Roll 2  Buttons",
+    "all_labels": [
+      "D-Double Breasted 4 Roll 2  Buttons"
+    ],
+    "src_media": "image87.png",
+    "size": "184x183",
+    "rel_path": "coat/coat_placket_bottom/G20_D-Double_Breasted_4_Roll_2_Buttons.png",
+    "md5": "d7309c6bbe99a7ba0166be4cfae23307"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "I20",
+    "cell_range": "I20:I20",
+    "label": "E-Double Breasted 6 Roll 2 Buttons",
+    "all_labels": [
+      "E-Double Breasted 6 Roll 2 Buttons"
+    ],
+    "src_media": "image88.png",
+    "size": "184x184",
+    "rel_path": "coat/coat_placket_bottom/I20_E-Double_Breasted_6_Roll_2_Buttons.png",
+    "md5": "349906374edf1cbc06a60e7041e1bb5e"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "J20",
+    "cell_range": "J20:J20",
+    "label": "F-Double Breasted 6 Roll 3 Buttons",
+    "all_labels": [
+      "F-Double Breasted 6 Roll 3 Buttons"
+    ],
+    "src_media": "image89.png",
+    "size": "183x184",
+    "rel_path": "coat/coat_placket_bottom/J20_F-Double_Breasted_6_Roll_3_Buttons.png",
+    "md5": "fc984e0167dc1810f365fa2b83528cba"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "L20",
+    "cell_range": "L20:L20",
+    "label": "图片 159",
+    "all_labels": [],
+    "src_media": "image90.png",
+    "size": "199x198",
+    "rel_path": "coat/coat_placket_bottom/L20_159.png",
+    "md5": "9f696c32354072a6cd90951f4470a597"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "N20",
+    "cell_range": "N20:N20",
+    "label": "H-Hidden buttons(First button visible)",
+    "all_labels": [
+      "H-Hidden buttons(First button visible)"
+    ],
+    "src_media": "image91.png",
+    "size": "207x204",
+    "rel_path": "coat/coat_placket_bottom/N20_H-Hidden_buttons_First_button_visible.png",
+    "md5": "8c33f119ac17a733756489ffbe7a5574"
+  },
+  {
+    "book": "coat",
+    "section": "coat_shoulder_canvas",
+    "cell": "I11",
+    "cell_range": "I11:I11",
+    "label": "E-Standard Shoulder With Belts",
+    "all_labels": [
+      "E-Standard Shoulder With Belts"
+    ],
+    "src_media": "image92.png",
+    "size": "101x103",
+    "rel_path": "coat/coat_shoulder_canvas/I11_E-Standard_Shoulder_With_Belts.png",
+    "md5": "67185b114494d06f0384bbdd8b39e5ff"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "L23",
+    "cell_range": "L23:L23",
+    "label": "G-Regular Patch Pockets With Flap",
+    "all_labels": [
+      "G-Regular Patch Pockets With Flap"
+    ],
+    "src_media": "image93.png",
+    "size": "133x132",
+    "rel_path": "coat/coat_front_pocket_flaps/L23_G-Regular_Patch_Pockets_With_Flap.png",
+    "md5": "77306f09529e6b313845efa5c09f4ec9"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "N23",
+    "cell_range": "N23:N23",
+    "label": "图片 174",
+    "all_labels": [],
+    "src_media": "image94.png",
+    "size": "132x133",
+    "rel_path": "coat/coat_front_pocket_flaps/N23_174.png",
+    "md5": "a4aee39fb20891d97b497c0a8d360da1"
+  },
+  {
+    "book": "coat",
+    "section": "coat_front_pocket_flaps",
+    "cell": "O23",
+    "cell_range": "O23:P23",
+    "label": "I-Classic Slanted Pockets",
+    "all_labels": [
+      "I-Classic Slanted Pockets"
+    ],
+    "src_media": "image95.png",
+    "size": "134x135",
+    "rel_path": "coat/coat_front_pocket_flaps/O23_I-Classic_Slanted_Pockets.png",
+    "md5": "a933b2d8f06354c36bde063bc3a2976f"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "P20",
+    "cell_range": "P20:P20",
+    "label": "I-Single 1 Button",
+    "all_labels": [
+      "I-Single 1 Button"
+    ],
+    "src_media": "image96.png",
+    "size": "96x96",
+    "rel_path": "coat/coat_placket_bottom/P20_I-Single_1_Button.png",
+    "md5": "e25c6220db0b0b2c2efe89fa68a2e725"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "E71",
+    "cell_range": "E71:E71",
+    "label": "Style  B",
+    "all_labels": [
+      "Style  B"
+    ],
+    "src_media": "image97.png",
+    "size": "221x345",
+    "rel_path": "coat/recommended_back_styles/E71_Style_B.png",
+    "md5": "e8528e190892eddd427db39ba0c601e2"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "D71",
+    "cell_range": "D71:D71",
+    "label": "Style A",
+    "all_labels": [
+      "Style A"
+    ],
+    "src_media": "image98.png",
+    "size": "220x346",
+    "rel_path": "coat/recommended_back_styles/D71_Style_A.png",
+    "md5": "fef556bc4eab18a042ce8e51dc52ae08"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "L71",
+    "cell_range": "L71:L71",
+    "label": "Style G",
+    "all_labels": [
+      "Style G"
+    ],
+    "src_media": "image99.png",
+    "size": "227x343",
+    "rel_path": "coat/recommended_back_styles/L71_Style_G.png",
+    "md5": "82df912e97a05c11f58afad3d8f1a1a7"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "N71",
+    "cell_range": "N71:N71",
+    "label": "Style H",
+    "all_labels": [
+      "Style H"
+    ],
+    "src_media": "image100.png",
+    "size": "226x342",
+    "rel_path": "coat/recommended_back_styles/N71_Style_H.png",
+    "md5": "bc3fb492b71762f56897fe8a3494f433"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "F71",
+    "cell_range": "F71:F71",
+    "label": "Style C",
+    "all_labels": [
+      "Style C"
+    ],
+    "src_media": "image101.png",
+    "size": "222x343",
+    "rel_path": "coat/recommended_back_styles/F71_Style_C.png",
+    "md5": "94a4c1de6ea064fca5838603ba69fbf4"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "J71",
+    "cell_range": "J71:K71",
+    "label": "Style F",
+    "all_labels": [
+      "Style F"
+    ],
+    "src_media": "image102.png",
+    "size": "221x345",
+    "rel_path": "coat/recommended_back_styles/J71_Style_F.png",
+    "md5": "78abcbe6f965548278cb5a35b2f5a1ce"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "G71",
+    "cell_range": "G71:H71",
+    "label": "Style D",
+    "all_labels": [
+      "Style D"
+    ],
+    "src_media": "image103.png",
+    "size": "221x345",
+    "rel_path": "coat/recommended_back_styles/G71_Style_D.png",
+    "md5": "3dcc745b56b31724caf29bc5204974ec"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "E26",
+    "cell_range": "E26:E26",
+    "label": "B-No Vent",
+    "all_labels": [
+      "B-No Vent"
+    ],
+    "src_media": "image97.png",
+    "size": "221x345",
+    "rel_path": "coat/coat_vent_buttonholes/E26_B-No_Vent.png",
+    "md5": "e8528e190892eddd427db39ba0c601e2"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "D26",
+    "cell_range": "D26:D26",
+    "label": "A-Single Vents",
+    "all_labels": [
+      "A-Single Vents"
+    ],
+    "src_media": "image98.png",
+    "size": "220x346",
+    "rel_path": "coat/coat_vent_buttonholes/D26_A-Single_Vents.png",
+    "md5": "fef556bc4eab18a042ce8e51dc52ae08"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "F26",
+    "cell_range": "F26:F26",
+    "label": "C-Single Vents With Hidden Accordion Pleats",
+    "all_labels": [
+      "C-Single Vents With Hidden Accordion Pleats"
+    ],
+    "src_media": "image99.png",
+    "size": "227x343",
+    "rel_path": "coat/coat_vent_buttonholes/F26_C-Single_Vents_With_Hidden_Accordion_Pleats.png",
+    "md5": "82df912e97a05c11f58afad3d8f1a1a7"
+  },
+  {
+    "book": "coat",
+    "section": "coat_vent_buttonholes",
+    "cell": "G26",
+    "cell_range": "G26:G26",
+    "label": "D-Single Vents With Buttons",
+    "all_labels": [
+      "D-Single Vents With Buttons"
+    ],
+    "src_media": "image100.png",
+    "size": "226x342",
+    "rel_path": "coat/coat_vent_buttonholes/G26_D-Single_Vents_With_Buttons.png",
+    "md5": "bc3fb492b71762f56897fe8a3494f433"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "E66",
+    "cell_range": "E66:E66",
+    "label": "Style 2",
+    "all_labels": [
+      "Style 2"
+    ],
+    "src_media": "image104.png",
+    "size": "218x342",
+    "rel_path": "coat/recommended_front_styles_1/E66_Style_2.png",
+    "md5": "b23f125342f5278e0254ccfe0500159e"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "F66",
+    "cell_range": "F66:F66",
+    "label": "Style 3",
+    "all_labels": [
+      "Style 3"
+    ],
+    "src_media": "image105.png",
+    "size": "213x348",
+    "rel_path": "coat/recommended_front_styles_1/F66_Style_3.png",
+    "md5": "e2cf22674a3b878aeab64845e748de66"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "G66",
+    "cell_range": "G66:H66",
+    "label": "Style 4",
+    "all_labels": [
+      "Style 4"
+    ],
+    "src_media": "image106.png",
+    "size": "216x347",
+    "rel_path": "coat/recommended_front_styles_1/G66_Style_4.png",
+    "md5": "2ef02d7f1708ef0838ed8527fe7b70ed"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "I66",
+    "cell_range": "I66:I66",
+    "label": "Style 5",
+    "all_labels": [
+      "Style 5"
+    ],
+    "src_media": "image107.png",
+    "size": "216x342",
+    "rel_path": "coat/recommended_front_styles_1/I66_Style_5.png",
+    "md5": "0165e7f9ba04f9c93b2750cfab66f8b9"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "J66",
+    "cell_range": "J66:J66",
+    "label": "Style 6",
+    "all_labels": [
+      "Style 6"
+    ],
+    "src_media": "image108.png",
+    "size": "216x341",
+    "rel_path": "coat/recommended_front_styles_1/J66_Style_6.png",
+    "md5": "7863fa84507f6a219fdae18133fe1baa"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "L66",
+    "cell_range": "L66:M66",
+    "label": "Style 7",
+    "all_labels": [
+      "Style 7"
+    ],
+    "src_media": "image109.png",
+    "size": "221x345",
+    "rel_path": "coat/recommended_front_styles_1/L66_Style_7.png",
+    "md5": "6e98c6b37c99b85a4529995bdf3e0edd"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "N66",
+    "cell_range": "N66:O66",
+    "label": "Style 8",
+    "all_labels": [
+      "Style 8"
+    ],
+    "src_media": "image110.png",
+    "size": "215x340",
+    "rel_path": "coat/recommended_front_styles_1/N66_Style_8.png",
+    "md5": "5d45cb79b0f290128f88637f1b7571f8"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "D66",
+    "cell_range": "D66:D66",
+    "label": "Style 1",
+    "all_labels": [
+      "Style 1"
+    ],
+    "src_media": "image111.png",
+    "size": "221x342",
+    "rel_path": "coat/recommended_front_styles_1/D66_Style_1.png",
+    "md5": "ba2b0f87c6b706658ac5b66e878e7f1b"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "P66",
+    "cell_range": "P66:Q66",
+    "label": "Style 9",
+    "all_labels": [
+      "Style 9"
+    ],
+    "src_media": "image112.png",
+    "size": "217x343",
+    "rel_path": "coat/recommended_front_styles_1/P66_Style_9.png",
+    "md5": "948603f6c5a61393ba3fac40f28bb486"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "R66",
+    "cell_range": "R66:R66",
+    "label": "Style 10",
+    "all_labels": [
+      "Style 10"
+    ],
+    "src_media": "image113.png",
+    "size": "219x345",
+    "rel_path": "coat/recommended_front_styles_1/R66_Style_10.png",
+    "md5": "775906eb09d74d261895a98bc6c1ce8e"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "S66",
+    "cell_range": "S66:S66",
+    "label": "Style 11",
+    "all_labels": [
+      "Style 11"
+    ],
+    "src_media": "image114.png",
+    "size": "220x346",
+    "rel_path": "coat/recommended_front_styles_1/S66_Style_11.png",
+    "md5": "07a5de608214f6ca4bd9104f6cd4bd7c"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_1",
+    "cell": "T66",
+    "cell_range": "T66:T66",
+    "label": "Style 12",
+    "all_labels": [
+      "Style 12"
+    ],
+    "src_media": "image115.png",
+    "size": "218x347",
+    "rel_path": "coat/recommended_front_styles_1/T66_Style_12.png",
+    "md5": "e980808b4a74f2eee86512d6a701b29d"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "L68",
+    "cell_range": "L68:L68",
+    "label": "Style 19",
+    "all_labels": [
+      "Style 19"
+    ],
+    "src_media": "image116.png",
+    "size": "221x343",
+    "rel_path": "coat/recommended_front_styles_2/L68_Style_19.png",
+    "md5": "e9de9fc976ab4309eb9d5f3088c426ff"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "N68",
+    "cell_range": "N68:O68",
+    "label": "Style 20",
+    "all_labels": [
+      "Style 20"
+    ],
+    "src_media": "image117.png",
+    "size": "217x345",
+    "rel_path": "coat/recommended_front_styles_2/N68_Style_20.png",
+    "md5": "d46015a95d602674b1d8f3dee99bbd2c"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "G68",
+    "cell_range": "G68:G68",
+    "label": "Style 16",
+    "all_labels": [
+      "Style 16"
+    ],
+    "src_media": "image118.png",
+    "size": "429x793",
+    "rel_path": "coat/recommended_front_styles_2/G68_Style_16.png",
+    "md5": "c753d391f306caa42f4c796c1028dafa"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "R71",
+    "cell_range": "R71:R71",
+    "label": "Style J",
+    "all_labels": [
+      "Style J"
+    ],
+    "src_media": "image119.png",
+    "size": "255x495",
+    "rel_path": "coat/recommended_back_styles/R71_Style_J.png",
+    "md5": "5f7044794e7f54e3d772c934a0d34e93"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "P71",
+    "cell_range": "P71:Q71",
+    "label": "Style I",
+    "all_labels": [
+      "Style I"
+    ],
+    "src_media": "image120.png",
+    "size": "279x510",
+    "rel_path": "coat/recommended_back_styles/P71_Style_I.png",
+    "md5": "233afd278229789ec8b73c3c6c066dab"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "E68",
+    "cell_range": "E68:E68",
+    "label": "Style 14",
+    "all_labels": [
+      "Style 14"
+    ],
+    "src_media": "image121.png",
+    "size": "358x632",
+    "rel_path": "coat/recommended_front_styles_2/E68_Style_14.png",
+    "md5": "f8945e77ee6eac076713f069e67544c2"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "F68",
+    "cell_range": "F68:F68",
+    "label": "Style 15",
+    "all_labels": [
+      "Style 15"
+    ],
+    "src_media": "image122.png",
+    "size": "348x662",
+    "rel_path": "coat/recommended_front_styles_2/F68_Style_15.png",
+    "md5": "de9fe3154bba585ee93449d5cbff344f"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "D68",
+    "cell_range": "D68:D68",
+    "label": "Style 13",
+    "all_labels": [
+      "Style 13"
+    ],
+    "src_media": "image123.png",
+    "size": "382x698",
+    "rel_path": "coat/recommended_front_styles_2/D68_Style_13.png",
+    "md5": "2065c37d81084cc2e174aa349fef57a7"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "J68",
+    "cell_range": "J68:J68",
+    "label": "Style 18",
+    "all_labels": [
+      "Style 18"
+    ],
+    "src_media": "image124.png",
+    "size": "420x821",
+    "rel_path": "coat/recommended_front_styles_2/J68_Style_18.png",
+    "md5": "87656c2d80d64c1f5af777fcab1ac0c9"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "I68",
+    "cell_range": "I68:I68",
+    "label": "Style 17",
+    "all_labels": [
+      "Style 17"
+    ],
+    "src_media": "image125.png",
+    "size": "499x902",
+    "rel_path": "coat/recommended_front_styles_2/I68_Style_17.png",
+    "md5": "4b92604afedfd457c3ae24a2d5aad677"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "I71",
+    "cell_range": "I71:I71",
+    "label": "Style E",
+    "all_labels": [
+      "Style E"
+    ],
+    "src_media": "image102.png",
+    "size": "221x345",
+    "rel_path": "coat/recommended_back_styles/I71_Style_E.png",
+    "md5": "78abcbe6f965548278cb5a35b2f5a1ce"
+  },
+  {
+    "book": "coat",
+    "section": "coat_placket_bottom",
+    "cell": "T20",
+    "cell_range": "T20:T20",
+    "label": "B-Special Design",
+    "all_labels": [
+      "B-Special Design"
+    ],
+    "src_media": "image25.png",
+    "size": "325x325",
+    "rel_path": "coat/coat_placket_bottom/T20_B-Special_Design.png",
+    "md5": "f4defc242ad30fb4d57bdeef6f9cb749"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_back_styles",
+    "cell": "S71",
+    "cell_range": "S71:S71",
+    "label": "Style K",
+    "all_labels": [
+      "Style K"
+    ],
+    "src_media": "image126.png",
+    "size": "377x788",
+    "rel_path": "coat/recommended_back_styles/S71_Style_K.png",
+    "md5": "decec15b8a14fbb0b5093749b1bf334e"
+  },
+  {
+    "book": "coat",
+    "section": "recommended_front_styles_2",
+    "cell": "P68",
+    "cell_range": "P68:P68",
+    "label": "Style 21",
+    "all_labels": [
+      "Style 21"
+    ],
+    "src_media": "image127.png",
+    "size": "436x680",
+    "rel_path": "coat/recommended_front_styles_2/P68_Style_21.png",
+    "md5": "ebf8a6f893b152e179a540d3d87a28d3"
+  },
+  {
+    "book": "coat",
+    "section": "coat_sleeve_buttons",
+    "cell": "T29",
+    "cell_range": "T29:T29",
+    "label": "L-Sleeve With Belts",
+    "all_labels": [
+      "L-Sleeve With Belts"
+    ],
+    "src_media": "image128.png",
+    "size": "99x99",
+    "rel_path": "coat/coat_sleeve_buttons/T29_L-Sleeve_With_Belts.png",
+    "md5": "11d3a5847bbcb83ec896fa107de01988"
+  }
+]

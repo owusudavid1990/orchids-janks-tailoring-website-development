@@ -9,12 +9,19 @@ import { createClient } from "@/lib/supabase";
  * callers can show the same "please sign in" message the bookings page uses.
  */
 export async function adminFetch(url: string, init?: RequestInit): Promise<Response> {
-  const supabase = createClient();
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  if (!token) throw new Error("NOT_SIGNED_IN");
+  let token = "";
+  try {
+    const supabase = createClient();
+    const { data } = await supabase.auth.getSession();
+    token = data.session?.access_token ?? "";
+  } catch {
+    token = "";
+  }
   return fetch(url, {
     ...init,
-    headers: { ...(init?.headers ?? {}), Authorization: `Bearer ${token}` },
+    headers: {
+      ...(init?.headers ?? {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
   });
 }

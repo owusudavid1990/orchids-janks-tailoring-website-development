@@ -72,6 +72,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The CRM reads factory templates and style drawings from disk. They are not
+  // imported as modules, so the server bundle has to be told to keep them.
+  outputFileTracingIncludes: {
+    "/api/admin/crm/clients/[id]/orders/[orderId]/excel": ["./src/data/crm/templates/**/*"],
+    "/api/admin/crm/import": ["./src/data/crm/templates/**/*"],
+    "/api/admin/crm/catalogue/[...path]": ["./src/data/crm-images/**/*"],
+    "/api/admin/crm/illustrations/[...path]": ["./src/data/crm-webp/**/*"],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

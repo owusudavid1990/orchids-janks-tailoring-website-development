@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase";
 import { Navigation } from "@/components/Navigation";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { Download, RefreshCw, Check, X, Clock, Star } from "lucide-react";
+import Link from "next/link";
 
 interface Booking {
   id: string;
@@ -36,6 +37,7 @@ export default function AdminBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState<Filter>("upcoming");
+  const [clientLinks, setClientLinks] = useState<{ bookingId: string; clientId: string; clientName: string }[]>([]);
 
   const authedFetch = useCallback(async (url: string, init?: RequestInit) => {
     const supabase = createClient();
@@ -65,6 +67,9 @@ export default function AdminBookingsPage() {
         setMessage(json.error);
       }
       setBookings(json.bookings ?? []);
+      const links = await authedFetch("/api/admin/crm/booking-index");
+      const linked = await links.json().catch(() => ({}));
+      setClientLinks(linked.links ?? []);
     } catch (err) {
       setMessage(
         String(err).includes("NOT_SIGNED_IN")
@@ -291,6 +296,13 @@ export default function AdminBookingsPage() {
                     .filter(([, v]) => v)
                     .map(([k, v]) => <Detail key={k} label={k} value={v} />)}
                   <Detail label="Reference" value={b.reference} />
+                  <Detail
+                    label="Client"
+                    value={(() => {
+                      const link = clientLinks.find((item) => item.bookingId === b.id);
+                      return link ? <Link href={`/admin/clients/${link.clientId}`} className="text-gold hover:underline">{link.clientName}</Link> : "No matching client";
+                    })()}
+                  />
                   {b.shopify_draft_order_id && <Detail label="Shopify draft" value={`#${b.shopify_draft_order_id}`} />}
                 </div>
               </div>

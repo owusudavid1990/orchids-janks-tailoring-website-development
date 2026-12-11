@@ -213,16 +213,27 @@ export async function listPhotos(clientId: string): Promise<ClientPhoto[]> {
   return (data ?? []) as ClientPhoto[];
 }
 
-/** Signed links expire — nothing about a client's photos is ever a permanent public URL. */
+/** Photos are never given a storage URL. The browser asks our admin route, which checks the session. */
+export function photoAccessUrl(photo: Pick<ClientPhoto, "id" | "client_id">): string {
+  return `/api/admin/crm/clients/${photo.client_id}/photos?photoId=${encodeURIComponent(photo.id)}`;
+}
+
 export async function signPhotoUrls(photos: ClientPhoto[]): Promise<(ClientPhoto & { url: string | null })[]> {
-  return Promise.all(
-    photos.map(async (p) => {
-      const { data } = await supabaseAdmin.storage
-        .from(PHOTO_BUCKET)
-        .createSignedUrl(p.storage_path, 60 * 60); // 1 hour
-      return { ...p, url: data?.signedUrl ?? null };
-    })
-  );
+  return photos.map((photo) => ({ ...photo, url: photoAccessUrl(photo) }));
+}
+
+export async function readClientPhoto(clientId: string, photoId: string): Promise<{ bytes: Buffer; contentType: string } | null> {
+  const { data: photo, error } = await supabaseAdmin
+    .from("crm_client_photos")
+    .select("storage_path")
+    .eq("id", photoId)
+    .eq("client_id", clientId)
+    .maybeSingle();
+  if (error || !photo?.storage_path) return null;
+  const downloaded = await supabaseAdmin.storage.from(PHOTO_BUCKET).download(photo.storage_path);
+  if (downloaded.error || !downloaded.data) return null;
+  const bytes = Buffer.from(await downloaded.data.arrayBuffer());
+  return { bytes, contentType: downloaded.data.type || "application/octet-stream" };
 }
 
 export async function uploadPhoto(

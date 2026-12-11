@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 /**
@@ -26,7 +28,31 @@ export interface AdminCheck {
   response?: NextResponse;
 }
 
+async function emailFromCookies(): Promise<string | undefined> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anon) return undefined;
+  try {
+    const cookieStore = await cookies();
+    const supabase = createServerClient(url, anon, {
+      cookies: {
+        getAll: () => cookieStore.getAll(),
+        setAll: () => {},
+      },
+    });
+    const { data } = await supabase.auth.getUser();
+    return data.user?.email?.toLowerCase();
+  } catch {
+    return undefined;
+  }
+}
+
 export async function requireAdmin(req: NextRequest): Promise<AdminCheck> {
+  // Local screenshots and UI checks only. Production never takes this path.
+  if (process.env.CRM_FIXTURE === "1" && process.env.NODE_ENV !== "production") {
+    return { ok: true, email: "fixture@example.com" };
+  }
+
   const allowed = (process.env.ADMIN_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
@@ -42,15 +68,19 @@ export async function requireAdmin(req: NextRequest): Promise<AdminCheck> {
 
   const header = req.headers.get("authorization") ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!token) {
-    return { ok: false, response: NextResponse.json({ error: "Not signed in" }, { status: 401 }) };
-  }
+  let email: string | undefined;
 
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  const email = data?.user?.email?.toLowerCase();
-
-  if (error || !email) {
-    return { ok: false, response: NextResponse.json({ error: "Not signed in" }, { status: 401 }) };
+  if (token) {
+    const { data, error } = await supabaseAdmin.auth.getUser(token);
+    email = data?.user?.email?.toLowerCase();
+    if (error || !email) {
+      return { ok: false, response: NextResponse.json({ error: "Not signed in" }, { status: 401 }) };
+    }
+  } else {
+    email = await emailFromCookies();
+    if (!email) {
+      return { ok: false, response: NextResponse.json({ error: "Not signed in" }, { status: 401 }) };
+    }
   }
 
   if (!allowed.includes(email)) {
@@ -59,4 +89,20 @@ export async function requireAdmin(req: NextRequest): Promise<AdminCheck> {
   }
 
   return { ok: true, email };
+}
+
+export type AdminPageGate = "ok" | "unauthenticated" | "forbidden" | "unconfigured";
+
+/** Server-page gate for /admin/clients. Same rule as the API: session plus ADMIN_EMAILS. */
+export async function adminPageGate(): Promise<AdminPageGate> {
+  if (process.env.CRM_FIXTURE === "1" && process.env.NODE_ENV !== "production") return "ok";
+  const allowed = (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+  if (allowed.length === 0) return "unconfigured";
+  const email = await emailFromCookies();
+  if (!email) return "unauthenticated";
+  if (!allowed.includes(email)) return "forbidden";
+  return "ok";
 }

@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { listBookingsNeedingReminder, markReminderSent } from "@/lib/bookings-store";
 import { sendBookingReminder, toEmailData } from "@/lib/booking-emails";
 import { BUSINESS } from "@/config/booking-form";
+import { clientsForDigest } from "@/lib/crm/repository";
+import { sendCrmDigest } from "@/lib/crm/mail";
+import { supabaseAdmin } from "@/lib/supabase-admin";
+import { londonToday } from "@/lib/crm/logic";
 
 /**
  * Sends "your appointment is tomorrow" emails.
@@ -60,8 +64,29 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    console.log(`[cron/reminders] ${date}: ${sent} sent, ${failures.length} failed`);
-    return NextResponse.json({ date, due: due.length, sent, failures });
+    // Atelier reminders go to the CEO only. A failure here must not
+    // block the booking reminders already sent above, and clients are never copied.
+    let crm: { sent: boolean; count: number; reason?: string } = { sent: false, count: 0 };
+    try {
+      const reminders = await clientsForDigest();
+      const today = londonToday();
+      const prior = await supabaseAdmin.from("crm_reminder_digests").select("sent_on").eq("sent_on", today).maybeSingle();
+      if (prior.data) {
+        crm = { sent: false, count: reminders.length, reason: "Already emailed today." };
+      } else {
+        const result = await sendCrmDigest(reminders);
+        crm = { sent: result.sent, count: reminders.length, reason: result.reason };
+        if (result.sent) {
+          await supabaseAdmin.from("crm_reminder_digests").insert({ sent_on: today });
+        }
+      }
+    } catch (err) {
+      crm = { sent: false, count: 0, reason: String(err) };
+      console.error("[cron/reminders] CRM digest failed:", err);
+    }
+
+    console.log(`[cron/reminders] ${date}: ${sent} sent, ${failures.length} failed, crm ${crm.count}`);
+    return NextResponse.json({ date, due: due.length, sent, failures, crm });
   } catch (err) {
     console.error("[cron/reminders] Failed:", err);
     return NextResponse.json({ error: String(err) }, { status: 500 });
