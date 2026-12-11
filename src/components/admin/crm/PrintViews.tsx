@@ -58,8 +58,8 @@ export function OrderCard({ clientId, orderId }: { clientId: string; orderId: st
               const option = findOption(field, value);
               return (
                 <figure key={`${field.id}-${value}`} className="border border-black/10 p-2">
-                  {option?.image ? <img src={catalogueImageUrl(option.image)} alt={`${option.label} illustration`} className="aspect-square w-full bg-[#FAF9F7] object-contain" /> : null}
-                  <figcaption className="mt-1 text-[11px] leading-snug"><span className="block text-black/45">{field.label}</span>{option?.label || value}</figcaption>
+                  {option?.image ? <img src={catalogueImageUrl(option.image)} alt={`${option.label} illustration`} title={option.note ?? undefined} className="aspect-square w-full bg-[#FAF9F7] object-contain" /> : null}
+                  <figcaption className="mt-1 text-[11px] leading-snug"><span className="block text-black/45">{field.label}</span>{option?.label || value}{option?.note ? <span className="mt-1 block text-[10px] leading-snug text-black/50">{option.note}</span> : null}</figcaption>
                 </figure>
               );
             });

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { getClient } from "@/lib/crm-store";
+import { getClient, readClientPhoto } from "@/lib/crm-store";
 import { addClientPhoto, removeClientPhoto } from "@/lib/crm/repository";
 import type { PhotoKind } from "@/lib/crm/logic";
 
@@ -12,6 +12,23 @@ interface Params {
 // before sending, so this stays small — see the CameraCapture component).
 // Capped well under Vercel's request body limit for serverless functions.
 const MAX_BYTES = 6 * 1024 * 1024;
+
+export async function GET(req: NextRequest, { params }: Params) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response!;
+  const { id } = await params;
+  const photoId = req.nextUrl.searchParams.get("photoId");
+  if (!photoId) return NextResponse.json({ error: "Missing photoId" }, { status: 400 });
+  const file = await readClientPhoto(id, photoId);
+  if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  return new NextResponse(new Uint8Array(file.bytes), {
+    headers: {
+      "Content-Type": file.contentType,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
 
 export async function POST(req: NextRequest, { params }: Params) {
   const auth = await requireAdmin(req);

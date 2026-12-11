@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Plus, X, ZoomIn } from "lucide-react";
-import { catalogueImageUrl, type CrmField, type CrmOption } from "@/lib/crm/catalogue";
+import { catalogueImageUrl, isMonogramField, type CrmField, type CrmOption } from "@/lib/crm/catalogue";
 import { statusLabel, type OrderStatus } from "@/lib/crm/logic";
 
 export const STATUS_TONE: Record<string, string> = {
@@ -150,7 +150,8 @@ export function OptionCards({
   const selected = new Set(Array.isArray(value) ? value : value ? [value] : []);
   const illustrated = field.options.filter((option) => option.image);
   const plain = field.options.filter((option) => !option.image);
-  const showPlainInline = illustrated.length === 0;
+  const textSample = illustrated.length === 0 && isMonogramField(field.id);
+  const showPlainInline = illustrated.length === 0 && !textSample;
 
   const toggle = (option: CrmOption) => {
     if (field.multi) {
@@ -191,7 +192,7 @@ export function OptionCards({
           >
             {!compact && src ? (
               <span className="relative mb-2 block aspect-square overflow-hidden bg-[#FAF9F7]">
-                <img src={src} alt={`${option.label} illustration`} className="h-full w-full object-contain" />
+                <img src={src} alt={`${option.label} illustration`} title={option.note ?? undefined} className="h-full w-full object-contain" />
                 <button
                   type="button"
                   className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-black/70 text-white"
@@ -204,6 +205,8 @@ export function OptionCards({
                   <ZoomIn size={14} />
                 </button>
               </span>
+            ) : !compact && !src && isMonogramField(field.id) ? (
+              <span className="mb-2 grid aspect-square place-items-center bg-[#FAF9F7] font-serif text-5xl text-[#1C1C1C]" title={option.note ?? undefined}>J</span>
             ) : null}
             <span className="flex items-start justify-between gap-2">
               <span>
@@ -211,6 +214,7 @@ export function OptionCards({
                   {option.letter ? <span className="mr-1 text-[#C9A962]">{option.letter}</span> : null}
                   {option.label}
                 </span>
+                {option.note ? <span className="mt-1 line-clamp-3 block text-[10px] leading-snug text-white/45" title={option.note}>{option.note}</span> : null}
                 {optionFlags(option)}
               </span>
               {isOn ? <Check size={14} className="mt-0.5 shrink-0 text-[#C9A962]" /> : null}
@@ -242,7 +246,7 @@ export function OptionCards({
   return (
     <fieldset className="min-w-0">
       <legend className="mb-2 text-[11px] tracking-[0.14em] uppercase text-white/50">{field.label}</legend>
-      {cards(showPlainInline ? field.options : illustrated, showPlainInline)}
+      {cards(showPlainInline || textSample ? field.options : illustrated, showPlainInline)}
       {!showPlainInline && plain.length > 0 ? (
         <details className="mt-3">
           <summary className="cursor-pointer text-[11px] tracking-[0.14em] uppercase text-white/45">More options ({plain.length})</summary>

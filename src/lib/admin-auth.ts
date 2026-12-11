@@ -90,3 +90,19 @@ export async function requireAdmin(req: NextRequest): Promise<AdminCheck> {
 
   return { ok: true, email };
 }
+
+export type AdminPageGate = "ok" | "unauthenticated" | "forbidden" | "unconfigured";
+
+/** Server-page gate for /admin/clients. Same rule as the API: session plus ADMIN_EMAILS. */
+export async function adminPageGate(): Promise<AdminPageGate> {
+  if (process.env.CRM_FIXTURE === "1" && process.env.NODE_ENV !== "production") return "ok";
+  const allowed = (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+  if (allowed.length === 0) return "unconfigured";
+  const email = await emailFromCookies();
+  if (!email) return "unauthenticated";
+  if (!allowed.includes(email)) return "forbidden";
+  return "ok";
+}

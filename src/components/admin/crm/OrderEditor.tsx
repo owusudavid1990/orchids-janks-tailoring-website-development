@@ -316,6 +316,7 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
                 <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label, note: item.note }); }}>Zoom</span>
               </span>
               <span className="mt-2 block text-xs tracking-[0.12em] uppercase">{label}</span>
+              {item.note ? <span className="mt-1 line-clamp-3 block text-[10px] leading-snug text-white/45" title={item.note}>{item.note}</span> : null}
             </button>
           );
         })}
@@ -351,7 +352,7 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
             <div key={point.part} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 border border-white/10 p-2 sm:grid-cols-[7.5rem_1.2fr_1fr_1fr]">
               {figure ? (
                 <button type="button" className="relative block bg-[#FAF9F7]" onClick={() => setZoom({ src: catalogueImageUrl(figure), label: point.part, note: illustrationNote(figure) })}>
-                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-32 w-full object-contain" />
+                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} title={illustrationNote(figure) ?? undefined} className="h-32 w-full object-contain" />
                 </button>
               ) : <span />}
               <span className="text-sm text-white/85">{point.part}</span>

@@ -1,5 +1,5 @@
 import raw from "@/data/crm/catalogue.json";
-import pictures from "@/data/crm-illustrations/manifest.json";
+import approved from "@/data/crm-webp/manifest.json";
 import type { OrderType } from "@/lib/crm/logic";
 
 export interface CrmOption {
@@ -63,22 +63,40 @@ interface CatalogueFile {
 }
 
 const catalogue = raw as unknown as CatalogueFile;
-const art = pictures as {
-  options: Record<string, string>;
-  measurements: Record<string, string>;
-  galleries: Record<string, string>;
-  captions?: Record<string, string>;
+
+interface ApprovedEntry {
+  garment: string;
+  slug: string;
+  image: string | null;
+  definition: string;
+}
+
+const approvedArt = approved as {
+  entries: ApprovedEntry[];
+  byCatalogueKey: Record<string, { garment: string; slug: string }>;
 };
 
-/** Factory worksheet paths are ignored. Every card uses the JANKS drawing. */
+const approvedBySlug = new Map(approvedArt.entries.map((entry) => [`${entry.garment}/${entry.slug}`, entry]));
+
+/** CEO-approved WebP, looked up by the catalogue key. A null image stays a text sample. */
+function approvedPicture(section: "options" | "measurements" | "galleries", key: string): { image: string | null; note: string | null } {
+  const hit = approvedArt.byCatalogueKey[`${section}|${key}`];
+  if (!hit) return { image: null, note: null };
+  const entry = approvedBySlug.get(`${hit.garment}/${hit.slug}`);
+  return {
+    image: entry?.image ? `${hit.garment}/${hit.slug}.webp` : null,
+    note: entry?.definition?.trim() || null,
+  };
+}
+
+/** Factory worksheet paths are ignored. Every card uses the approved JANKS drawing. */
 function withIllustrations(type: OrderType, fields: CrmField[]): CrmField[] {
   return fields.map((field) => ({
     ...field,
-    options: field.options.map((option) => ({
-      ...option,
-      image: art.options[`${type}|${field.id}|${option.value}`] ?? null,
-      note: art.captions?.[art.options[`${type}|${field.id}|${option.value}`] ?? ""] ?? null,
-    })),
+    options: field.options.map((option) => {
+      const picture = approvedPicture("options", `${type}|${field.id}|${option.value}`);
+      return { ...option, image: picture.image, note: picture.note };
+    }),
   }));
 }
 
@@ -122,8 +140,8 @@ export function galleries() {
   const source = catalogue.galleries;
   const paint = (kind: string, items: { label: string; image: string }[]) =>
     items.map((item) => {
-      const image = art.galleries[`${kind}|${item.label}`] ?? "";
-      return { ...item, image, note: art.captions?.[image] ?? null };
+      const picture = approvedPicture("galleries", `${kind}|${item.label}`);
+      return { ...item, image: picture.image ?? "", note: picture.note };
     });
   return {
     vest: paint("vest", source.vest),
@@ -135,12 +153,18 @@ export function galleries() {
 
 export function measurementIllustration(group: string, part: string): string | null {
   const garment = group === "trousers" ? "trouser" : group;
-  return art.measurements[`${garment}|${part}`] ?? null;
+  return approvedPicture("measurements", `${garment}|${part}`).image;
 }
 
 export function illustrationNote(relPath: string | null | undefined): string | null {
   if (!relPath) return null;
-  return art.captions?.[relPath] ?? null;
+  const entry = approvedBySlug.get(relPath.replace(/\.webp$/, ""));
+  return entry?.definition?.trim() || null;
+}
+
+export function measurementNote(group: string, part: string): string | null {
+  const garment = group === "trousers" ? "trouser" : group;
+  return approvedPicture("measurements", `${garment}|${part}`).note;
 }
 
 export function patternAdjustments() {

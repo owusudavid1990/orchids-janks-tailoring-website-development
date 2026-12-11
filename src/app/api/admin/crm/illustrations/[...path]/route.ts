@@ -5,9 +5,9 @@ import { requireAdmin } from "@/lib/admin-auth";
 
 interface Params { params: Promise<{ path: string[] }> }
 
-const ROOT = path.join(process.cwd(), "src/data/crm-illustrations");
+const ROOT = path.join(process.cwd(), "src/data/crm-webp");
 
-/** JANKS drawings for the order pages. Not listed on the public site. */
+/** Approved JANKS drawings. Private files, served only to an admin. */
 export async function GET(req: NextRequest, { params }: Params) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response!;
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   const file = path.resolve(ROOT, ...parts);
-  if (!file.startsWith(ROOT + path.sep) || path.extname(file).toLowerCase() !== ".svg") {
+  if (!file.startsWith(ROOT + path.sep) || path.extname(file).toLowerCase() !== ".webp") {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -24,8 +24,8 @@ export async function GET(req: NextRequest, { params }: Params) {
   }
   return new NextResponse(fs.readFileSync(file), {
     headers: {
-      "Content-Type": "image/svg+xml",
-      "Cache-Control": "private, max-age=86400",
+      "Content-Type": "image/webp",
+      "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
     },
   });

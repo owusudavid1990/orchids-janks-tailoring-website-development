@@ -266,7 +266,7 @@ function Measure({ doc, setDoc }: { doc: CrmDocument; setDoc: (doc: CrmDocument)
             <div key={point.part} className="mt-2 grid grid-cols-[6.5rem_1fr_auto_auto] items-center gap-3 text-sm">
               {figure ? (
                 <button type="button" className="bg-[#FAF9F7]" onClick={() => setZoom({ src: catalogueImageUrl(figure), label: point.part, note: illustrationNote(figure) })}>
-                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} className="h-28 w-full object-contain" />
+                  <img src={catalogueImageUrl(figure)} alt={`Where to measure ${point.part}`} title={illustrationNote(figure) ?? undefined} className="h-28 w-full object-contain" />
                 </button>
               ) : <span />}
               <span className="text-white/80">{point.part}</span>
