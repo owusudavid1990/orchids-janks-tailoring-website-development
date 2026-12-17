@@ -136,7 +136,7 @@ export default function AdminClientsPage() {
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6 lg:px-10">
         <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="mb-3 block text-[11px] tracking-[0.3em] uppercase text-[#C9A962]">Atelier</span>
+            <span className="mb-3 block text-[11px] tracking-[0.3em] uppercase text-[#BDA055]">Atelier</span>
             <h1 className="font-cinzel text-4xl">Clients</h1>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -158,15 +158,15 @@ export default function AdminClientsPage() {
         </div>
 
         {reminders.length > 0 ? (
-          <div className="mb-8 border border-[#C9A962]/25 bg-[#C9A962]/[0.05] p-4">
+          <div className="mb-8 border border-[#BDA055]/25 bg-[#BDA055]/[0.05] p-4">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="text-[11px] tracking-[0.18em] uppercase text-[#C9A962]">Reminders</p>
+              <p className="text-[11px] tracking-[0.18em] uppercase text-[#BDA055]">Reminders</p>
               <p className="text-xs text-white/40">{mailConfigured ? "A morning email also goes to the atelier inbox." : "Shown here only — email needs SMTP_USER and SMTP_PASS."}</p>
             </div>
             <ul className="space-y-2">
               {reminders.slice(0, 6).map((reminder) => (
                 <li key={reminder.key} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <Link href={reminder.orderId ? `/admin/clients/${reminder.clientId}/orders/${reminder.orderId}` : `/admin/clients/${reminder.clientId}`} className="hover:text-[#C9A962]">
+                  <Link href={reminder.orderId ? `/admin/clients/${reminder.clientId}/orders/${reminder.orderId}` : `/admin/clients/${reminder.clientId}`} className="hover:text-[#BDA055]">
                     <span className={reminder.severity === "overdue" ? "text-amber-200" : ""}>{reminder.title}</span>
                     <span className="text-white/45"> · {reminder.clientName} · {reminder.detail}</span>
                   </Link>
@@ -222,7 +222,7 @@ export default function AdminClientsPage() {
               const open = client.orders.filter((order) => order.status !== "delivered" && order.status !== "cancelled");
               const owed = client.orders.reduce((sum, order) => sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }) ?? 0), 0);
               return (
-                <Link key={client.id} href={`/admin/clients/${client.id}`} className="flex gap-4 border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-4 transition hover:border-[#C9A962]/50">
+                <Link key={client.id} href={`/admin/clients/${client.id}`} className="flex gap-4 border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-4 transition hover:border-[#BDA055]/50">
                   <Avatar src={client.thumbnailUrl} initials={client.initials || "•"} alt="" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -234,7 +234,7 @@ export default function AdminClientsPage() {
                     <div className="mt-3 flex flex-wrap gap-2">
                       {open.slice(0, 3).map((order) => <StatusChip key={order.id} status={order.status} />)}
                       {client.nextBooking ? <span className="text-xs text-white/50">Next {client.nextBooking.date}</span> : null}
-                      {owed > 0 ? <span className="text-xs text-[#C9A962]">{formatMoney(owed)} due</span> : null}
+                      {owed > 0 ? <span className="text-xs text-[#BDA055]">{formatMoney(owed)} due</span> : null}
                     </div>
                   </div>
                 </Link>
@@ -251,7 +251,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border border-white/10 bg-white/[0.03] px-4 py-4">
       <p className="text-[10px] tracking-[0.16em] uppercase text-white/40">{label}</p>
-      <p className="mt-1 font-cinzel text-2xl text-[#C9A962]">{value}</p>
+      <p className="mt-1 font-cinzel text-2xl text-[#BDA055]">{value}</p>
     </div>
   );
 }

@@ -32,11 +32,11 @@ export async function sendCrmDigest(reminders: Reminder[]): Promise<{ sent: bool
     subject: `JANKS atelier reminders (${reminders.length})`,
     html: `
       <div style="font-family:Georgia,serif;color:#111;max-width:640px;">
-        <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;color:#C9A962;">JANKS Tailoring</p>
+        <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;color:#BDA055;">JANKS Tailoring</p>
         <h1 style="font-weight:normal;font-size:22px;">Atelier reminders</h1>
         <p style="color:#555;font-size:14px;">These are for you only. No client has been emailed.</p>
         <table style="width:100%;border-collapse:collapse;font-size:14px;">${lines.join("")}</table>
-        <p style="margin-top:24px;font-size:13px;"><a href="https://jankstailoring.com/admin/clients" style="color:#C9A962;">Open the client book</a></p>
+        <p style="margin-top:24px;font-size:13px;"><a href="https://jankstailoring.com/admin/clients" style="color:#BDA055;">Open the client book</a></p>
       </div>`,
   });
   return { sent: true };

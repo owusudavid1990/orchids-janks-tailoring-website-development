@@ -10,7 +10,7 @@
   --jt-font-times: var(--jt-font-cinzel);
   --jt-font-cormorant: 'Cormorant Garamond', Georgia, serif;
   --jt-font-playfair: 'Playfair Display', Georgia, serif;
-  --jt-gold: #C9A962;
+  --jt-gold: #BDA055;
   --jt-cream: #FAF9F7;
   --jt-charcoal: #2D2D2D;
 }
@@ -72,7 +72,7 @@ body.janks main { display: block; }
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .jt input:focus, .jt textarea:focus, .jt select:focus { outline: none; }
-.jt :focus-visible { outline: 2px solid rgba(201, 169, 98, 0.5); outline-offset: 2px; }
+.jt :focus-visible { outline: 2px solid rgba(189, 160, 85, 0.5); outline-offset: 2px; }
 .jt select { appearance: none; -webkit-appearance: none; }
 
 /* Scroll-reveal (replaces framer-motion whileInView). Elements start hidden only when JS is running. */
@@ -136,14 +136,14 @@ html.jt-lock { overflow: hidden; }
 .jt-gallery__slide { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .jt-gallery__slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
 .jt .jt-gdot { width: 6px; height: 6px; border-radius: 9999px; background: rgba(45, 45, 45, .3); transition: all .2s; }
-.jt .jt-gdot.is-active { width: 16px; background: #C9A962; }
+.jt .jt-gdot.is-active { width: 16px; background: #BDA055; }
 .jt .jt-gthumb { border: 2px solid transparent; opacity: .6; transition: all .2s; }
 .jt .jt-gthumb:hover { opacity: 1; }
-.jt .jt-gthumb.is-active { border-color: #C9A962; opacity: 1; }
+.jt .jt-gthumb.is-active { border-color: #BDA055; opacity: 1; }
 .jt .jt-variant { display: inline-block; padding: 8px 12px; font-family: var(--jt-font-outfit); font-size: 10px; line-height: 1.7; letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(45, 45, 45, .2); color: #2D2D2D; cursor: pointer; transition: all .2s; }
 .jt .jt-variant:hover { border-color: #2D2D2D; }
 .jt .jt-variant:has(input:checked) { border-color: #2D2D2D; background: #2D2D2D; color: #FAF9F7; }
-.jt .jt-variant:has(input:focus-visible) { outline: 2px solid rgba(201, 169, 98, .6); outline-offset: 2px; }
+.jt .jt-variant:has(input:focus-visible) { outline: 2px solid rgba(189, 160, 85, .6); outline-offset: 2px; }
 .jt .jt-variant.is-soldout { border-color: rgba(45, 45, 45, .1); color: rgba(45, 45, 45, .3); text-decoration: line-through; cursor: not-allowed; }
 .jt .jt-qty { border: 0; background: transparent; -moz-appearance: textfield; appearance: textfield; }
 .jt .jt-qty::-webkit-inner-spin-button, .jt .jt-qty::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -189,11 +189,11 @@ html.jt-lock { overflow: hidden; }
 .jt .jt-prose p, .jt .jt-prose li { font-size: 14px; line-height: 1.7; }
 .jt .jt-prose ul { list-style: none; padding-left: 0; }
 .jt .jt-prose ul li { position: relative; padding-left: 1.25rem; margin-top: .5rem; }
-.jt .jt-prose ul li::before { content: '•'; position: absolute; left: 0; color: #C9A962; }
+.jt .jt-prose ul li::before { content: '•'; position: absolute; left: 0; color: #BDA055; }
 .jt .jt-prose ol { list-style: decimal; padding-left: 1.25rem; }
 .jt .jt-prose ol li { margin-top: .5rem; padding-left: .25rem; }
 .jt .jt-prose strong { color: #2D2D2D; font-weight: 500; }
-.jt .jt-prose a { color: #C9A962; text-decoration: underline; text-underline-offset: 3px; }
+.jt .jt-prose a { color: #BDA055; text-decoration: underline; text-underline-offset: 3px; }
 .jt .jt-prose a:hover { color: #2D2D2D; }
 .jt .jt-prose img { max-width: 100%; height: auto; }
 .jt .jt-prose table { width: 100%; font-size: 13px; }
@@ -211,10 +211,10 @@ body.janks .shopify-policy__body h1, body.janks .shopify-policy__body h2 { font-
 body.janks .shopify-policy__body h3, body.janks .shopify-policy__body h4 { font-family: var(--jt-font-times); font-size: 18px; line-height: 1.3; font-weight: 400; color: #2D2D2D; margin-top: 2rem; }
 body.janks .shopify-policy__body p, body.janks .shopify-policy__body li { font-size: 14px; line-height: 1.7; }
 body.janks .shopify-policy__body strong { color: #2D2D2D; font-weight: 500; }
-body.janks .shopify-policy__body a { color: #C9A962; text-decoration: underline; text-underline-offset: 3px; }
+body.janks .shopify-policy__body a { color: #BDA055; text-decoration: underline; text-underline-offset: 3px; }
 body.janks .shopify-policy__body ul { list-style: none; padding-left: 0; }
 body.janks .shopify-policy__body ul li { position: relative; padding-left: 1.25rem; margin-top: .5rem; }
-body.janks .shopify-policy__body ul li::before { content: '•'; position: absolute; left: 0; color: #C9A962; }
+body.janks .shopify-policy__body ul li::before { content: '•'; position: absolute; left: 0; color: #BDA055; }
 
 /* Fit guide */
 .jt .jt-fittab { color: rgba(45, 45, 45, .4); }

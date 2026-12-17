@@ -10,7 +10,7 @@ import { GARMENTS, BODY_SHAPE_PARTS, type StyleCategory } from "@/config/measure
 import type { ProfileData } from "@/lib/profile-data";
 import type { ClientRecord } from "@/lib/crm-store";
 
-const GOLD = "FFC9A962";
+const GOLD = "FFBDA055";
 const CHARCOAL = "FF1A1A1A";
 const CREAM = "FFFAF9F7";
 const LIGHT_GREY = "FFF2F0EB";
