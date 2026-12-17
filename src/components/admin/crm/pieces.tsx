@@ -9,10 +9,10 @@ export const STATUS_TONE: Record<string, string> = {
   draft: "border-white/15 text-white/55 bg-white/[0.03]",
   consultation: "border-sky-400/30 text-sky-200 bg-sky-400/10",
   measured: "border-indigo-300/30 text-indigo-100 bg-indigo-300/10",
-  ordered: "border-[#C9A962]/40 text-[#C9A962] bg-[#C9A962]/10",
+  ordered: "border-[#BDA055]/40 text-[#BDA055] bg-[#BDA055]/10",
   in_production: "border-amber-300/40 text-amber-100 bg-amber-300/10",
-  fitting_1: "border-[#C9A962]/50 text-[#f0e2b8] bg-[#C9A962]/15",
-  fitting_2: "border-[#C9A962]/50 text-[#f0e2b8] bg-[#C9A962]/15",
+  fitting_1: "border-[#BDA055]/50 text-[#f0e2b8] bg-[#BDA055]/15",
+  fitting_2: "border-[#BDA055]/50 text-[#f0e2b8] bg-[#BDA055]/15",
   ready: "border-emerald-300/40 text-emerald-100 bg-emerald-400/10",
   delivered: "border-white/20 text-white/80 bg-white/10",
   cancelled: "border-white/10 text-white/35 bg-transparent",
@@ -28,7 +28,7 @@ export function StatusChip({ status }: { status: string }) {
 
 export function ExampleMark() {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#C9A962]/50 bg-[#C9A962]/15 px-2 py-0.5 text-[10px] tracking-[0.16em] uppercase text-[#C9A962]">
+    <span className="inline-flex items-center rounded-full border border-[#BDA055]/50 bg-[#BDA055]/15 px-2 py-0.5 text-[10px] tracking-[0.16em] uppercase text-[#BDA055]">
       Example
     </span>
   );
@@ -38,19 +38,19 @@ export function FieldLabel({ children, required }: { children: React.ReactNode; 
   return (
     <span className="mb-1.5 block text-[10px] tracking-[0.16em] uppercase text-white/45">
       {children}
-      {required ? <span className="text-[#C9A962]"> *</span> : null}
+      {required ? <span className="text-[#BDA055]"> *</span> : null}
     </span>
   );
 }
 
 export const inputClass =
-  "w-full bg-black/40 border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#C9A962]/70";
+  "w-full bg-black/40 border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#BDA055]/70";
 
 export function GoldButton({ children, className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center gap-2 bg-[#C9A962] px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-black transition hover:bg-[#d8bf86] disabled:opacity-40 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-[#BDA055] px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-black transition hover:bg-[#D1BC85] disabled:opacity-40 ${className}`}
     >
       {children}
     </button>
@@ -61,7 +61,7 @@ export function GhostButton({ children, className = "", ...props }: React.Button
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#C9A962]/60 hover:text-[#C9A962] disabled:opacity-40 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#BDA055]/60 hover:text-[#BDA055] disabled:opacity-40 ${className}`}
     >
       {children}
     </button>
@@ -70,7 +70,7 @@ export function GhostButton({ children, className = "", ...props }: React.Button
 
 export function EmptyState({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
   return (
-    <div className="border border-dashed border-[#C9A962]/30 bg-[#C9A962]/[0.04] px-6 py-12 text-center">
+    <div className="border border-dashed border-[#BDA055]/30 bg-[#BDA055]/[0.04] px-6 py-12 text-center">
       <p className="font-cinzel text-xl text-white">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/50">{body}</p>
       {action ? <div className="mt-6 flex flex-wrap justify-center gap-3">{action}</div> : null}
@@ -80,7 +80,7 @@ export function EmptyState({ title, body, action }: { title: string; body: strin
 
 export function Avatar({ src, initials, alt }: { src?: string | null; initials: string; alt: string }) {
   return (
-    <span className="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full border border-[#C9A962]/40 bg-[#161616] font-cinzel text-sm text-[#C9A962]">
+    <span className="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full border border-[#BDA055]/40 bg-[#161616] font-cinzel text-sm text-[#BDA055]">
       {src ? <img src={src} alt={alt} className="h-full w-full object-cover" /> : initials}
     </span>
   );
@@ -90,7 +90,7 @@ function optionFlags(option: CrmOption) {
   return (
     <span className="mt-1 flex flex-wrap gap-1">
       {option.isDefault ? <span className="text-[9px] tracking-[0.12em] uppercase text-white/40">Default</span> : null}
-      {option.extraCharge ? <span className="text-[9px] tracking-[0.12em] uppercase text-[#C9A962]">Extra charge</span> : null}
+      {option.extraCharge ? <span className="text-[9px] tracking-[0.12em] uppercase text-[#BDA055]">Extra charge</span> : null}
     </span>
   );
 }
@@ -187,7 +187,7 @@ export function OptionCards({
               }
             }}
             className={`relative cursor-pointer border text-left transition ${
-              isOn ? "border-[#C9A962] bg-[#C9A962]/10" : "border-white/10 bg-white/[0.02] hover:border-white/30"
+              isOn ? "border-[#BDA055] bg-[#BDA055]/10" : "border-white/10 bg-white/[0.02] hover:border-white/30"
             } ${compact ? "min-h-11 px-3 py-2" : "p-2"}`}
           >
             {!compact && src ? (
@@ -211,16 +211,16 @@ export function OptionCards({
             <span className="flex items-start justify-between gap-2">
               <span>
                 <span className="block text-[11px] leading-snug text-white/90">
-                  {option.letter ? <span className="mr-1 text-[#C9A962]">{option.letter}</span> : null}
+                  {option.letter ? <span className="mr-1 text-[#BDA055]">{option.letter}</span> : null}
                   {option.label}
                 </span>
                 {option.note ? <span className="mt-1 line-clamp-3 block text-[10px] leading-snug text-white/45" title={option.note}>{option.note}</span> : null}
                 {optionFlags(option)}
               </span>
-              {isOn ? <Check size={14} className="mt-0.5 shrink-0 text-[#C9A962]" /> : null}
+              {isOn ? <Check size={14} className="mt-0.5 shrink-0 text-[#BDA055]" /> : null}
             </span>
             {option.specialDesign && onSpecialFile ? (
-              <label className="mt-2 flex cursor-pointer items-center gap-1 text-[10px] tracking-[0.12em] uppercase text-[#C9A962]" onClick={(event) => event.stopPropagation()}>
+              <label className="mt-2 flex cursor-pointer items-center gap-1 text-[10px] tracking-[0.12em] uppercase text-[#BDA055]" onClick={(event) => event.stopPropagation()}>
                 <Plus size={12} /> Photo
                 <input
                   type="file"

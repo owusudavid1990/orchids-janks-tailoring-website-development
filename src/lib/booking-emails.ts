@@ -11,7 +11,7 @@ import { escapeHtml } from "@/lib/validation";
 import { buildIcs, calendarLinkFor, formatBookingWhen, type CalendarEvent } from "@/lib/calendar";
 import { BUSINESS, SERVICES, FIELDS, type CalendarChoice } from "@/config/booking-form";
 
-const GOLD = "#C9A962";
+const GOLD = "#BDA055";
 
 // Same listing used on the site's own footer/homepage "Read Our Reviews on Google" links
 const GOOGLE_REVIEWS_URL =

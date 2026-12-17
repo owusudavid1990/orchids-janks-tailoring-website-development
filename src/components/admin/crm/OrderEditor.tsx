@@ -78,7 +78,7 @@ export function OrderEditor({
     <div className="pb-24">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] tracking-[0.22em] uppercase text-[#C9A962]">
+          <p className="text-[10px] tracking-[0.22em] uppercase text-[#BDA055]">
             <Link href={`/admin/clients/${clientId}`} className="hover:underline">{clientName}</Link>
             <span className="text-white/30"> / </span>
             {order.type}
@@ -101,7 +101,7 @@ export function OrderEditor({
               type="button"
               onClick={() => setSection(item.id)}
               className={`whitespace-nowrap px-3 py-2 text-[11px] tracking-[0.12em] uppercase ${
-                item.id === active?.id ? "bg-[#C9A962] text-black" : "text-white/55 hover:text-white"
+                item.id === active?.id ? "bg-[#BDA055] text-black" : "text-white/55 hover:text-white"
               }`}
             >
               {item.label}
@@ -137,7 +137,7 @@ export function OrderEditor({
         {active?.id === "factory" ? <Factory order={order} onChange={onChange} /> : null}
       </div>
 
-      {message ? <p className="mt-4 text-sm text-[#C9A962]">{message}</p> : null}
+      {message ? <p className="mt-4 text-sm text-[#BDA055]">{message}</p> : null}
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-black/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
@@ -310,7 +310,7 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
           const label = galleryLabel(item.label);
           const on = selected === label;
           return (
-            <button type="button" key={item.image} role="radio" aria-checked={on} onClick={() => onPick(label)} className={`border p-2 text-left ${on ? "border-[#C9A962] bg-[#C9A962]/10" : "border-white/10"}`}>
+            <button type="button" key={item.image} role="radio" aria-checked={on} onClick={() => onPick(label)} className={`border p-2 text-left ${on ? "border-[#BDA055] bg-[#BDA055]/10" : "border-white/10"}`}>
               <span className="relative block aspect-[3/4] bg-[#FAF9F7]">
                 <img src={catalogueImageUrl(item.image)} alt={`${label} illustration`} className="h-full w-full object-contain" />
                 <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label, note: item.note }); }}>Zoom</span>
@@ -341,7 +341,7 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
         <div key={group}>
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="font-cinzel text-xl capitalize">{group}</h2>
-            <button type="button" className="text-[10px] tracking-[0.14em] uppercase text-[#C9A962]" onClick={() => onChange({ ...order, measurements: { ...order.measurements, [group]: { ...block, unit: block.unit === "cm" ? "inch" : "cm" } } })}>
+            <button type="button" className="text-[10px] tracking-[0.14em] uppercase text-[#BDA055]" onClick={() => onChange({ ...order, measurements: { ...order.measurements, [group]: { ...block, unit: block.unit === "cm" ? "inch" : "cm" } } })}>
               {block.unit}
             </button>
           </div>
@@ -425,13 +425,13 @@ function PhotoWell({ order, photos, onUpload }: { order: Order; photos: Photo[];
               <span className="block aspect-[3/4] bg-[#111]">
                 {photo?.url ? <img src={photo.url} alt={slot.label} className="h-full w-full object-contain" /> : <span className="grid h-full place-items-center text-[11px] tracking-[0.16em] uppercase text-white/30">{slot.label}</span>}
               </span>
-              <span className="block px-3 py-2 text-[11px] tracking-[0.14em] uppercase text-[#C9A962]">Add {slot.label}</span>
+              <span className="block px-3 py-2 text-[11px] tracking-[0.14em] uppercase text-[#BDA055]">Add {slot.label}</span>
               <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) onUpload(file, { kind: slot.kind, orderId: order.id, caption: slot.label }); }} />
             </label>
           );
         })}
       </div>
-      <label className="block cursor-pointer border border-dashed border-[#C9A962]/40 px-4 py-6 text-center text-sm text-white/60">
+      <label className="block cursor-pointer border border-dashed border-[#BDA055]/40 px-4 py-6 text-center text-sm text-white/60">
         Style and design pictures
         <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => { for (const file of Array.from(event.target.files ?? [])) onUpload(file, { kind: "design", orderId: order.id, caption: "Design" }); }} />
       </label>
@@ -477,8 +477,8 @@ function Payment({ order, onChange, balance }: { order: Order; onChange: (order:
           <option value="paid">Paid</option>
         </select>
       </label>
-      <div className="border border-[#C9A962]/30 bg-[#C9A962]/10 p-4">
-        <p className="text-[10px] tracking-[0.16em] uppercase text-[#C9A962]">Balance</p>
+      <div className="border border-[#BDA055]/30 bg-[#BDA055]/10 p-4">
+        <p className="text-[10px] tracking-[0.16em] uppercase text-[#BDA055]">Balance</p>
         <p className="mt-1 font-cinzel text-3xl">{formatMoney(balance)}</p>
       </div>
     </div>
@@ -487,7 +487,7 @@ function Payment({ order, onChange, balance }: { order: Order; onChange: (order:
 
 function Timeline({ order, onChange }: { order: Order; onChange: (order: Order) => void }) {
   return (
-    <ol className="space-y-3 border-l border-[#C9A962]/40 pl-4">
+    <ol className="space-y-3 border-l border-[#BDA055]/40 pl-4">
       {order.timeline.map((event) => (
         <li key={event.id}>
           <div className="flex flex-wrap items-center gap-2">

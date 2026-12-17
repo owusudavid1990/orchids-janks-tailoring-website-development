@@ -131,7 +131,7 @@ export default function ClientProfilePage() {
     <main className="min-h-screen bg-[#070707] text-white">
       <Navigation />
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6 lg:px-10">
-        <Link href="/admin/clients" className="text-[11px] tracking-[0.16em] uppercase text-white/40 hover:text-[#C9A962]">All clients</Link>
+        <Link href="/admin/clients" className="text-[11px] tracking-[0.16em] uppercase text-white/40 hover:text-[#BDA055]">All clients</Link>
         <div className="mt-4 flex flex-wrap items-center gap-4 border border-white/10 bg-white/[0.03] p-4">
           <Avatar src={front?.url} initials={`${String(client.first_name ?? " ").charAt(0)}${String(client.last_name ?? "").charAt(0)}`.toUpperCase()} alt="" />
           <div className="min-w-0 flex-1">
@@ -143,18 +143,18 @@ export default function ClientProfilePage() {
           </div>
           <div className="text-right">
             <p className="text-[10px] tracking-[0.16em] uppercase text-white/35">Outstanding</p>
-            <p className="font-cinzel text-2xl text-[#C9A962]">{formatMoney(owed)}</p>
+            <p className="font-cinzel text-2xl text-[#BDA055]">{formatMoney(owed)}</p>
           </div>
         </div>
 
         <div className="mt-4 flex gap-1 overflow-x-auto border-b border-white/10">
           {TABS.map((item) => (
-            <button key={item} type="button" onClick={() => setTab(item)} className={`whitespace-nowrap px-4 py-3 text-[11px] tracking-[0.14em] uppercase ${tab === item ? "border-b-2 border-[#C9A962] text-white" : "text-white/40"}`}>{item}</button>
+            <button key={item} type="button" onClick={() => setTab(item)} className={`whitespace-nowrap px-4 py-3 text-[11px] tracking-[0.14em] uppercase ${tab === item ? "border-b-2 border-[#BDA055] text-white" : "text-white/40"}`}>{item}</button>
           ))}
         </div>
 
         {legacy ? <p className="mt-4 border border-white/10 px-4 py-3 text-sm text-white/60">An earlier measurement profile is still stored on this client. Saving here keeps it in the history and starts the order book alongside it.</p> : null}
-        {message ? <p className="mt-4 text-sm text-[#C9A962]">{message}</p> : null}
+        {message ? <p className="mt-4 text-sm text-[#BDA055]">{message}</p> : null}
 
         <div className="mt-6">
           {tab === "Overview" ? <Overview client={client} setClient={setClient} doc={doc} setDoc={setDoc} bookings={bookings} owed={owed} /> : null}
@@ -204,7 +204,7 @@ function Overview({ client, setClient, doc, setDoc, bookings, owed }: { client: 
         <div className="border border-white/10 p-4">
           <p className="text-[10px] tracking-[0.16em] uppercase text-white/40">Open orders</p>
           <p className="mt-1 font-cinzel text-2xl">{doc.orders.filter((order) => order.status !== "delivered" && order.status !== "cancelled").length}</p>
-          <p className="text-sm text-[#C9A962]">{formatMoney(owed)} outstanding</p>
+          <p className="text-sm text-[#BDA055]">{formatMoney(owed)} outstanding</p>
         </div>
       </div>
     </div>
@@ -222,13 +222,13 @@ function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: strin
       {doc.orders.length === 0 ? <EmptyState title="No orders yet" body="A suit can include trousers and a vest. A shirt and a coat are their own orders." /> : (
         <div className="space-y-3">
           {doc.orders.map((order) => (
-            <Link key={order.id} href={`/admin/clients/${clientId}/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4 hover:border-[#C9A962]/50">
+            <Link key={order.id} href={`/admin/clients/${clientId}/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4 hover:border-[#BDA055]/50">
               <div>
                 <p className="font-cinzel text-lg">{orderLabel(order)}</p>
                 <p className="text-sm text-white/45">{order.orderDate || "No order date"}{order.deliveryDate ? ` · deliver ${order.deliveryDate}` : ""}</p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-[#C9A962]">{formatMoney(orderBalance(order.payment))}</span>
+                <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
                 <StatusChip status={order.status} />
               </div>
             </Link>
@@ -300,13 +300,13 @@ function Photos({ photos, onUpload }: { photos: Photo[]; onUpload: (file: File, 
               <span className="block aspect-[3/4] bg-[#111]">
                 {photo?.url ? <img src={photo.url} alt={slot.label} className="h-full w-full object-contain" /> : <span className="grid h-full place-items-center text-[11px] tracking-[0.16em] uppercase text-white/30">{slot.label}</span>}
               </span>
-              <span className="block px-3 py-2 text-[11px] tracking-[0.14em] uppercase text-[#C9A962]">Add {slot.label}</span>
+              <span className="block px-3 py-2 text-[11px] tracking-[0.14em] uppercase text-[#BDA055]">Add {slot.label}</span>
               <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const file = e.target.files?.[0]; if (file) onUpload(file, { kind: slot.kind, orderId: null, caption: slot.label }); }} />
             </label>
           );
         })}
       </div>
-      <label className="block cursor-pointer border border-dashed border-[#C9A962]/30 px-4 py-8 text-center text-sm text-white/50">
+      <label className="block cursor-pointer border border-dashed border-[#BDA055]/30 px-4 py-8 text-center text-sm text-white/50">
         Drop design pictures
         <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { for (const file of Array.from(e.target.files ?? [])) onUpload(file, { kind: "design", orderId: null, caption: "Design" }); }} />
       </label>

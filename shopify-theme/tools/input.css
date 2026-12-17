@@ -11,8 +11,8 @@
 
 @theme {
   /* brand colours */
-  --color-gold: #C9A962;
-  --color-gold-light: #D4BC7E;
+  --color-gold: #BDA055;
+  --color-gold-light: #D1BC85;
   --color-navy: #1A2A3A;
   --color-charcoal: #2D2D2D;
   --color-cream: #FAF9F7;
@@ -28,12 +28,12 @@
   --color-secondary-foreground: #1C1C1C;
   --color-muted: #F5F3EF;
   --color-muted-foreground: #6B6B6B;
-  --color-accent: #C9A962;
+  --color-accent: #BDA055;
   --color-accent-foreground: #1C1C1C;
   --color-destructive: #B91C1C;
   --color-border: #E5E2DC;
   --color-input: #E5E2DC;
-  --color-ring: #C9A962;
+  --color-ring: #BDA055;
   /* type scale (reference :root --text-*) */
   --text-xs: 0.6875rem;
   --text-sm: 0.8125rem;

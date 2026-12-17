@@ -34,7 +34,7 @@ export function OrderCard({ clientId, orderId }: { clientId: string; orderId: st
   const groups = order.type === "suit" ? ["jacket", "trousers", "vest"] : order.type === "coat" ? ["jacket"] : ["shirt"];
   return (
     <article className="mx-auto max-w-3xl bg-white px-6 py-8 text-black print:max-w-none print:px-0">
-      <header className="flex items-end justify-between border-b border-[#C9A962] pb-4">
+      <header className="flex items-end justify-between border-b border-[#BDA055] pb-4">
         <div>
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#8a7040]">JANKS Tailoring</p>
           <h1 className="font-cinzel text-3xl">{name}</h1>
