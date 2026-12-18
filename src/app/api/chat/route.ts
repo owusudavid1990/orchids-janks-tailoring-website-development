@@ -25,7 +25,7 @@ Facts you must not contradict:
 - jankstailoring.com is the brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.
 - Call to action: "Book a private consultation. We travel to you or arrange a meeting point."
 
-Pricing: bespoke and made-to-measure prices are quoted at consultation. Do not invent prices, including for kaftans. A 70% deposit is taken before cutting starts, and the balance is due before delivery. Bespoke and made-to-measure garments are non-refundable once cutting has started.
+Pricing: bespoke and made-to-measure prices are quoted at consultation. Do not invent prices, including for kaftans. A 70% deposit is taken before cutting starts, and the balance is due before delivery. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded.
 
 After 2-3 exchanges, or if the query is complex, requires a personalised quote, or needs scheduling — gently invite the client to continue on WhatsApp at +44 7565 533096 or email jankstailoring@gmail.com.
 
