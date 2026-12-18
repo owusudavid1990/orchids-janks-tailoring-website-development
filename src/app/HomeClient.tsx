@@ -821,7 +821,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
       </section>
 
       {/* ── MAILING LIST ── */}
-      <section className="bg-gold py-14 lg:py-18">
+      <section id="mailing-list" className="bg-gold py-14 lg:py-18 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
 
