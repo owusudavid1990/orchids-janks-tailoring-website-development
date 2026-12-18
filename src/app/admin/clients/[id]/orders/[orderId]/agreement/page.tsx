@@ -80,27 +80,7 @@ export default function OrderAgreementPage() {
         {loading ? <p className="mt-8 text-sm text-white/40">Opening the agreement…</p> : null}
         {!loading && !order ? <p className="mt-8 text-sm text-amber-100">{message || "Order not found."}</p> : null}
 
-        {order && readiness && !readiness.ready ? (
-          <div className="mt-8 border border-amber-400/30 bg-amber-400/10 px-5 py-4">
-            <p className="text-sm text-amber-100">{readiness.reason}</p>
-            {readiness.missing.length > 0 ? (
-              <ul className="mt-4 space-y-1 text-sm text-amber-50/90">
-                {readiness.missing.map((item) => (
-                  <li key={`${item.group}-${item.part}`}>{item.group} · {item.part}</li>
-                ))}
-              </ul>
-            ) : null}
-            {!readiness.measurementsFilled ? (
-              <p className="mt-4 text-sm text-white/50">
-                {readiness.productionAboutToBegin
-                  ? "Fill the missing body measurements on the Measure tab. The PDF and Word file stay closed until then."
-                  : "Fill the missing body measurements on the Measure tab, then set the status to Ordered when production is about to begin. The PDF and Word file stay closed until both are done."}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-
-        {order && readiness?.ready ? (
+        {order && readiness ? (
           <div className="mt-8 space-y-8">
             <p className="text-sm text-[#BDA055]">{readiness.reason}</p>
             <div className="flex flex-wrap gap-2">

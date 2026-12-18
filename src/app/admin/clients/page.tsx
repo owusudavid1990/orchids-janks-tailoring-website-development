@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
 import { AdminTabs } from "@/components/admin/AdminTabs";
-import { Avatar, EmptyState, ExampleMark, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
+import { Avatar, confirmDelete, DeleteButton, EmptyState, ExampleMark, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { formatMoney, orderBalance, ORDER_STATUSES, type OrderStatus, type PaidStatus } from "@/lib/crm/logic";
 import { Search } from "lucide-react";
@@ -116,6 +116,16 @@ export default function AdminClientsPage() {
     router.push(`/admin/clients/${json.client.id}`);
   };
 
+  const removeClient = async (client: ClientSummary) => {
+    const label = `${client.firstName} ${client.lastName ?? ""}`.trim() || "this client";
+    if (!confirmDelete(`Delete client ${label}? This archives ${label} and removes them from the client book.`)) return;
+    const res = await adminFetch(`/api/admin/crm/clients/${client.id}`, { method: "DELETE" });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) { setMessage(json.error || "Couldn't delete this client."); return; }
+    setClients((list) => list.filter((item) => item.id !== client.id));
+    setMessage(`Deleted client ${label}.`);
+  };
+
   const dismiss = async (reminder: Reminder) => {
     setReminders((list) => list.filter((item) => item.key !== reminder.key));
     await adminFetch("/api/admin/crm/reminders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clientId: reminder.clientId, key: reminder.key }) });
@@ -222,22 +232,25 @@ export default function AdminClientsPage() {
               const open = client.orders.filter((order) => order.status !== "delivered" && order.status !== "cancelled");
               const owed = client.orders.reduce((sum, order) => sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }) ?? 0), 0);
               return (
-                <Link key={client.id} href={`/admin/clients/${client.id}`} className="flex gap-4 border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-4 transition hover:border-[#BDA055]/50">
-                  <Avatar src={client.thumbnailUrl} initials={client.initials || "•"} alt="" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-cinzel text-xl">{client.firstName} {client.lastName}</p>
-                      {client.isExample ? <ExampleMark /> : null}
-                      {client.customerCode ? <span className="text-[10px] tracking-[0.14em] uppercase text-white/35">{client.customerCode}</span> : null}
+                <div key={client.id} className="flex flex-wrap items-start gap-4 border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-4">
+                  <Link href={`/admin/clients/${client.id}`} className="flex min-w-0 flex-1 gap-4 transition hover:text-[#BDA055]">
+                    <Avatar src={client.thumbnailUrl} initials={client.initials || "•"} alt="" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-cinzel text-xl">{client.firstName} {client.lastName}</p>
+                        {client.isExample ? <ExampleMark /> : null}
+                        {client.customerCode ? <span className="text-[10px] tracking-[0.14em] uppercase text-white/35">{client.customerCode}</span> : null}
+                      </div>
+                      <p className="mt-1 truncate text-sm text-white/45">{[client.email, client.phone].filter(Boolean).join(" · ") || "No contact yet"}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {open.slice(0, 3).map((order) => <StatusChip key={order.id} status={order.status} />)}
+                        {client.nextBooking ? <span className="text-xs text-white/50">Next {client.nextBooking.date}</span> : null}
+                        {owed > 0 ? <span className="text-xs text-[#BDA055]">{formatMoney(owed)} due</span> : null}
+                      </div>
                     </div>
-                    <p className="mt-1 truncate text-sm text-white/45">{[client.email, client.phone].filter(Boolean).join(" · ") || "No contact yet"}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {open.slice(0, 3).map((order) => <StatusChip key={order.id} status={order.status} />)}
-                      {client.nextBooking ? <span className="text-xs text-white/50">Next {client.nextBooking.date}</span> : null}
-                      {owed > 0 ? <span className="text-xs text-[#BDA055]">{formatMoney(owed)} due</span> : null}
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                  <DeleteButton className="self-start" onClick={() => removeClient(client)}>Delete</DeleteButton>
+                </div>
               );
             })}
           </div>

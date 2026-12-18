@@ -17,7 +17,7 @@ function kindOf(value: string | null): AgreementFileKind | null {
   return null;
 }
 
-/** The approved agreement, for one order, and only when that order is ready. */
+/** The approved agreement, for one order, at any point in that order. Admin only. */
 export async function GET(req: NextRequest, { params }: Params) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response!;

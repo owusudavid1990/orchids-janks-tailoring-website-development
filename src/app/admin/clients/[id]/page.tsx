@@ -5,18 +5,18 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
 import { Correspondence } from "@/components/admin/crm/Correspondence";
-import { Avatar, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
+import { Avatar, confirmDelete, DeleteButton, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { resizeImageFile } from "@/lib/resize-image";
 import { bodyFields, catalogueImageUrl, illustrationNote, measurementIllustration } from "@/lib/crm/catalogue";
 import { Lightbox, OptionCards } from "@/components/admin/crm/pieces";
 import {
-  agreementReadiness,
   bellyWarning,
   formatMoney,
   orderBalance,
   orderLabel,
   type CrmDocument,
+  type Order,
   type OrderType,
   type PhotoMeta,
 } from "@/lib/crm/logic";
@@ -45,15 +45,14 @@ export default function ClientProfilePage() {
   const [legacy, setLegacy] = useState(false);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Overview");
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [removing, setRemoving] = useState(false);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await adminFetch(`/api/admin/crm/clients/${clientId}`);
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) { setMessage(json.error || "Couldn't open this client."); setLoading(false); return; }
+      if (!res.ok) { setMessage(json.error || "Couldn't open this client."); return; }
       setClient(json.client);
       setDoc(json.doc);
       setPhotos(json.photos ?? []);
@@ -62,7 +61,6 @@ export default function ClientProfilePage() {
     } catch (err) {
       setMessage(String(err).includes("NOT_SIGNED_IN") ? "Please sign in with your JANKS account." : "Couldn't open this client.");
     }
-    setLoading(false);
   }, [clientId]);
 
   useEffect(() => { load(); }, [load]);
@@ -116,7 +114,42 @@ export default function ClientProfilePage() {
     load();
   };
 
-  if (loading || !doc) {
+  const clientLabel = `${client.first_name ?? ""} ${client.last_name ?? ""}`.trim() || "this client";
+
+  const removeClient = async () => {
+    if (!confirmDelete(`Delete client ${clientLabel}? This archives ${clientLabel} and removes them from the client book.`)) return;
+    setRemoving(true);
+    const res = await adminFetch(`/api/admin/crm/clients/${clientId}`, { method: "DELETE" });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setRemoving(false);
+      setMessage(json.error || "Couldn't delete this client.");
+      return;
+    }
+    router.push("/admin/clients");
+  };
+
+  const removeOrder = async (order: Order) => {
+    const label = orderLabel(order);
+    if (!confirmDelete(`Delete order ${label} for ${clientLabel}? This removes that order from ${clientLabel}.`)) return;
+    const res = await adminFetch(`/api/admin/crm/clients/${clientId}/orders/${order.id}`, { method: "DELETE" });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) { setMessage(json.error || "Couldn't delete this order."); return; }
+    setMessage(`Deleted order ${label}.`);
+    load();
+  };
+
+  const removeBooking = async (booking: Booking) => {
+    const label = `${booking.service} on ${booking.bookingDate} at ${booking.bookingTime}`;
+    if (!confirmDelete(`Delete booking ${label} for ${clientLabel}? This removes that booking. The client is not emailed.`)) return;
+    const res = await adminFetch(`/api/admin/bookings?id=${encodeURIComponent(booking.id)}`, { method: "DELETE" });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) { setMessage(json.error || "Couldn't delete this booking."); return; }
+    setMessage(`Deleted booking ${label}.`);
+    load();
+  };
+
+  if (!doc) {
     return (
       <main className="min-h-screen bg-[#070707] text-white">
         <Navigation />
@@ -147,6 +180,7 @@ export default function ClientProfilePage() {
             <p className="text-[10px] tracking-[0.16em] uppercase text-white/35">Outstanding</p>
             <p className="font-cinzel text-2xl text-[#BDA055]">{formatMoney(owed)}</p>
           </div>
+          <DeleteButton disabled={removing} onClick={removeClient}>{removing ? "Deleting…" : "Delete"}</DeleteButton>
         </div>
 
         <div className="mt-4 flex gap-1 overflow-x-auto border-b border-white/10">
@@ -160,11 +194,11 @@ export default function ClientProfilePage() {
 
         <div className="mt-6">
           {tab === "Overview" ? <Overview client={client} setClient={setClient} doc={doc} setDoc={setDoc} bookings={bookings} owed={owed} /> : null}
-          {tab === "Orders" ? <Orders doc={doc} clientId={clientId} onCreate={newOrder} /> : null}
+          {tab === "Orders" ? <Orders doc={doc} clientId={clientId} onCreate={newOrder} onDelete={removeOrder} /> : null}
           {tab === "Shape" ? <Shape doc={doc} setDoc={setDoc} /> : null}
           {tab === "Measure" ? <Measure doc={doc} setDoc={setDoc} /> : null}
           {tab === "Photos" ? <Photos photos={photos} onUpload={upload} /> : null}
-          {tab === "Bookings" ? <Bookings clientId={clientId} bookings={bookings} orders={doc.orders} onChange={load} /> : null}
+          {tab === "Bookings" ? <Bookings clientId={clientId} bookings={bookings} orders={doc.orders} onChange={load} onDelete={removeBooking} /> : null}
           {tab === "Mail" ? <Correspondence clientId={clientId} /> : null}
         </div>
         {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" && tab !== "Mail" ? (
@@ -214,7 +248,7 @@ function Overview({ client, setClient, doc, setDoc, bookings, owed }: { client: 
   );
 }
 
-function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: string; onCreate: (type: OrderType) => void }) {
+function Orders({ doc, clientId, onCreate, onDelete }: { doc: CrmDocument; clientId: string; onCreate: (type: OrderType) => void; onDelete: (order: Order) => void }) {
   return (
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
@@ -225,21 +259,19 @@ function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: strin
       {doc.orders.length === 0 ? <EmptyState title="No orders yet" body="A suit can include trousers and a vest. A shirt and a coat are their own orders." /> : (
         <div className="space-y-3">
           {doc.orders.map((order) => {
-            const agreement = agreementReadiness(order);
             return (
-            <Link key={order.id} href={`/admin/clients/${clientId}/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4 hover:border-[#BDA055]/50">
-              <div>
+            <div key={order.id} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4">
+              <Link href={`/admin/clients/${clientId}/orders/${order.id}`} className="min-w-0 flex-1 hover:text-[#BDA055]">
                 <p className="font-cinzel text-lg">{orderLabel(order)}</p>
                 <p className="text-sm text-white/45">{order.orderDate || "No order date"}{order.deliveryDate ? ` · deliver ${order.deliveryDate}` : ""}</p>
-                <p className={`mt-1 text-xs ${agreement.ready ? "text-[#BDA055]" : "text-white/40"}`}>
-                  {agreement.ready ? "Agreement ready" : !agreement.measurementsFilled ? "Agreement: measurements still missing" : order.status === "cancelled" ? "Agreement not operated" : "Agreement waits until the order is Ordered"}
-                </p>
-              </div>
+                <p className="mt-1 text-xs text-[#BDA055]">Agreement available</p>
+              </Link>
               <div className="flex items-center gap-3">
                 <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
                 <StatusChip status={order.status} />
+                <DeleteButton onClick={() => onDelete(order)}>Delete</DeleteButton>
               </div>
-            </Link>
+            </div>
             );
           })}
         </div>
@@ -326,7 +358,7 @@ function Photos({ photos, onUpload }: { photos: Photo[]; onUpload: (file: File, 
   );
 }
 
-function Bookings({ clientId, bookings, orders, onChange }: { clientId: string; bookings: Booking[]; orders: { id: string; orderNo: string; type: OrderType }[]; onChange: () => void }) {
+function Bookings({ clientId, bookings, orders, onChange, onDelete }: { clientId: string; bookings: Booking[]; orders: { id: string; orderNo: string; type: OrderType }[]; onChange: () => void; onDelete: (booking: Booking) => void }) {
   const link = async (bookingId: string, unlink = false) => {
     await adminFetch(`/api/admin/crm/clients/${clientId}/bookings`, {
       method: "POST",
@@ -344,9 +376,10 @@ function Bookings({ clientId, bookings, orders, onChange }: { clientId: string; 
             <p className="font-cinzel">{booking.service}</p>
             <p className="text-sm text-white/50">{booking.bookingDate} · {booking.bookingTime} · {booking.status}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Link href="/admin/bookings" className="border border-white/15 px-3 py-2 text-[11px] tracking-[0.14em] uppercase">Open bookings</Link>
             <GhostButton onClick={() => link(booking.id, booking.linked)}>{booking.linked ? "Unlink" : "Link"}</GhostButton>
+            <DeleteButton onClick={() => onDelete(booking)}>Delete</DeleteButton>
           </div>
         </div>
       ))}

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { listBookings, updateBookingStatus, getBooking } from "@/lib/bookings-store";
+import { listBookings, updateBookingStatus, getBooking, deleteBooking } from "@/lib/bookings-store";
+import { fixtureEnabled } from "@/lib/crm/repository";
 import {
   sendBookingConfirmed,
   sendBookingCancelled,
@@ -10,6 +11,10 @@ import {
 export async function GET(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response!;
+
+  if (fixtureEnabled()) {
+    return NextResponse.json({ bookings: [fixtureBooking()] });
+  }
 
   const result = await listBookings();
 
@@ -68,4 +73,44 @@ export async function PATCH(req: NextRequest) {
   }
 
   return NextResponse.json({ success: true, emailed, emailError });
+}
+
+/** Removes one booking. Does not email the customer. Admin only. */
+export async function DELETE(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response!;
+
+  const id = req.nextUrl.searchParams.get("id")?.trim() ?? "";
+  if (!id) return NextResponse.json({ error: "Missing booking" }, { status: 400 });
+
+  // Local fixture checks must not delete a real booking.
+  if (fixtureEnabled()) {
+    return NextResponse.json({ success: true });
+  }
+
+  const existing = await getBooking(id).catch(() => null);
+  if (!existing) return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+
+  const result = await deleteBooking(id);
+  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 500 });
+  return NextResponse.json({ success: true });
+}
+
+function fixtureBooking() {
+  return {
+    id: "example-booking",
+    created_at: new Date().toISOString(),
+    reference: "EX-BOOK",
+    service: "EXAMPLE home consultation",
+    booking_date: new Date().toISOString().slice(0, 10),
+    booking_time: "14:00",
+    first_name: "James",
+    last_name: "Hart",
+    email: "example.james.hart@example.com",
+    phone: "07700900123",
+    details: {},
+    calendar_choice: null,
+    status: "confirmed" as const,
+    shopify_draft_order_id: null,
+  };
 }

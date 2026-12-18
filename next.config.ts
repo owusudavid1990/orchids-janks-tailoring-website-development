@@ -10,8 +10,23 @@ const withPWA = withPWAInit({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
+  // Admin reads, including the mailbox, must not be replaced by a cached
+  // response. The default API rule gives up after 10 seconds and serves the
+  // previous payload, which is what jumped the Mail tab back to earlier emails.
+  extendDefaultRuntimeCaching: true,
   workboxOptions: {
     disableDevLogs: true,
+    runtimeCaching: [
+      {
+        urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
+          sameOrigin && url.pathname.startsWith("/api/admin"),
+        handler: "NetworkOnly",
+        method: "GET",
+        options: {
+          cacheName: "admin-api",
+        },
+      },
+    ],
   },
 });
 

@@ -22,7 +22,6 @@ export default function OrderPage() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await adminFetch(`/api/admin/crm/clients/${clientId}`);
       const json = await res.json().catch(() => ({}));
@@ -79,9 +78,11 @@ export default function OrderPage() {
     <main className="min-h-screen bg-[#070707] text-white">
       <Navigation />
       <section className="mx-auto max-w-6xl px-4 pb-28 pt-28 sm:px-6 lg:px-10">
-        {loading ? <p className="text-sm text-white/40">Opening the order…</p> : order ? (
+        {!order ? (
+          <p className={loading ? "text-sm text-white/40" : "text-sm text-amber-100"}>{loading ? "Opening the order…" : message || "Order not found."}</p>
+        ) : (
           <OrderEditor clientId={clientId} clientName={name} order={order} photos={photos} saving={saving} message={message} onChange={setOrder} onSave={save} onUpload={upload} />
-        ) : <p className="text-sm text-amber-100">{message || "Order not found."}</p>}
+        )}
       </section>
     </main>
   );

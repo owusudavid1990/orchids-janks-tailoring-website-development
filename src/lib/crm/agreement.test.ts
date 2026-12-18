@@ -34,13 +34,14 @@ function fillBodies(order: ReturnType<typeof suit>, groups: string[]) {
 }
 
 describe("service agreement readiness", () => {
-  it("stays closed while body measurements are missing", () => {
+  it("stays available while body measurements are missing", () => {
     const order = withStatus(suit(), "in_production");
     fillBodies(order, ["jacket"]);
     const readiness = agreementReadiness(order);
-    assert.equal(readiness.ready, false);
+    assert.equal(readiness.ready, true);
     assert.equal(readiness.measurementsFilled, false);
-    assert.match(readiness.reason, /Measurements are still missing/);
+    assert.match(readiness.reason, /any point/);
+    assert.equal(readiness.reason.includes("not ready"), false);
     assert.deepEqual(readiness.missing, [{ group: "Trousers", part: "Waist" }]);
   });
 
@@ -55,21 +56,25 @@ describe("service agreement readiness", () => {
     order.header.vestQty = "1";
     fillBodies(order, ["jacket", "trousers"]);
     const readiness = agreementReadiness(order);
-    assert.equal(readiness.ready, false);
+    assert.equal(readiness.ready, true);
     assert.deepEqual(readiness.missing, [{ group: "Vest", part: "Chest" }]);
   });
 
-  it("waits until the order is sent to the workroom", () => {
+  it("can be viewed at any point, including draft, before Ordered, and cancelled", () => {
+    const draft = suit();
+    assert.equal(draft.status, "draft");
+    assert.equal(agreementReadiness(draft).measurementsFilled, false);
+    assert.equal(agreementReadiness(draft).ready, true);
     const order = suit();
     fillBodies(order, ["jacket", "trousers"]);
     const measured = withStatus(order, "measured");
     const readiness = agreementReadiness(measured);
     assert.equal(readiness.measurementsFilled, true);
     assert.equal(readiness.productionAboutToBegin, false);
-    assert.equal(readiness.ready, false);
-    assert.match(readiness.reason, /set to Ordered/);
+    assert.equal(readiness.ready, true);
     assert.equal(agreementReadiness(withStatus(measured, "ordered")).ready, true);
-    assert.equal(agreementReadiness(withStatus(measured, "cancelled")).ready, false);
+    assert.equal(agreementReadiness(withStatus(measured, "cancelled")).ready, true);
+    assert.equal(agreementReadiness(withStatus(measured, "consultation")).ready, true);
   });
 
   it("shows the client and order details that belong on the agreement", () => {
@@ -118,7 +123,7 @@ describe("approved agreement files", () => {
     assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
   });
 
-  it("serves the files only after the admin check and the order is ready", () => {
+  it("serves the files only after the admin check, for an order at any point", () => {
     const source = fs.readFileSync(
       path.join(root, "src/app/api/admin/crm/clients/[id]/orders/[orderId]/agreement/route.ts"),
       "utf8"
@@ -130,5 +135,14 @@ describe("approved agreement files", () => {
     assert.equal(source.includes("src/data/admin-documents"), true);
     const config = fs.readFileSync(path.join(root, "next.config.ts"), "utf8");
     assert.equal(config.includes('"/api/admin/crm/clients/[id]/orders/[orderId]/agreement"'), true);
+    const page = fs.readFileSync(
+      path.join(root, "src/app/admin/clients/[id]/orders/[orderId]/agreement/page.tsx"),
+      "utf8",
+    );
+    assert.equal(page.includes("!readiness.ready"), false);
+    assert.equal(page.includes("stay closed"), false);
+    assert.equal(page.includes("View PDF"), true);
+    assert.equal(page.includes("Download PDF"), true);
+    assert.equal(page.includes("Download Word"), true);
   });
 });
