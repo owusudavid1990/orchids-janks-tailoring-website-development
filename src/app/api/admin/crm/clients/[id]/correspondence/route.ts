@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { clientMailMissing, sendClientEmail } from "@/lib/crm/mail";
+import { readClientMailbox } from "@/lib/crm/inbox";
+import { sendClientEmail } from "@/lib/crm/mail";
 import { correspondenceThread, newId, prepareClientEmail } from "@/lib/crm/logic";
 import { loadClientBundle, recordClientLetter } from "@/lib/crm/repository";
 
 interface Params { params: Promise<{ id: string }> }
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 /** Emails sent to this client, plus booking enquiries already stored for them. */
 export async function GET(req: NextRequest, { params }: Params) {
@@ -15,12 +17,11 @@ export async function GET(req: NextRequest, { params }: Params) {
   const { id } = await params;
   const bundle = await loadClientBundle(id);
   if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
-  const missing = clientMailMissing();
+  const inbox = await readClientMailbox(bundle.client.email);
   return NextResponse.json({
     email: bundle.client.email,
-    mailConfigured: missing.length === 0,
-    missing,
-    items: correspondenceThread(bundle.doc, bundle.bookings),
+    inbox: { state: inbox.state, note: inbox.note ?? null },
+    items: correspondenceThread(bundle.doc, bundle.bookings, inbox.messages, bundle.client.email),
   });
 }
 
@@ -49,8 +50,7 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!sent.sent) {
     return NextResponse.json({
       sent: false,
-      error: `This email was not sent. Mail needs ${sent.missing.join(" and ")} set in the hosting environment. Nothing was delivered to the client.`,
-      missing: sent.missing,
+      error: "This email was not sent. Nothing was delivered to the client.",
     }, { status: 503 });
   }
 

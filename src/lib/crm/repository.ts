@@ -21,6 +21,7 @@ import {
   bookingsForClient,
   buildReminders,
   documentFromProfile,
+  emailKey,
   encodePhotoMeta,
   londonToday,
   mergeCorrespondence,
@@ -332,6 +333,36 @@ export async function recordClientLetter(clientId: string, letter: ClientLetter,
   bundle.doc.correspondence = [...(bundle.doc.correspondence ?? []), letter];
   await persist(clientId, bundle.doc, email, "Email to client");
   return bundle.doc.correspondence;
+}
+
+/** Save a contact-form message on the client who already has this email. No client is created. */
+export async function recordContactForMatchingClient(input: { email: string; subject: string; body: string; from: string }): Promise<boolean> {
+  const want = emailKey(input.email);
+  if (!want) return false;
+  let clientId: string | null = null;
+  if (fixtureEnabled()) {
+    ensureFixture();
+    for (const [id, row] of fixture) {
+      if (emailKey(row.client.email) === want) { clientId = id; break; }
+    }
+  } else {
+    const { data, error } = await supabaseAdmin.from("crm_clients").select("id,email").ilike("email", want).eq("archived", false).limit(5);
+    if (error) throw new Error(error.message);
+    clientId = (data ?? []).find((row) => emailKey(row.email) === want)?.id ?? null;
+  }
+  if (!clientId) return false;
+  await recordClientLetter(clientId, {
+    id: `contact-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    at: new Date().toISOString(),
+    to: "JANKS Tailoring",
+    from: input.from,
+    subject: input.subject,
+    body: input.body,
+    orderId: null,
+    direction: "in",
+    source: "contact",
+  }, "contact-form");
+  return true;
 }
 
 export async function createClientRecord(input: {

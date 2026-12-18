@@ -4,10 +4,12 @@ import {
   correspondenceThread,
   documentFromProfile,
   emptyDocument,
+  mailboxMatchesClient,
   mergeCorrespondence,
   prepareClientEmail,
   type BookingMatchInput,
   type CrmDocument,
+  type MailboxNote,
 } from "./logic.ts";
 
 function docWith(letters: CrmDocument["correspondence"]): CrmDocument {
@@ -56,6 +58,58 @@ describe("client correspondence", () => {
     });
     assert.equal(doc.correspondence[0].subject, "Cloth");
     assert.equal(documentFromProfile({ crmVersion: 2 }).doc.correspondence.length, 0);
+  });
+
+  it("keeps mailbox mail only when it is to or from this client", () => {
+    const own: MailboxNote = {
+      id: "mailbox:<own@mail>",
+      at: "2026-12-10T09:00:00.000Z",
+      from: "James Hart <james@example.com>",
+      to: ["jankstailoring@gmail.com"],
+      cc: [],
+      subject: "Cloth",
+      body: "Can we use navy?",
+    };
+    const sent: MailboxNote = {
+      id: "mailbox:<sent@mail>",
+      at: "2026-12-11T09:00:00.000Z",
+      from: "jankstailoring@gmail.com",
+      to: ["james@example.com"],
+      cc: ["someoneelse@example.com"],
+      subject: "Re: Cloth",
+      body: "Navy is available.",
+    };
+    const other: MailboxNote = {
+      id: "mailbox:<other@mail>",
+      at: "2026-12-12T09:00:00.000Z",
+      from: "other@example.com",
+      to: ["jankstailoring@gmail.com"],
+      cc: [],
+      subject: "Another client",
+      body: "This must not appear.",
+    };
+    assert.equal(mailboxMatchesClient(other, "james@example.com"), false);
+    assert.equal(mailboxMatchesClient(own, "james@example.com"), true);
+    const items = correspondenceThread(emptyDocument(), [], [own, sent, other], "james@example.com");
+    assert.deepEqual(items.map((item) => item.subject), ["Re: Cloth", "Cloth"]);
+    assert.equal(items.find((item) => item.subject === "Cloth")?.direction, "in");
+    assert.equal(items.find((item) => item.subject === "Re: Cloth")?.direction, "out");
+    assert.equal(items.find((item) => item.subject === "Re: Cloth")?.to, "james@example.com");
+    assert.equal(items.some((item) => item.body.includes("must not appear")), false);
+    assert.equal(items.some((item) => item.from.includes("someoneelse") || item.to.includes("someoneelse")), false);
+  });
+
+  it("does not show mailbox mail when the client has no address", () => {
+    const note: MailboxNote = {
+      id: "mailbox:1",
+      at: "2026-12-10T09:00:00.000Z",
+      from: "james@example.com",
+      to: ["jankstailoring@gmail.com"],
+      cc: [],
+      subject: "Hello",
+      body: "There",
+    };
+    assert.equal(correspondenceThread(emptyDocument(), [], [note]).length, 0);
   });
 
   it("addresses only the open client's email, and only after review", () => {

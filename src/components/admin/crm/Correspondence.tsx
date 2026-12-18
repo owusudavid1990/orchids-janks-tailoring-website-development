@@ -8,8 +8,7 @@ import type { CorrespondenceItem } from "@/lib/crm/logic";
 
 interface Thread {
   email: string | null;
-  mailConfigured: boolean;
-  missing: string[];
+  inboxNote: string | null;
   items: CorrespondenceItem[];
 }
 
@@ -36,8 +35,7 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
       }
       setThread({
         email: json.email ?? null,
-        mailConfigured: Boolean(json.mailConfigured),
-        missing: json.missing ?? [],
+        inboxNote: json.inbox?.note ?? null,
         items: json.items ?? [],
       });
       setNotice("");
@@ -87,21 +85,18 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
         <p className="text-[10px] tracking-[0.18em] uppercase text-[#BDA055]">This client only</p>
         <h2 className="mt-1 font-cinzel text-2xl">Emails and messages</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/50">
-          Booking enquiries stored for this client are listed here, with any email you send from this page.
-          Messages from the public contact form are delivered to the atelier inbox and are not stored on the client.
+          Only this client’s address is shown: booking enquiries, contact-form messages saved on their record, and emails in the JANKS mailbox to or from them.
         </p>
       </div>
 
-      {thread && !thread.mailConfigured ? (
-        <p className="border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
-          Mail is not configured, so a send from here cannot be delivered yet. {thread.missing.join(" and ") || "SMTP_USER and SMTP_PASS"} need to be set in the hosting environment.
-        </p>
+      {thread?.inboxNote ? (
+        <p className="border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70">{thread.inboxNote}</p>
       ) : null}
       {notice ? <p className="text-sm text-[#BDA055]">{notice}</p> : null}
 
       {loading ? <p className="text-sm text-white/40">Opening messages…</p> : null}
       {!loading && thread && thread.items.length === 0 ? (
-        <p className="border border-dashed border-[#BDA055]/30 px-4 py-8 text-sm text-white/50">No emails or booking messages are stored for this client yet.</p>
+        <p className="border border-dashed border-[#BDA055]/30 px-4 py-8 text-sm text-white/50">No emails or messages with this client are listed yet.</p>
       ) : null}
       {thread && thread.items.length > 0 ? (
         <ol className="space-y-3">
@@ -109,7 +104,7 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
             <li key={item.id} className="border border-white/10 bg-white/[0.03] p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="border border-[#BDA055]/40 px-2 py-0.5 text-[10px] tracking-[0.14em] uppercase text-[#BDA055]">
-                  {item.kind === "booking" ? "Booking" : "Sent"}
+                  {itemLabel(item)}
                 </span>
                 <span className="text-xs text-white/40">{formatWhen(item.at)}</span>
               </div>
@@ -170,6 +165,12 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
       </form>
     </div>
   );
+}
+
+function itemLabel(item: CorrespondenceItem): string {
+  if (item.source === "booking") return "Booking";
+  if (item.source === "contact") return "Contact form";
+  return item.direction === "in" ? "Received" : "Sent";
 }
 
 function formatWhen(value: string): string {

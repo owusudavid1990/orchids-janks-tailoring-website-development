@@ -129,7 +129,7 @@ export interface CrmDocument {
   legacyProfile?: unknown;
 }
 
-/** An email the admin sent to this client from the order or profile page. */
+/** A message kept on the client record: an email sent from the admin, or a contact-form message. */
 export interface ClientLetter {
   id: string;
   at: string;
@@ -137,6 +137,9 @@ export interface ClientLetter {
   subject: string;
   body: string;
   orderId: string | null;
+  direction?: "in" | "out";
+  from?: string;
+  source?: "admin" | "contact";
 }
 
 export interface PhotoMeta {
@@ -845,7 +848,17 @@ function clientLetters(value: unknown): ClientLetter[] {
     if (!item || typeof item !== "object") return false;
     const letter = item as Partial<ClientLetter>;
     return typeof letter.id === "string" && typeof letter.at === "string" && typeof letter.to === "string" && typeof letter.subject === "string" && typeof letter.body === "string";
-  }).map((letter) => ({ ...letter, orderId: letter.orderId ?? null }));
+  }).map((letter) => ({
+    id: letter.id,
+    at: letter.at,
+    to: letter.to,
+    subject: letter.subject,
+    body: letter.body,
+    orderId: letter.orderId ?? null,
+    direction: letter.direction === "in" ? "in" as const : "out" as const,
+    from: typeof letter.from === "string" ? letter.from : undefined,
+    source: letter.source === "contact" ? "contact" as const : "admin" as const,
+  }));
 }
 
 /** Keep letters saved on the server when an older copy of the client record is saved. */
@@ -863,6 +876,7 @@ export function mergeCorrespondence(incoming: CrmDocument, stored: CrmDocument):
 export interface CorrespondenceItem {
   id: string;
   kind: "booking" | "email";
+  source: "booking" | "mailbox" | "contact" | "admin";
   direction: "in" | "out";
   at: string;
   from: string;
@@ -870,6 +884,30 @@ export interface CorrespondenceItem {
   subject: string;
   body: string;
   orderId: string | null;
+}
+
+/** One message read from the JANKS mailbox. It is shown only if it involves the open client. */
+export interface MailboxNote {
+  id: string;
+  at: string;
+  from: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  body: string;
+}
+
+export function extractAddress(value: string): string {
+  const match = value.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
+  return match ? match[0].toLowerCase() : "";
+}
+
+/** True only when the open client's address is a sender or recipient. */
+export function mailboxMatchesClient(note: Pick<MailboxNote, "from" | "to" | "cc">, clientEmail: string): boolean {
+  const want = emailKey(clientEmail);
+  if (!want.includes("@")) return false;
+  const addresses = [note.from, ...note.to, ...note.cc].map(extractAddress);
+  return addresses.some((address) => address === want);
 }
 
 function bookingMessage(booking: BookingMatchInput): string {
@@ -881,11 +919,43 @@ function bookingMessage(booking: BookingMatchInput): string {
   return lines.join("\n") || "No message text was stored with this booking.";
 }
 
-/** Booking enquiries already stored for this client, plus emails sent from the admin. */
-export function correspondenceThread(doc: CrmDocument, bookings: BookingMatchInput[]): CorrespondenceItem[] {
+function mailKey(subject: string, body: string): string {
+  return `${subject.trim().toLowerCase()}|${body.trim().slice(0, 160)}`;
+}
+
+/**
+ * Booking enquiries, messages saved on the client, and mailbox mail that
+ * actually involves this client's address. Mail for anyone else is dropped.
+ */
+export function correspondenceThread(
+  doc: CrmDocument,
+  bookings: BookingMatchInput[],
+  mailbox: MailboxNote[] = [],
+  clientEmail?: string | null,
+): CorrespondenceItem[] {
+  const matched = clientEmail ? mailbox.filter((note) => mailboxMatchesClient(note, clientEmail)) : [];
+  const want = emailKey(clientEmail);
+  const mailboxItems: CorrespondenceItem[] = matched.map((note) => {
+    const from = extractAddress(note.from);
+    const direction = from && from === want ? "in" as const : "out" as const;
+    return {
+      id: note.id,
+      kind: "email",
+      source: "mailbox",
+      direction,
+      at: note.at,
+      from: from || "JANKS Tailoring",
+      to: direction === "in" ? "JANKS Tailoring" : (clientEmail ?? "").trim(),
+      subject: note.subject.trim() || "(no subject)",
+      body: note.body.trim() || "(no message text)",
+      orderId: null,
+    };
+  });
+  const seen = new Set(mailboxItems.map((item) => mailKey(item.subject, item.body)));
   const items: CorrespondenceItem[] = bookings.map((booking) => ({
     id: `booking:${booking.id}`,
     kind: "booking",
+    source: "booking",
     direction: "in",
     at: booking.createdAt || `${booking.bookingDate || "1970-01-01"}T${booking.bookingTime || "00:00"}`,
     from: booking.email,
@@ -895,19 +965,24 @@ export function correspondenceThread(doc: CrmDocument, bookings: BookingMatchInp
     orderId: null,
   }));
   for (const letter of doc.correspondence ?? []) {
+    const direction = letter.direction === "in" ? "in" as const : "out" as const;
+    const subject = letter.subject;
+    const body = letter.body;
+    if (seen.has(mailKey(subject, body))) continue;
     items.push({
       id: letter.id,
       kind: "email",
-      direction: "out",
+      source: letter.source === "contact" ? "contact" : "admin",
+      direction,
       at: letter.at,
-      from: "JANKS Tailoring",
-      to: letter.to,
-      subject: letter.subject,
-      body: letter.body,
+      from: letter.from || (direction === "in" ? letter.to : "JANKS Tailoring"),
+      to: direction === "in" ? "JANKS Tailoring" : letter.to,
+      subject,
+      body,
       orderId: letter.orderId,
     });
   }
-  return items.sort((a, b) => b.at.localeCompare(a.at));
+  return [...items, ...mailboxItems].sort((a, b) => b.at.localeCompare(a.at));
 }
 
 /**
