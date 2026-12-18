@@ -1,9 +1,23 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { AGREEMENT_FILES, agreementDetails, agreementReadiness, createOrder, withStatus } from "./logic.ts";
+import { fillAgreementDocx, fillAgreementPdf, agreementValueCells } from "./agreement-document.ts";
+import {
+  AGREEMENT_FILES,
+  agreementDetails,
+  agreementReadiness,
+  agreementSource,
+  createOrder,
+  duplicateOrder,
+  parseAgreementForm,
+  resolveAgreementForm,
+  withStatus,
+  type AgreementForm,
+} from "./logic.ts";
 
 const root = path.join(import.meta.dirname, "../../..");
 
@@ -100,6 +114,46 @@ describe("service agreement readiness", () => {
     assert.equal(lines["Delivery address"], "Example address, London");
     assert.equal(lines["Service"], "Not recorded on this order");
   });
+
+  it("prefills the party lines from the client and the order, and keeps a saved edit separate", () => {
+    const order = withStatus(suit(), "ordered");
+    order.orderDate = "2026-12-06";
+    order.timeline.push({ id: "consult", status: "consultation", at: "2026-11-01", note: "" });
+    const party = { name: "James Hart", phone: "07700 900123", email: "james@example.com", address: "London" };
+    const source = agreementSource(order, party, new Date("2026-07-01T23:30:00Z"));
+    assert.equal(source.reference, "S-100");
+    assert.equal(source.date, "2026-12-06");
+    assert.equal(source.customerName, "James Hart");
+    assert.equal(source.phone, "07700 900123");
+    assert.equal(source.email, "james@example.com");
+    assert.equal(source.consultationDate, "2026-11-01");
+
+    order.orderDate = "";
+    order.timeline = order.timeline.filter((event) => event.status !== "consultation");
+    const open = agreementSource(order, { ...party, phone: "  ", email: "" }, new Date("2026-07-01T23:30:00Z"));
+    assert.equal(open.date, "2026-07-02");
+    assert.equal(open.phone, "");
+    assert.equal(open.email, "");
+    assert.equal(open.consultationDate, "");
+
+    const edited: AgreementForm = {
+      reference: "REF-EDITED",
+      date: "1 May 2026",
+      customerName: "Edited Client",
+      phone: "",
+      email: "edited@example.com",
+      consultationDate: "2 May 2026",
+    };
+    order.agreement = edited;
+    order.orderNo = "S-100";
+    const resolved = resolveAgreementForm(order, party, new Date("2026-12-18T12:00:00Z"));
+    assert.deepEqual(resolved, edited);
+    assert.equal(order.orderNo, "S-100");
+    assert.equal(parseAgreementForm({ ...edited, reference: "x".repeat(161) }), null);
+    const copy = duplicateOrder(order, new Date("2026-12-18T12:00:00Z"));
+    assert.equal(copy.agreement, undefined);
+    assert.equal(copy.orderNo, "S-100-copy");
+  });
 });
 
 describe("approved agreement files", () => {
@@ -144,5 +198,88 @@ describe("approved agreement files", () => {
     assert.equal(page.includes("View PDF"), true);
     assert.equal(page.includes("Download PDF"), true);
     assert.equal(page.includes("Download Word"), true);
+    const putAt = source.indexOf("export async function PUT");
+    assert.ok(putAt > readAt);
+    assert.ok(source.indexOf("requireAdmin", putAt) > putAt);
+    assert.ok(source.indexOf("saveOrderAgreement", putAt) > source.indexOf("requireAdmin", putAt));
+    const repo = fs.readFileSync(path.join(root, "src/lib/crm/repository.ts"), "utf8");
+    const saveAt = repo.indexOf("export async function saveOrderAgreement");
+    const nextFn = repo.indexOf("export async function", saveAt + 10);
+    const saveFn = repo.slice(saveAt, nextFn);
+    assert.equal(saveFn.includes("order.agreement"), true);
+    assert.equal(saveFn.includes("updateClient"), false);
+    assert.equal(saveFn.includes("first_name"), false);
+    assert.equal(saveFn.includes("order.orderNo ="), false);
+  });
+
+  it("writes the party lines into the Word file and the PDF, and leaves empty lines blank", async () => {
+    const form: AgreementForm = {
+      reference: "EX-S-1001",
+      date: "2026-12-18",
+      customerName: "James Hart",
+      phone: "07700 900123",
+      email: "example.james.hart@example.com",
+      consultationDate: "2026-11-27",
+    };
+    const docxPath = path.join(root, "src/data/admin-documents", AGREEMENT_FILES.docx.filename);
+    const pdfPath = path.join(root, "src/data/admin-documents", AGREEMENT_FILES.pdf.filename);
+    const beforeDocx = crypto.createHash("sha256").update(fs.readFileSync(docxPath)).digest("hex");
+    const beforePdf = crypto.createHash("sha256").update(fs.readFileSync(pdfPath)).digest("hex");
+    const filledDocx = await fillAgreementDocx(fs.readFileSync(docxPath), form);
+    const xml = await (await import("jszip")).default.loadAsync(filledDocx).then((zip) => zip.file("word/document.xml")!.async("string"));
+    assert.deepEqual(agreementValueCells(xml, "Agreement reference"), ["EX-S-1001"]);
+    assert.equal(agreementValueCells(xml, "Date")[0], "2026-12-18");
+    assert.equal(xml.split("2026-12-18").length - 1, 1);
+    assert.deepEqual(agreementValueCells(xml, "Customer name"), ["James Hart"]);
+    assert.deepEqual(agreementValueCells(xml, "Customer phone"), ["07700 900123"]);
+    assert.deepEqual(agreementValueCells(xml, "Customer email"), ["example.james.hart@example.com"]);
+    assert.deepEqual(agreementValueCells(xml, "Consultation date"), ["2026-11-27"]);
+    assert.equal(xml.includes("Not recorded"), false);
+    assert.equal(xml.includes("JANKS TAILORING LTD"), true);
+    assert.equal(xml.includes("Kwaku Acheampong, CEO"), true);
+    assert.equal(xml.includes("A 70% deposit is required before work begins."), true);
+    const logo = await (await import("jszip")).default.loadAsync(filledDocx).then((zip) => zip.file("word/media/image1.png")!.async("nodebuffer"));
+    const originalLogo = await (await import("jszip")).default.loadAsync(fs.readFileSync(docxPath)).then((zip) => zip.file("word/media/image1.png")!.async("nodebuffer"));
+    assert.equal(Buffer.from(logo).equals(Buffer.from(originalLogo)), true);
+
+    const blankPhone = { ...form, phone: "", consultationDate: "" };
+    const blankXml = await fillAgreementDocx(fs.readFileSync(docxPath), blankPhone).then((bytes) =>
+      import("jszip").then((mod) => mod.default.loadAsync(bytes).then((zip) => zip.file("word/document.xml")!.async("string")))
+    );
+    assert.deepEqual(agreementValueCells(blankXml, "Customer phone"), [""]);
+    assert.deepEqual(agreementValueCells(blankXml, "Consultation date"), [""]);
+    assert.equal(blankXml.includes("Not recorded"), false);
+
+    const filledPdf = await fillAgreementPdf(fs.readFileSync(pdfPath), form);
+    assert.equal(filledPdf.subarray(0, 4).toString(), "%PDF");
+    assert.ok(filledPdf.length > fs.readFileSync(pdfPath).length);
+    const text = pdfPageText(filledPdf);
+    assert.match(text, /EX-S-1001/);
+    assert.match(text, /James Hart/);
+    assert.match(text, /example\.james\.hart@example\.com/);
+    assert.match(text, /2026-12-18/);
+    assert.match(text, /07700 900123/);
+    assert.match(text, /2026-11-27/);
+    assert.equal(text.includes("Not recorded"), false);
+    assert.match(text, /JANKS TAILORING LTD/);
+
+    const cleared = pdfPageText(await fillAgreementPdf(fs.readFileSync(pdfPath), blankPhone));
+    assert.equal(cleared.includes("07700 900123"), false);
+    assert.equal(cleared.includes("2026-11-27"), false);
+    assert.match(cleared, /James Hart/);
+
+    assert.equal(crypto.createHash("sha256").update(fs.readFileSync(docxPath)).digest("hex"), beforeDocx);
+    assert.equal(crypto.createHash("sha256").update(fs.readFileSync(pdfPath)).digest("hex"), beforePdf);
   });
 });
+
+function pdfPageText(bytes: Buffer): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agreement-"));
+  const file = path.join(dir, "agreement.pdf");
+  fs.writeFileSync(file, bytes);
+  try {
+    return execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
