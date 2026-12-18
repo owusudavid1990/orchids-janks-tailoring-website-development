@@ -16,15 +16,18 @@ import {
   type ClientRecord,
 } from "@/lib/crm-store";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { EXAMPLE_EMAIL, exampleDocument } from "@/lib/crm/example";
+import { EXAMPLE_EMAIL, exampleDocument, trialMailboxClient } from "@/lib/crm/example";
 import {
   bookingsForClient,
   buildReminders,
   documentFromProfile,
+  emailKey,
   encodePhotoMeta,
   londonToday,
+  mergeCorrespondence,
   parsePhotoMeta,
   type BookingMatchInput,
+  type ClientLetter,
   type CrmDocument,
   type Order,
   type PhotoMeta,
@@ -97,6 +100,24 @@ function ensureFixture() {
     doc: seeded.doc,
     photos: [],
   });
+  const trial = trialMailboxClient();
+  fixture.set(trial.id, {
+    client: {
+      id: trial.id,
+      created_at: now,
+      updated_at: now,
+      first_name: trial.client.first_name,
+      last_name: trial.client.last_name,
+      email: trial.client.email,
+      phone: trial.client.phone || null,
+      height_cm: trial.client.height_cm,
+      weight_kg: trial.client.weight_kg,
+      notes: trial.client.notes,
+      archived: false,
+    },
+    doc: trial.doc,
+    photos: [],
+  });
 }
 
 function toBookingInput(row: BookingRow): BookingMatchInput {
@@ -110,6 +131,9 @@ function toBookingInput(row: BookingRow): BookingMatchInput {
     firstName: row.first_name,
     lastName: row.last_name,
     status: row.status,
+    reference: row.reference,
+    createdAt: row.created_at,
+    details: row.details ?? {},
   };
 }
 
@@ -126,6 +150,8 @@ async function safeBookings(): Promise<BookingMatchInput[]> {
       firstName: "James",
       lastName: "Hart",
       status: "confirmed",
+      reference: "EX-BOOK",
+      details: {},
     }];
   }
   const result = await listBookings();
@@ -301,7 +327,7 @@ export async function saveClientDetails(id: string, input: {
     if (input.height_cm !== undefined) row.client.height_cm = input.height_cm;
     if (input.weight_kg !== undefined) row.client.weight_kg = input.weight_kg;
     if (input.notes !== undefined) row.client.notes = input.notes;
-    row.doc = input.doc;
+    row.doc = mergeCorrespondence(input.doc, row.doc);
     return row.client;
   }
   const client = await updateClient(id, {
@@ -313,8 +339,48 @@ export async function saveClientDetails(id: string, input: {
     weight_kg: input.weight_kg ?? undefined,
     notes: input.notes,
   });
-  await persist(id, input.doc, email, "Client details");
+  const current = await loadClientBundle(id);
+  const doc = current ? mergeCorrespondence(input.doc, current.doc) : input.doc;
+  await persist(id, doc, email, "Client details");
   return client;
+}
+
+export async function recordClientLetter(clientId: string, letter: ClientLetter, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  bundle.doc.correspondence = [...(bundle.doc.correspondence ?? []), letter];
+  await persist(clientId, bundle.doc, email, "Email to client");
+  return bundle.doc.correspondence;
+}
+
+/** Save a contact-form message on the client who already has this email. No client is created. */
+export async function recordContactForMatchingClient(input: { email: string; subject: string; body: string; from: string }): Promise<boolean> {
+  const want = emailKey(input.email);
+  if (!want) return false;
+  let clientId: string | null = null;
+  if (fixtureEnabled()) {
+    ensureFixture();
+    for (const [id, row] of fixture) {
+      if (emailKey(row.client.email) === want) { clientId = id; break; }
+    }
+  } else {
+    const { data, error } = await supabaseAdmin.from("crm_clients").select("id,email").ilike("email", want).eq("archived", false).limit(5);
+    if (error) throw new Error(error.message);
+    clientId = (data ?? []).find((row) => emailKey(row.email) === want)?.id ?? null;
+  }
+  if (!clientId) return false;
+  await recordClientLetter(clientId, {
+    id: `contact-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    at: new Date().toISOString(),
+    to: "JANKS Tailoring",
+    from: input.from,
+    subject: input.subject,
+    body: input.body,
+    orderId: null,
+    direction: "in",
+    source: "contact",
+  }, "contact-form");
+  return true;
 }
 
 export async function createClientRecord(input: {

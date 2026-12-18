@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
-  { href: "/admin/bookings", label: "Bookings" },
-  { href: "/admin/clients", label: "Clients" },
+  { href: "/admin/bookings", label: "Bookings", exact: false },
+  { href: "/admin/clients", label: "Clients", exact: false },
+  { href: "/admin", label: "Agreement", exact: true },
 ];
 
 export function AdminTabs() {
@@ -13,7 +14,7 @@ export function AdminTabs() {
   return (
     <div className="flex items-center gap-1 mb-10 border-b border-white/10">
       {TABS.map((tab) => {
-        const active = pathname?.startsWith(tab.href);
+        const active = tab.exact ? pathname === tab.href : pathname?.startsWith(tab.href);
         return (
           <Link
             key={tab.href}

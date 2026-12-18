@@ -8,6 +8,7 @@ import {
   type Order,
 } from "@/lib/crm/logic";
 
+export const TRIAL_EMAIL = "nketia53@gmail.com";
 export const EXAMPLE_EMAIL = "example.james.hart@example.com";
 export const EXAMPLE_NOTE = "EXAMPLE — not a real client. Invented for the atelier CRM. Safe to delete.";
 
@@ -85,6 +86,72 @@ export function exampleDocument(now = new Date()): { client: { first_name: strin
       height_cm: 182,
       weight_kg: 78,
       notes: EXAMPLE_NOTE,
+    },
+    doc,
+  };
+}
+
+/**
+ * Local fixture only. Uses the CEO's address so the Mail tab can be reviewed
+ * without writing a production client. Measurements on the ready order are
+ * sample numbers, not a recorded fitting.
+ */
+export function trialMailboxClient(now = new Date()): { id: string; client: { first_name: string; last_name: string; email: string; phone: string; height_cm: number | null; weight_kg: number | null; notes: string }; doc: CrmDocument } {
+  const today = londonToday(now);
+  const doc = emptyDocument();
+  doc.customerCode = "TRIAL-NK";
+  doc.gender = "male";
+  doc.unitPreference = "cm";
+  doc.address = "Not recorded on this fixture";
+
+  const blocked = createOrder({
+    type: "suit",
+    unit: "cm",
+    fields: styleFields("suit"),
+    measurementGroups: measurementParts("suit"),
+    isExample: false,
+    now,
+  });
+  blocked.id = "trial-blocked";
+  blocked.orderNo = "TRIAL-BLOCKED";
+  blocked.status = "in_production";
+  blocked.deliveryDate = addDays(today, 21);
+  blocked.header.vestQty = "0";
+  blocked.header.jacketFabricCode = "TRIAL-NAVY";
+  blocked.header.liningCode = "TRIAL-CUPRO";
+  blocked.header.jacketButtons = "TRIAL-HORN";
+
+  const ready = createOrder({
+    type: "suit",
+    unit: "cm",
+    fields: styleFields("suit"),
+    measurementGroups: measurementParts("suit"),
+    isExample: false,
+    now,
+  });
+  ready.id = "trial-ready";
+  ready.orderNo = "TRIAL-READY";
+  ready.status = "ordered";
+  ready.deliveryDate = addDays(today, 40);
+  ready.header.vestQty = "0";
+  ready.header.jacketFabricCode = "TRIAL-NAVY";
+  ready.header.liningCode = "TRIAL-CUPRO";
+  ready.header.jacketButtons = "TRIAL-HORN";
+  for (const group of ["jacket", "trousers"]) {
+    for (const point of ready.measurements[group]?.points ?? []) point.body = 40;
+  }
+
+  doc.orders = [ready, blocked];
+  return {
+    id: "trial-nketia",
+    client: {
+      first_name: "Kwaku",
+      last_name: "Acheampong",
+      email: TRIAL_EMAIL,
+      phone: "",
+      height_cm: null,
+      weight_kg: null,
+      notes: "Local fixture trial for the Mail tab. Not a production record.",
     },
     doc,
   };

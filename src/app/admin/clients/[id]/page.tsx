@@ -4,12 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
+import { Correspondence } from "@/components/admin/crm/Correspondence";
 import { Avatar, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { resizeImageFile } from "@/lib/resize-image";
 import { bodyFields, catalogueImageUrl, illustrationNote, measurementIllustration } from "@/lib/crm/catalogue";
 import { Lightbox, OptionCards } from "@/components/admin/crm/pieces";
 import {
+  agreementReadiness,
   bellyWarning,
   formatMoney,
   orderBalance,
@@ -30,7 +32,7 @@ interface Booking {
   reference?: string;
 }
 
-const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings"] as const;
+const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings", "Mail"] as const;
 
 export default function ClientProfilePage() {
   const params = useParams();
@@ -163,8 +165,9 @@ export default function ClientProfilePage() {
           {tab === "Measure" ? <Measure doc={doc} setDoc={setDoc} /> : null}
           {tab === "Photos" ? <Photos photos={photos} onUpload={upload} /> : null}
           {tab === "Bookings" ? <Bookings clientId={clientId} bookings={bookings} orders={doc.orders} onChange={load} /> : null}
+          {tab === "Mail" ? <Correspondence clientId={clientId} /> : null}
         </div>
-        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" ? (
+        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" && tab !== "Mail" ? (
           <GoldButton className="mt-6" disabled={saving} onClick={save}>{saving ? "Saving…" : "Save client"}</GoldButton>
         ) : null}
       </section>
@@ -221,18 +224,24 @@ function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: strin
       </div>
       {doc.orders.length === 0 ? <EmptyState title="No orders yet" body="A suit can include trousers and a vest. A shirt and a coat are their own orders." /> : (
         <div className="space-y-3">
-          {doc.orders.map((order) => (
+          {doc.orders.map((order) => {
+            const agreement = agreementReadiness(order);
+            return (
             <Link key={order.id} href={`/admin/clients/${clientId}/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4 hover:border-[#BDA055]/50">
               <div>
                 <p className="font-cinzel text-lg">{orderLabel(order)}</p>
                 <p className="text-sm text-white/45">{order.orderDate || "No order date"}{order.deliveryDate ? ` · deliver ${order.deliveryDate}` : ""}</p>
+                <p className={`mt-1 text-xs ${agreement.ready ? "text-[#BDA055]" : "text-white/40"}`}>
+                  {agreement.ready ? "Agreement ready" : !agreement.measurementsFilled ? "Agreement: measurements still missing" : order.status === "cancelled" ? "Agreement not operated" : "Agreement waits until the order is Ordered"}
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
                 <StatusChip status={order.status} />
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

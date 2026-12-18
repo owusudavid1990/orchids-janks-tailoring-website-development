@@ -125,7 +125,21 @@ export interface CrmDocument {
   orders: Order[];
   bookingLinks: BookingLink[];
   reminderAcks: string[];
+  correspondence: ClientLetter[];
   legacyProfile?: unknown;
+}
+
+/** A message kept on the client record: an email sent from the admin, or a contact-form message. */
+export interface ClientLetter {
+  id: string;
+  at: string;
+  to: string;
+  subject: string;
+  body: string;
+  orderId: string | null;
+  direction?: "in" | "out";
+  from?: string;
+  source?: "admin" | "contact";
 }
 
 export interface PhotoMeta {
@@ -229,6 +243,7 @@ export function emptyDocument(): CrmDocument {
     orders: [],
     bookingLinks: [],
     reminderAcks: [],
+    correspondence: [],
   };
 }
 
@@ -248,6 +263,7 @@ export function documentFromProfile(data: unknown): { doc: CrmDocument; legacy: 
         orders: Array.isArray(doc.orders) ? doc.orders : [],
         bookingLinks: Array.isArray(doc.bookingLinks) ? doc.bookingLinks : [],
         reminderAcks: Array.isArray(doc.reminderAcks) ? doc.reminderAcks : [],
+        correspondence: clientLetters(doc.correspondence),
         bodyShape: doc.bodyShape ?? {},
         measurements: doc.measurements ?? {},
       },
@@ -457,6 +473,9 @@ export interface BookingMatchInput {
   firstName: string;
   lastName: string | null;
   status: string;
+  reference?: string;
+  createdAt?: string;
+  details?: Record<string, string>;
 }
 
 export function bookingsForClient(
@@ -620,4 +639,464 @@ export function clientInitials(first: string, last?: string | null): string {
   const a = first.trim().charAt(0);
   const b = (last ?? "").trim().charAt(0);
   return (a + b).toUpperCase() || "•";
+}
+
+/**
+ * When the admin may operate the final service agreement for one order.
+ *
+ * The Measure tab is filled when every body measurement for the garments on
+ * that order has a number. A suit with no vest does not need vest figures.
+ * Production is about to begin once the order is Ordered (sent to the
+ * workroom) or already further along. Cancelled orders stay closed.
+ *
+ * The PDF and Word file are the approved agreement. These lines only show
+ * the client and order details that belong in its blank fields.
+ */
+
+export const AGREEMENT_FILES = {
+  pdf: {
+    filename: "JANKS_Service_Agreement_logo.pdf",
+    contentType: "application/pdf",
+  },
+  docx: {
+    filename: "JANKS_Service_Agreement_logo.docx",
+    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+} as const;
+
+export type AgreementFileKind = keyof typeof AGREEMENT_FILES;
+
+/** Ordered is the workroom handoff. Later statuses keep the agreement available. */
+const AGREEMENT_PRODUCTION_STATUSES: OrderStatus[] = [
+  "ordered",
+  "in_production",
+  "fitting_1",
+  "fitting_2",
+  "ready",
+  "delivered",
+];
+
+const AGREEMENT_GROUP_LABEL: Record<string, string> = {
+  jacket: "Jacket",
+  trousers: "Trousers",
+  vest: "Vest",
+  shirt: "Shirt",
+  coat: "Coat",
+};
+
+export interface MissingMeasurement {
+  group: string;
+  part: string;
+}
+
+export interface AgreementReadiness {
+  ready: boolean;
+  measurementsFilled: boolean;
+  productionAboutToBegin: boolean;
+  missing: MissingMeasurement[];
+  reason: string;
+}
+
+export interface AgreementParty {
+  name: string;
+  phone: string | null;
+  email: string | null;
+  address: string;
+}
+
+export interface AgreementDetail {
+  label: string;
+  value: string;
+}
+
+export function agreementFileUrl(clientId: string, orderId: string, file: AgreementFileKind, download = false): string {
+  const params = new URLSearchParams({ file });
+  if (download) params.set("download", "1");
+  return `/api/admin/crm/clients/${encodeURIComponent(clientId)}/orders/${encodeURIComponent(orderId)}/agreement?${params}`;
+}
+
+export function measurementGroupsForAgreement(order: Order): string[] {
+  if (order.type === "shirt") return ["shirt"];
+  if (order.type === "coat") return ["coat"];
+  const qty = Number(order.header.vestQty);
+  const groups = ["jacket", "trousers"];
+  if (Number.isFinite(qty) && qty > 0) groups.push("vest");
+  return groups;
+}
+
+export function missingMeasurements(order: Order): MissingMeasurement[] {
+  const missing: MissingMeasurement[] = [];
+  for (const group of measurementGroupsForAgreement(order)) {
+    const label = AGREEMENT_GROUP_LABEL[group] ?? group;
+    const block = order.measurements[group];
+    if (!block || block.points.length === 0) {
+      missing.push({ group: label, part: "No measurements entered" });
+      continue;
+    }
+    for (const point of block.points) {
+      if (point.body == null || Number.isNaN(point.body)) missing.push({ group: label, part: point.part });
+    }
+  }
+  return missing;
+}
+
+export function agreementReadiness(order: Order): AgreementReadiness {
+  const missing = missingMeasurements(order);
+  const measurementsFilled = missing.length === 0;
+  const productionAboutToBegin = AGREEMENT_PRODUCTION_STATUSES.includes(order.status);
+  const ready = measurementsFilled && productionAboutToBegin;
+  let reason: string;
+  if (!measurementsFilled) {
+    reason = "Measurements are still missing, so this agreement is not ready to operate.";
+  } else if (order.status === "cancelled") {
+    reason = "This order is cancelled, so the agreement is not operated.";
+  } else if (!productionAboutToBegin) {
+    reason = "Measurements are filled. The agreement can be operated once this order is set to Ordered, when it is sent to the workroom and production is about to begin.";
+  } else if (order.status === "ordered") {
+    reason = "Measurements are filled and this order is Ordered, so production is about to begin. The agreement can be viewed and downloaded.";
+  } else {
+    reason = `Measurements are filled and the order status is ${statusLabel(order.status)}. The agreement can be viewed and downloaded.`;
+  }
+  return { ready, measurementsFilled, productionAboutToBegin, missing, reason };
+}
+
+function recordedValue(value: string | null | undefined): string {
+  const text = (value ?? "").trim();
+  return text || "Not recorded";
+}
+
+function agreementGarmentLine(order: Order): string {
+  if (order.type === "suit") {
+    const vest = Number(order.header.vestQty);
+    const vestText = Number.isFinite(vest) && vest > 0 ? `vest ${order.header.vestQty}` : "no vest";
+    return `Suit — jacket ${order.header.jacketQty || "1"}, trousers ${order.header.pantsQty || "1"}, ${vestText}`;
+  }
+  if (order.type === "shirt") return `Shirt — quantity ${order.header.quantity || "1"}`;
+  return `Coat — quantity ${order.header.quantity || "1"}`;
+}
+
+function agreementClothLine(order: Order): string {
+  const pairs: [string, string | undefined][] = order.type === "shirt"
+    ? [
+        ["Fabric", order.header.fabricCode],
+        ["Buttons", order.header.buttonCode],
+        ["Contrast fabric", order.header.contrastFabricCode],
+      ]
+    : order.type === "coat"
+      ? [
+          ["Fabric", order.header.jacketFabricCode],
+          ["Lining", order.header.liningCode],
+          ["Buttons", order.header.jacketButtons],
+          ["Satin", order.header.tuxedoSatinColor],
+        ]
+      : [
+          ["Jacket fabric", order.header.jacketFabricCode],
+          ["Trousers fabric", order.header.pantsFabric],
+          ["Lining", order.header.liningCode],
+          ["Jacket buttons", order.header.jacketButtons],
+          ["Trousers buttons", order.header.pantsButtons],
+        ];
+  const filled = pairs.filter((pair): pair is [string, string] => Boolean(pair[1]?.trim()));
+  if (filled.length === 0) return "Not recorded";
+  return filled.map(([label, value]) => `${label}: ${value.trim()}`).join(" · ");
+}
+
+function agreementSplitPrice(price: number | null): { deposit: string; balance: string } {
+  if (price == null || Number.isNaN(price)) return { deposit: "Not recorded", balance: "Not recorded" };
+  const deposit = roundMoney(price * 0.7);
+  return { deposit: formatMoney(deposit), balance: formatMoney(roundMoney(price - deposit)) };
+}
+
+export function agreementDetails(order: Order, party: AgreementParty): AgreementDetail[] {
+  const consultation = order.timeline
+    .filter((event) => event.status === "consultation" && event.at)
+    .map((event) => event.at)
+    .sort()[0];
+  const split = agreementSplitPrice(order.payment.price);
+  const lines: AgreementDetail[] = [
+    { label: "Agreement reference", value: recordedValue(order.orderNo) },
+    { label: "Date", value: recordedValue(order.orderDate) },
+    { label: "Customer name", value: recordedValue(party.name) },
+    { label: "Customer phone", value: recordedValue(party.phone) },
+    { label: "Customer email", value: recordedValue(party.email) },
+    { label: "Consultation date", value: recordedValue(consultation) },
+    { label: "Service", value: "Not recorded on this order" },
+    { label: "Garment", value: agreementGarmentLine(order) },
+    { label: "Occasion", value: "Not recorded on this order" },
+    { label: "Required-by date", value: recordedValue(order.deliveryDate) },
+    { label: "Cloth", value: "Not recorded whether this is JANKS cloth or the customer’s own" },
+    { label: "Cloth, lining and trims", value: agreementClothLine(order) },
+    { label: "Style details", value: "Recorded on this order’s style tabs" },
+    { label: "Agreed price", value: order.payment.price == null ? "Not recorded" : formatMoney(order.payment.price) },
+    { label: "Deposit, 70%", value: split.deposit },
+    { label: "Balance, 30%", value: split.balance },
+    { label: "Deposit recorded on the order", value: order.payment.deposit == null ? "Not recorded" : formatMoney(order.payment.deposit) },
+    { label: "Custom shirt add-on", value: order.type === "shirt" ? "Yes — this order is a shirt" : "Not recorded on this order" },
+    { label: "Customer’s own cloth", value: "Not recorded on this order" },
+    { label: "Agreed completion or delivery date", value: recordedValue(order.deliveryDate) },
+    { label: "Delivery address", value: recordedValue(party.address) },
+  ];
+  if (order.specialRequirements.trim()) {
+    lines.push({ label: "Special requirements", value: order.specialRequirements.trim() });
+  }
+  return lines;
+}
+
+function clientLetters(value: unknown): ClientLetter[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is ClientLetter => {
+    if (!item || typeof item !== "object") return false;
+    const letter = item as Partial<ClientLetter>;
+    return typeof letter.id === "string" && typeof letter.at === "string" && typeof letter.to === "string" && typeof letter.subject === "string" && typeof letter.body === "string";
+  }).map((letter) => ({
+    id: letter.id,
+    at: letter.at,
+    to: letter.to,
+    subject: letter.subject,
+    body: letter.body,
+    orderId: letter.orderId ?? null,
+    direction: letter.direction === "in" ? "in" as const : "out" as const,
+    from: typeof letter.from === "string" ? letter.from : undefined,
+    source: letter.source === "contact" ? "contact" as const : "admin" as const,
+  }));
+}
+
+/** Keep letters saved on the server when an older copy of the client record is saved. */
+export function mergeCorrespondence(incoming: CrmDocument, stored: CrmDocument): CrmDocument {
+  const seen = new Set<string>();
+  const correspondence: ClientLetter[] = [];
+  for (const letter of [...(stored.correspondence ?? []), ...(incoming.correspondence ?? [])]) {
+    if (!letter?.id || seen.has(letter.id)) continue;
+    seen.add(letter.id);
+    correspondence.push(letter);
+  }
+  return { ...incoming, correspondence };
+}
+
+export interface CorrespondenceItem {
+  id: string;
+  kind: "booking" | "email";
+  source: "booking" | "mailbox" | "contact" | "admin";
+  direction: "in" | "out" | "other";
+  at: string;
+  from: string;
+  to: string;
+  subject: string;
+  body: string;
+  orderId: string | null;
+}
+
+/** One message read from the JANKS mailbox. It is shown only if it involves the open client. */
+export interface MailboxNote {
+  id: string;
+  at: string;
+  from: string;
+  to: string[];
+  cc: string[];
+  subject: string;
+  body: string;
+}
+
+export function extractAddress(value: string): string {
+  const match = value.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
+  return match ? match[0].toLowerCase() : "";
+}
+
+const JANKS_MAILBOX = "jankstailoring@gmail.com";
+
+/** The JANKS mailbox is the published address, or whatever address SMTP_USER is. */
+export function isJanksMailbox(address: string, mailboxLogin?: string | null): boolean {
+  const key = emailKey(extractAddress(address) || address);
+  if (!key) return false;
+  if (key === emailKey(JANKS_MAILBOX)) return true;
+  const login = emailKey(extractAddress(mailboxLogin ?? "") || mailboxLogin);
+  return Boolean(login && key === login);
+}
+
+const HTML_CONVERT_LIMIT = 200_000;
+
+/** Drop inlined data: URIs before any regular expression touches the HTML. */
+export function stripDataUris(html: string): { html: string; hadImage: boolean } {
+  const parts: string[] = [];
+  let hadImage = false;
+  let i = 0;
+  const lower = html.toLowerCase();
+  while (i < html.length) {
+    const at = lower.indexOf("data:", i);
+    if (at < 0) {
+      parts.push(html.slice(i));
+      break;
+    }
+    parts.push(html.slice(i, at));
+    const isImage = lower.startsWith("data:image", at);
+    let end = at + 5;
+    while (end < html.length) {
+      const code = html.charCodeAt(end);
+      if (code === 34 || code === 39 || code === 62 || code === 32 || code === 9 || code === 10 || code === 13) break;
+      end++;
+    }
+    if (end - at > 80) {
+      if (isImage) hadImage = true;
+      i = end;
+    } else {
+      parts.push(html.slice(at, at + 5));
+      i = at + 5;
+    }
+  }
+  return { html: parts.join(""), hadImage };
+}
+
+/** Readable text from an HTML-only message. Tags are removed, not shown. */
+export function htmlToPlainText(html: string): string {
+  try {
+    const stripped = stripDataUris(html);
+    const capped = stripped.html.length > HTML_CONVERT_LIMIT ? stripped.html.slice(0, HTML_CONVERT_LIMIT) : stripped.html;
+    const decoded = capped
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n")
+      .replace(/<li[^>]*>/gi, "\n• ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, "\"")
+      .replace(/&#39;|&apos;/gi, "'");
+    const text = decoded
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+    if (text) return text;
+    if (stripped.hadImage) return "This message contains an image.";
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+/** Plain text for one mailbox message. An image-only note does not throw. */
+export function mailboxMessageBody(plain: string, html: string, hasImage = false): string {
+  try {
+    const text = plain.trim() || htmlToPlainText(html);
+    if (text && text !== "This message contains an image.") return text;
+    if (text === "This message contains an image." || hasImage) return "This message contains an image.";
+    return "";
+  } catch {
+    return hasImage ? "This message contains an image." : "";
+  }
+}
+
+/** True only when the open client's address is a sender or recipient. */
+export function mailboxMatchesClient(note: Pick<MailboxNote, "from" | "to" | "cc">, clientEmail: string): boolean {
+  const want = emailKey(clientEmail);
+  if (!want.includes("@")) return false;
+  const addresses = [note.from, ...note.to, ...note.cc].map(extractAddress);
+  return addresses.some((address) => address === want);
+}
+
+function bookingMessage(booking: BookingMatchInput): string {
+  const lines = [
+    booking.bookingDate ? `${booking.bookingDate}${booking.bookingTime ? ` at ${booking.bookingTime}` : ""}` : "",
+    booking.status ? `Status: ${booking.status}` : "",
+    ...Object.entries(booking.details ?? {}).filter(([, value]) => String(value ?? "").trim()).map(([key, value]) => `${key}: ${value}`),
+  ].filter(Boolean);
+  return lines.join("\n") || "No message text was stored with this booking.";
+}
+
+function mailKey(subject: string, body: string): string {
+  return `${subject.trim().toLowerCase()}|${body.trim().slice(0, 160)}`;
+}
+
+/**
+ * Booking enquiries, messages saved on the client, and mailbox mail that
+ * actually involves this client's address. Mail for anyone else is dropped.
+ */
+export function correspondenceThread(
+  doc: CrmDocument,
+  bookings: BookingMatchInput[],
+  mailbox: MailboxNote[] = [],
+  clientEmail?: string | null,
+  mailboxLogin?: string | null,
+): CorrespondenceItem[] {
+  const matched = clientEmail ? mailbox.filter((note) => mailboxMatchesClient(note, clientEmail)) : [];
+  const want = emailKey(clientEmail);
+  const mailboxItems: CorrespondenceItem[] = matched.map((note) => {
+    const from = extractAddress(note.from) || note.from.trim();
+    const to = note.to.map((address) => extractAddress(address) || address.trim()).filter(Boolean).join(", ");
+    const fromKey = emailKey(from);
+    const direction = fromKey && fromKey === want
+      ? "in" as const
+      : isJanksMailbox(from, mailboxLogin)
+        ? "out" as const
+        : "other" as const;
+    return {
+      id: note.id,
+      kind: "email",
+      source: "mailbox",
+      direction,
+      at: note.at,
+      from: from || "(unknown sender)",
+      to: to || "(no recipient)",
+      subject: note.subject.trim() || "(no subject)",
+      body: note.body.trim() || "(no message text)",
+      orderId: null,
+    };
+  });
+  const seen = new Set(mailboxItems.map((item) => mailKey(item.subject, item.body)));
+  const items: CorrespondenceItem[] = bookings.map((booking) => ({
+    id: `booking:${booking.id}`,
+    kind: "booking",
+    source: "booking",
+    direction: "in",
+    at: booking.createdAt || `${booking.bookingDate || "1970-01-01"}T${booking.bookingTime || "00:00"}`,
+    from: booking.email,
+    to: "JANKS Tailoring",
+    subject: booking.service || "Booking enquiry",
+    body: bookingMessage(booking),
+    orderId: null,
+  }));
+  for (const letter of doc.correspondence ?? []) {
+    const direction = letter.direction === "in" ? "in" as const : "out" as const;
+    const subject = letter.subject;
+    const body = letter.body;
+    if (seen.has(mailKey(subject, body))) continue;
+    items.push({
+      id: letter.id,
+      kind: "email",
+      source: letter.source === "contact" ? "contact" : "admin",
+      direction,
+      at: letter.at,
+      from: letter.from || (direction === "in" ? letter.to : "JANKS Tailoring"),
+      to: direction === "in" ? "JANKS Tailoring" : letter.to,
+      subject,
+      body,
+      orderId: letter.orderId,
+    });
+  }
+  return [...items, ...mailboxItems].sort((a, b) => b.at.localeCompare(a.at));
+}
+
+/**
+ * The address always comes from the open client's record.
+ * confirm must be true: the admin has reviewed recipient, subject and body.
+ */
+export function prepareClientEmail(input: {
+  confirm: boolean;
+  subject: string;
+  body: string;
+  clientEmail: string | null | undefined;
+}): { ok: true; to: string; subject: string; body: string } | { ok: false; error: string } {
+  const to = (input.clientEmail ?? "").trim();
+  if (!to.includes("@")) return { ok: false, error: "This client has no email address." };
+  if (!input.confirm) return { ok: false, error: "Review the recipient, subject and message before sending." };
+  const subject = input.subject.trim();
+  const body = input.body.trim();
+  if (!subject) return { ok: false, error: "Add a subject." };
+  if (!body) return { ok: false, error: "Write the message." };
+  if (subject.length > 200) return { ok: false, error: "The subject is too long." };
+  if (body.length > 5000) return { ok: false, error: "The message is too long." };
+  return { ok: true, to, subject, body };
 }

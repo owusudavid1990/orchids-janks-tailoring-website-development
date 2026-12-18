@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { recordContactForMatchingClient } from "@/lib/crm/repository";
 import { upsertShopifyCustomer } from "@/lib/shopify-customers";
 import { rateLimit, getClientIp, tooManyRequests } from "@/lib/rate-limit";
 import { contactSchema, escapeHtml, firstIssue } from "@/lib/validation";
@@ -135,6 +136,20 @@ export async function POST(req: NextRequest) {
         tags: "website-enquiry",
         note: messageRaw ? `Message: ${messageRaw.slice(0, 200)}` : undefined,
       });
+    }
+
+    if (type !== "newsletter") {
+      const lines = [serviceRaw ? `Service: ${serviceRaw}` : "", messageRaw].filter(Boolean);
+      try {
+        await recordContactForMatchingClient({
+          email: emailRaw,
+          from: emailRaw,
+          subject: isConsultation ? "Consultation request" : "Website message",
+          body: lines.join("\n") || "No message text was entered.",
+        });
+      } catch (storeErr) {
+        console.error("[contact] message was emailed but not stored on a client:", storeErr instanceof Error ? storeErr.message : "store failed");
+      }
     }
 
     return NextResponse.json({ success: true, shopifySync });
