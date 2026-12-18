@@ -137,6 +137,17 @@ export async function getBooking(id: string): Promise<BookingRow | null> {
   return (data as BookingRow) ?? null;
 }
 
+/** Removes the booking row. Does not email the customer. */
+export async function deleteBooking(id: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const { error } = await supabaseAdmin.from("bookings").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}
+
 export async function updateBookingStatus(
   id: string,
   status: StoredBooking["status"]

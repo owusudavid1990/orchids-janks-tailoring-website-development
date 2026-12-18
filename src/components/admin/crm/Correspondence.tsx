@@ -12,6 +12,33 @@ interface Thread {
   items: CorrespondenceItem[];
 }
 
+const DRAFT_PREFIX = "janks-mail-draft:";
+
+function readMailDraft(clientId: string): { subject: string; body: string } {
+  if (typeof window === "undefined") return { subject: "", body: "" };
+  try {
+    const raw = sessionStorage.getItem(`${DRAFT_PREFIX}${clientId}`);
+    if (!raw) return { subject: "", body: "" };
+    const parsed = JSON.parse(raw) as { subject?: unknown; body?: unknown };
+    return {
+      subject: typeof parsed.subject === "string" ? parsed.subject.slice(0, 200) : "",
+      body: typeof parsed.body === "string" ? parsed.body.slice(0, 5000) : "",
+    };
+  } catch {
+    return { subject: "", body: "" };
+  }
+}
+
+function writeMailDraft(clientId: string, subject: string, body: string) {
+  if (typeof window === "undefined") return;
+  const key = `${DRAFT_PREFIX}${clientId}`;
+  if (!subject && !body) {
+    sessionStorage.removeItem(key);
+    return;
+  }
+  sessionStorage.setItem(key, JSON.stringify({ subject, body }));
+}
+
 export function Correspondence({ clientId, orderId }: { clientId: string; orderId?: string }) {
   const [thread, setThread] = useState<Thread | null>(null);
   const [loading, setLoading] = useState(true);
@@ -21,12 +48,13 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
   const [formNotice, setFormNotice] = useState("");
+  const [draftClientId, setDraftClientId] = useState<string | null>(null);
   const formNoticeRef = useRef<HTMLParagraphElement>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await adminFetch(`/api/admin/crm/clients/${clientId}/correspondence`);
+      const res = await adminFetch(`/api/admin/crm/clients/${clientId}/correspondence`, { cache: "no-store" });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setNotice(json.error || "Couldn't open this client's messages.");
@@ -46,8 +74,24 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
   }, [clientId]);
 
   useEffect(() => { load(); }, [load]);
+
+  // Restore this client's draft after a remount. A thread refresh must not
+  // pass through here: that was wiping the subject and message on the live
+  // admin when the mailbox response arrived.
   useEffect(() => {
-    if (formNotice) formNoticeRef.current?.scrollIntoView({ block: "center" });
+    const saved = readMailDraft(clientId);
+    setSubject((current) => current || saved.subject);
+    setBody((current) => current || saved.body);
+    setDraftClientId(clientId);
+  }, [clientId]);
+
+  useEffect(() => {
+    if (draftClientId !== clientId) return;
+    writeMailDraft(clientId, subject, body);
+  }, [draftClientId, clientId, subject, body]);
+
+  useEffect(() => {
+    if (formNotice) formNoticeRef.current?.scrollIntoView({ block: "nearest" });
   }, [formNotice]);
 
   const email = (thread?.email ?? "").trim();
@@ -71,6 +115,7 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
       setSubject("");
       setBody("");
       setReviewing(false);
+      writeMailDraft(clientId, "", "");
       setFormNotice(`Sent to ${json.to}.`);
       await load();
     } catch {
@@ -89,35 +134,10 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
         </p>
       </div>
 
-      {thread?.inboxNote ? (
-        <p className="border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70">{thread.inboxNote}</p>
-      ) : null}
-      {notice ? <p className="text-sm text-[#BDA055]">{notice}</p> : null}
-
-      {loading ? <p className="text-sm text-white/40">Opening messages…</p> : null}
-      {!loading && thread && thread.items.length === 0 ? (
-        <p className="border border-dashed border-[#BDA055]/30 px-4 py-8 text-sm text-white/50">No emails or messages with this client are listed yet.</p>
-      ) : null}
-      {thread && thread.items.length > 0 ? (
-        <ol className="space-y-3">
-          {thread.items.map((item) => (
-            <li key={item.id} className="border border-white/10 bg-white/[0.03] p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="border border-[#BDA055]/40 px-2 py-0.5 text-[10px] tracking-[0.14em] uppercase text-[#BDA055]">
-                  {itemLabel(item)}
-                </span>
-                <span className="text-xs text-white/40">{formatWhen(item.at)}</span>
-              </div>
-              <p className="mt-3 font-cinzel text-lg">{item.subject}</p>
-              <p className="mt-1 text-xs text-white/45">From {item.from} · To {item.to}</p>
-              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-white/80">{item.body}</p>
-            </li>
-          ))}
-        </ol>
-      ) : null}
-
       <form
+        id="client-mail-form"
         className="space-y-4 border border-white/10 p-4 sm:p-6"
+        autoComplete="off"
         onSubmit={(event) => {
           event.preventDefault();
           if (canReview) setReviewing(true);
@@ -126,23 +146,39 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
         <h3 className="font-cinzel text-xl">Write an email</h3>
         <label className="block">
           <FieldLabel>To</FieldLabel>
-          <input className={inputClass} value={email || "No email on this client"} readOnly aria-readonly="true" />
+          <input className={inputClass} value={email || (loading ? "Opening this client's address…" : "No email on this client")} readOnly aria-readonly="true" autoComplete="off" />
         </label>
-        {!email ? (
+        {!loading && !email ? (
           <p className="text-sm text-amber-100">
             Add an email address on the client profile before sending.
             {orderId ? <> <Link href={`/admin/clients/${clientId}`} className="text-[#BDA055] underline">Open the profile</Link>.</> : null}
           </p>
-        ) : (
+        ) : email ? (
           <p className="text-xs text-white/40">This address comes from the client record. The email cannot be sent to anyone else from here.</p>
-        )}
+        ) : null}
         <label className="block">
           <FieldLabel>Subject</FieldLabel>
-          <input className={inputClass} value={subject} maxLength={200} onChange={(event) => { setSubject(event.target.value); setReviewing(false); }} />
+          <input
+            id="client-mail-subject"
+            className={inputClass}
+            value={subject}
+            maxLength={200}
+            autoComplete="off"
+            name="janks-client-mail-subject"
+            onChange={(event) => { setSubject(event.target.value); setReviewing(false); }}
+          />
         </label>
         <label className="block">
           <FieldLabel>Message</FieldLabel>
-          <textarea className={`${inputClass} min-h-36`} value={body} maxLength={5000} onChange={(event) => { setBody(event.target.value); setReviewing(false); }} />
+          <textarea
+            id="client-mail-message"
+            className={`${inputClass} min-h-36`}
+            value={body}
+            maxLength={5000}
+            autoComplete="off"
+            name="janks-client-mail-body"
+            onChange={(event) => { setBody(event.target.value); setReviewing(false); }}
+          />
         </label>
         {!reviewing && formNotice ? <p ref={formNoticeRef} className="text-sm text-amber-100">{formNotice}</p> : null}
         {reviewing ? (
@@ -163,6 +199,33 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
           <GoldButton type="submit" disabled={!canReview}>Review email</GoldButton>
         )}
       </form>
+
+      {thread?.inboxNote ? (
+        <p className="border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70">{thread.inboxNote}</p>
+      ) : null}
+      {notice ? <p className="text-sm text-[#BDA055]">{notice}</p> : null}
+
+      {loading && !thread ? <p className="text-sm text-white/40">Opening messages…</p> : null}
+      {!loading && thread && thread.items.length === 0 ? (
+        <p className="border border-dashed border-[#BDA055]/30 px-4 py-8 text-sm text-white/50">No emails or messages with this client are listed yet.</p>
+      ) : null}
+      {thread && thread.items.length > 0 ? (
+        <ol className="space-y-3" style={{ overflowAnchor: "none" }}>
+          {thread.items.map((item) => (
+            <li key={item.id} className="border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="border border-[#BDA055]/40 px-2 py-0.5 text-[10px] tracking-[0.14em] uppercase text-[#BDA055]">
+                  {itemLabel(item)}
+                </span>
+                <span className="text-xs text-white/40">{formatWhen(item.at)}</span>
+              </div>
+              <p className="mt-3 font-cinzel text-lg">{item.subject}</p>
+              <p className="mt-1 text-xs text-white/45">From {item.from} · To {item.to}</p>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-white/80">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
     </div>
   );
 }

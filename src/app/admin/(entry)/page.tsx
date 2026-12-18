@@ -18,8 +18,8 @@ export default function AdminHomePage() {
         <AdminTabs />
         <div className="border border-white/10 bg-white/[0.03] p-6 sm:p-8">
           <p className="max-w-2xl text-sm leading-relaxed text-white/70">
-            The final JANKS service agreement is opened on a client order. Choose the client, open the order, then choose Agreement.
-            It can be viewed and downloaded once that order’s Measure tab is filled and the status is Ordered or further along, when production is about to begin.
+            The JANKS service agreement is opened on a client order. Choose the client, open the order, then choose Agreement.
+            It can be viewed and downloaded at any point in the order, including a draft, before the status is Ordered, and when measurements are not filled. Nothing is emailed to the customer.
           </p>
           <Link
             href="/admin/clients"

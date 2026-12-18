@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { adminFetch } from "@/lib/admin-fetch";
 import {
   bodyFields,
@@ -21,6 +22,7 @@ import {
   formatMoney,
   missingRequirements,
   orderBalance,
+  orderLabel,
   ORDER_STATUSES,
   styleList,
   withStatus,
@@ -29,7 +31,7 @@ import {
   type PhotoMeta,
 } from "@/lib/crm/logic";
 import { Correspondence } from "@/components/admin/crm/Correspondence";
-import { FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
+import { confirmDelete, DeleteButton, FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
 
 interface Photo {
   id: string;
@@ -67,8 +69,11 @@ export function OrderEditor({
   onSave: () => void;
   onUpload: (file: File, meta: PhotoMeta) => Promise<void>;
 }) {
+  const router = useRouter();
   const sections = useMemo(() => sectionList(order), [order]);
   const [section, setSection] = useState(sections[0]?.id ?? "header");
+  const [removing, setRemoving] = useState(false);
+  const [actionError, setActionError] = useState("");
   const active = sections.find((item) => item.id === section) ?? sections[0];
   const missing = missingRequirements(order, clientName);
   const balance = orderBalance(order.payment);
@@ -76,6 +81,27 @@ export function OrderEditor({
 
   const setHeader = (key: string, value: string) => onChange({ ...order, header: { ...order.header, [key]: value } });
   const setStyle = (id: string, value: string | string[]) => onChange({ ...order, style: { ...order.style, [id]: value } });
+
+  const removeOrder = async () => {
+    const label = orderLabel(order);
+    const who = clientName || "this client";
+    if (!confirmDelete(`Delete order ${label} for ${who}? This removes that order from ${who}.`)) return;
+    setRemoving(true);
+    setActionError("");
+    try {
+      const res = await adminFetch(`/api/admin/crm/clients/${clientId}/orders/${order.id}`, { method: "DELETE" });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setActionError(json.error || "Couldn't delete this order.");
+        setRemoving(false);
+        return;
+      }
+      router.push(`/admin/clients/${clientId}`);
+    } catch {
+      setActionError("Couldn't delete this order.");
+      setRemoving(false);
+    }
+  };
 
   return (
     <div className="pb-24">
@@ -100,6 +126,7 @@ export function OrderEditor({
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/card`, "_blank")}>PDF card</GhostButton>
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/ticket`, "_blank")}>Factory ticket</GhostButton>
           <GhostButton onClick={() => downloadExcel(clientId, order.id, order.orderNo || order.type)}>Excel</GhostButton>
+          <DeleteButton disabled={removing} onClick={removeOrder}>{removing ? "Deleting…" : "Delete"}</DeleteButton>
         </div>
       </div>
 
@@ -148,6 +175,7 @@ export function OrderEditor({
         {active?.id === "mail" ? <Correspondence clientId={clientId} orderId={order.id} /> : null}
       </div>
 
+      {actionError ? <p className="mt-4 text-sm text-amber-100">{actionError}</p> : null}
       {message ? <p className="mt-4 text-sm text-[#BDA055]">{message}</p> : null}
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-black/95 px-4 py-3 backdrop-blur">

@@ -644,13 +644,13 @@ export function clientInitials(first: string, last?: string | null): string {
 /**
  * When the admin may operate the final service agreement for one order.
  *
- * The Measure tab is filled when every body measurement for the garments on
- * that order has a number. A suit with no vest does not need vest figures.
- * Production is about to begin once the order is Ordered (sent to the
- * workroom) or already further along. Cancelled orders stay closed.
+ * The approved PDF and Word file can be viewed and downloaded at any point
+ * in the order: draft, any status before Ordered, Ordered and later, and
+ * cancelled. Missing measurements do not close the file. The file bytes
+ * themselves are not rewritten here.
  *
- * The PDF and Word file are the approved agreement. These lines only show
- * the client and order details that belong in its blank fields.
+ * `missing` still lists body measurements that have no number. A suit with
+ * no vest does not need vest figures. Those lines are information only.
  */
 
 export const AGREEMENT_FILES = {
@@ -744,19 +744,8 @@ export function agreementReadiness(order: Order): AgreementReadiness {
   const missing = missingMeasurements(order);
   const measurementsFilled = missing.length === 0;
   const productionAboutToBegin = AGREEMENT_PRODUCTION_STATUSES.includes(order.status);
-  const ready = measurementsFilled && productionAboutToBegin;
-  let reason: string;
-  if (!measurementsFilled) {
-    reason = "Measurements are still missing, so this agreement is not ready to operate.";
-  } else if (order.status === "cancelled") {
-    reason = "This order is cancelled, so the agreement is not operated.";
-  } else if (!productionAboutToBegin) {
-    reason = "Measurements are filled. The agreement can be operated once this order is set to Ordered, when it is sent to the workroom and production is about to begin.";
-  } else if (order.status === "ordered") {
-    reason = "Measurements are filled and this order is Ordered, so production is about to begin. The agreement can be viewed and downloaded.";
-  } else {
-    reason = `Measurements are filled and the order status is ${statusLabel(order.status)}. The agreement can be viewed and downloaded.`;
-  }
+  const ready = true;
+  const reason = "The service agreement can be viewed and downloaded at any point in this order.";
   return { ready, measurementsFilled, productionAboutToBegin, missing, reason };
 }
 

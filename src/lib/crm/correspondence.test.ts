@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import {
   correspondenceThread,
@@ -160,5 +162,35 @@ describe("client correspondence", () => {
       assert.equal(ready.subject, "Hello");
       assert.equal(ready.body, "See you Thursday.");
     }
+  });
+});
+
+describe("mail compose stays put when earlier emails arrive", () => {
+  const root = path.join(import.meta.dirname, "../../..");
+
+  it("renders the compose form before the thread and does not clear the draft while loading", () => {
+    const source = fs.readFileSync(path.join(root, "src/components/admin/crm/Correspondence.tsx"), "utf8");
+    const formAt = source.indexOf('id="client-mail-form"');
+    const listAt = source.indexOf("thread.items.map");
+    assert.ok(formAt > 0 && listAt > formAt);
+    const loadStart = source.indexOf("const load = useCallback");
+    const loadEnd = source.indexOf("useEffect(() => { load(); }", loadStart);
+    const loadFn = source.slice(loadStart, loadEnd);
+    assert.equal(loadFn.includes("setSubject"), false);
+    assert.equal(loadFn.includes("setBody"), false);
+    const config = fs.readFileSync(path.join(root, "next.config.ts"), "utf8");
+    assert.equal(config.includes('pathname.startsWith("/api/admin")'), true);
+    assert.equal(config.includes('handler: "NetworkOnly"'), true);
+  });
+
+  it("deletes a booking without sending email", () => {
+    const source = fs.readFileSync(path.join(root, "src/app/api/admin/bookings/route.ts"), "utf8");
+    const start = source.indexOf("export async function DELETE");
+    const end = source.indexOf("function fixtureBooking", start);
+    assert.ok(start > 0 && end > start);
+    const fn = source.slice(start, end);
+    assert.equal(fn.includes("requireAdmin"), true);
+    assert.equal(fn.includes("deleteBooking"), true);
+    assert.equal(fn.includes("sendBooking"), false);
   });
 });

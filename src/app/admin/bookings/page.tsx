@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { createClient } from "@/lib/supabase";
 import { Navigation } from "@/components/Navigation";
 import { AdminTabs } from "@/components/admin/AdminTabs";
+import { confirmDelete, DeleteButton } from "@/components/admin/crm/pieces";
+import { adminFetch } from "@/lib/admin-fetch";
 import { Download, RefreshCw, Check, X, Clock, Star } from "lucide-react";
 import Link from "next/link";
 
@@ -39,22 +40,11 @@ export default function AdminBookingsPage() {
   const [filter, setFilter] = useState<Filter>("upcoming");
   const [clientLinks, setClientLinks] = useState<{ bookingId: string; clientId: string; clientName: string }[]>([]);
 
-  const authedFetch = useCallback(async (url: string, init?: RequestInit) => {
-    const supabase = createClient();
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) throw new Error("NOT_SIGNED_IN");
-    return fetch(url, {
-      ...init,
-      headers: { ...(init?.headers ?? {}), Authorization: `Bearer ${token}` },
-    });
-  }, []);
-
   const load = useCallback(async () => {
     setLoading(true);
     setMessage("");
     try {
-      const res = await authedFetch("/api/admin/bookings");
+      const res = await adminFetch("/api/admin/bookings");
       const json = await res.json().catch(() => ({}));
 
       if (res.status === 401) {
@@ -67,7 +57,7 @@ export default function AdminBookingsPage() {
         setMessage(json.error);
       }
       setBookings(json.bookings ?? []);
-      const links = await authedFetch("/api/admin/crm/booking-index");
+      const links = await adminFetch("/api/admin/crm/booking-index");
       const linked = await links.json().catch(() => ({}));
       setClientLinks(linked.links ?? []);
     } catch (err) {
@@ -78,7 +68,7 @@ export default function AdminBookingsPage() {
       );
     }
     setLoading(false);
-  }, [authedFetch]);
+  }, []);
 
   useEffect(() => {
     load();
@@ -90,7 +80,7 @@ export default function AdminBookingsPage() {
     setBookings((bs) => bs.map((b) => (b.id === id ? { ...b, status } : b)));
     setMessage("");
     try {
-      const res = await authedFetch("/api/admin/bookings", {
+      const res = await adminFetch("/api/admin/bookings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status }),
@@ -116,12 +106,31 @@ export default function AdminBookingsPage() {
   };
 
   const [sendingReviewFor, setSendingReviewFor] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const removeBooking = async (booking: Booking) => {
+    const who = `${booking.first_name} ${booking.last_name ?? ""}`.trim() || "this client";
+    const when = `${booking.booking_date} at ${booking.booking_time}`;
+    if (!confirmDelete(`Delete booking ${booking.service} on ${when} for ${who}? This removes that booking. The client is not emailed.`)) return;
+    setDeletingId(booking.id);
+    setMessage("");
+    try {
+      const res = await adminFetch(`/api/admin/bookings?id=${encodeURIComponent(booking.id)}`, { method: "DELETE" });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "Couldn't delete this booking.");
+      setBookings((list) => list.filter((item) => item.id !== booking.id));
+      setMessage(`Deleted booking ${booking.service} on ${when} for ${who}.`);
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "Couldn't delete this booking.");
+    }
+    setDeletingId(null);
+  };
 
   const sendReviewRequest = async (id: string) => {
     setSendingReviewFor(id);
     setMessage("");
     try {
-      const res = await authedFetch("/api/admin/bookings/review-request", {
+      const res = await adminFetch("/api/admin/bookings/review-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
@@ -286,6 +295,9 @@ export default function AdminBookingsPage() {
                     >
                       <X size={14} />
                     </button>
+                    <DeleteButton disabled={deletingId === b.id} onClick={() => removeBooking(b)}>
+                      {deletingId === b.id ? "Deleting…" : "Delete"}
+                    </DeleteButton>
                   </div>
                 </div>
 
