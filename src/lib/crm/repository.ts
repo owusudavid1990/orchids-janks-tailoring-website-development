@@ -16,7 +16,7 @@ import {
   type ClientRecord,
 } from "@/lib/crm-store";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { EXAMPLE_EMAIL, exampleDocument } from "@/lib/crm/example";
+import { EXAMPLE_EMAIL, exampleDocument, trialMailboxClient } from "@/lib/crm/example";
 import {
   bookingsForClient,
   buildReminders,
@@ -98,6 +98,24 @@ function ensureFixture() {
       archived: false,
     },
     doc: seeded.doc,
+    photos: [],
+  });
+  const trial = trialMailboxClient();
+  fixture.set(trial.id, {
+    client: {
+      id: trial.id,
+      created_at: now,
+      updated_at: now,
+      first_name: trial.client.first_name,
+      last_name: trial.client.last_name,
+      email: trial.client.email,
+      phone: trial.client.phone || null,
+      height_cm: trial.client.height_cm,
+      weight_kg: trial.client.weight_kg,
+      notes: trial.client.notes,
+      archived: false,
+    },
+    doc: trial.doc,
     photos: [],
   });
 }

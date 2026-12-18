@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { readClientMailbox } from "@/lib/crm/inbox";
 import { sendClientEmail } from "@/lib/crm/mail";
-import { correspondenceThread, newId, prepareClientEmail } from "@/lib/crm/logic";
+import { bookingsForClient, correspondenceThread, newId, prepareClientEmail } from "@/lib/crm/logic";
 import { loadClientBundle, recordClientLetter } from "@/lib/crm/repository";
 
 interface Params { params: Promise<{ id: string }> }
@@ -18,10 +18,14 @@ export async function GET(req: NextRequest, { params }: Params) {
   const bundle = await loadClientBundle(id);
   if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
   const inbox = await readClientMailbox(bundle.client.email);
+  const bookings = bookingsForClient(
+    { email: bundle.client.email, phone: bundle.client.phone, links: bundle.doc.bookingLinks ?? [] },
+    bundle.bookings,
+  ).map((match) => match.booking);
   return NextResponse.json({
     email: bundle.client.email,
     inbox: { state: inbox.state, note: inbox.note ?? null },
-    items: correspondenceThread(bundle.doc, bundle.bookings, inbox.messages, bundle.client.email),
+    items: correspondenceThread(bundle.doc, bookings, inbox.messages, bundle.client.email),
   });
 }
 
