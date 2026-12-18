@@ -23,8 +23,10 @@ import {
   documentFromProfile,
   encodePhotoMeta,
   londonToday,
+  mergeCorrespondence,
   parsePhotoMeta,
   type BookingMatchInput,
+  type ClientLetter,
   type CrmDocument,
   type Order,
   type PhotoMeta,
@@ -110,6 +112,9 @@ function toBookingInput(row: BookingRow): BookingMatchInput {
     firstName: row.first_name,
     lastName: row.last_name,
     status: row.status,
+    reference: row.reference,
+    createdAt: row.created_at,
+    details: row.details ?? {},
   };
 }
 
@@ -126,6 +131,8 @@ async function safeBookings(): Promise<BookingMatchInput[]> {
       firstName: "James",
       lastName: "Hart",
       status: "confirmed",
+      reference: "EX-BOOK",
+      details: {},
     }];
   }
   const result = await listBookings();
@@ -301,7 +308,7 @@ export async function saveClientDetails(id: string, input: {
     if (input.height_cm !== undefined) row.client.height_cm = input.height_cm;
     if (input.weight_kg !== undefined) row.client.weight_kg = input.weight_kg;
     if (input.notes !== undefined) row.client.notes = input.notes;
-    row.doc = input.doc;
+    row.doc = mergeCorrespondence(input.doc, row.doc);
     return row.client;
   }
   const client = await updateClient(id, {
@@ -313,8 +320,18 @@ export async function saveClientDetails(id: string, input: {
     weight_kg: input.weight_kg ?? undefined,
     notes: input.notes,
   });
-  await persist(id, input.doc, email, "Client details");
+  const current = await loadClientBundle(id);
+  const doc = current ? mergeCorrespondence(input.doc, current.doc) : input.doc;
+  await persist(id, doc, email, "Client details");
   return client;
+}
+
+export async function recordClientLetter(clientId: string, letter: ClientLetter, email: string) {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  bundle.doc.correspondence = [...(bundle.doc.correspondence ?? []), letter];
+  await persist(clientId, bundle.doc, email, "Email to client");
+  return bundle.doc.correspondence;
 }
 
 export async function createClientRecord(input: {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
+import { Correspondence } from "@/components/admin/crm/Correspondence";
 import { Avatar, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
 import { resizeImageFile } from "@/lib/resize-image";
@@ -31,7 +32,7 @@ interface Booking {
   reference?: string;
 }
 
-const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings"] as const;
+const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings", "Mail"] as const;
 
 export default function ClientProfilePage() {
   const params = useParams();
@@ -164,8 +165,9 @@ export default function ClientProfilePage() {
           {tab === "Measure" ? <Measure doc={doc} setDoc={setDoc} /> : null}
           {tab === "Photos" ? <Photos photos={photos} onUpload={upload} /> : null}
           {tab === "Bookings" ? <Bookings clientId={clientId} bookings={bookings} orders={doc.orders} onChange={load} /> : null}
+          {tab === "Mail" ? <Correspondence clientId={clientId} /> : null}
         </div>
-        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" ? (
+        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" && tab !== "Mail" ? (
           <GoldButton className="mt-6" disabled={saving} onClick={save}>{saving ? "Saving…" : "Save client"}</GoldButton>
         ) : null}
       </section>

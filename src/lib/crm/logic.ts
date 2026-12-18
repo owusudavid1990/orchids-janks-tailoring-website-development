@@ -125,7 +125,18 @@ export interface CrmDocument {
   orders: Order[];
   bookingLinks: BookingLink[];
   reminderAcks: string[];
+  correspondence: ClientLetter[];
   legacyProfile?: unknown;
+}
+
+/** An email the admin sent to this client from the order or profile page. */
+export interface ClientLetter {
+  id: string;
+  at: string;
+  to: string;
+  subject: string;
+  body: string;
+  orderId: string | null;
 }
 
 export interface PhotoMeta {
@@ -229,6 +240,7 @@ export function emptyDocument(): CrmDocument {
     orders: [],
     bookingLinks: [],
     reminderAcks: [],
+    correspondence: [],
   };
 }
 
@@ -248,6 +260,7 @@ export function documentFromProfile(data: unknown): { doc: CrmDocument; legacy: 
         orders: Array.isArray(doc.orders) ? doc.orders : [],
         bookingLinks: Array.isArray(doc.bookingLinks) ? doc.bookingLinks : [],
         reminderAcks: Array.isArray(doc.reminderAcks) ? doc.reminderAcks : [],
+        correspondence: clientLetters(doc.correspondence),
         bodyShape: doc.bodyShape ?? {},
         measurements: doc.measurements ?? {},
       },
@@ -457,6 +470,9 @@ export interface BookingMatchInput {
   firstName: string;
   lastName: string | null;
   status: string;
+  reference?: string;
+  createdAt?: string;
+  details?: Record<string, string>;
 }
 
 export function bookingsForClient(
@@ -821,4 +837,97 @@ export function agreementDetails(order: Order, party: AgreementParty): Agreement
     lines.push({ label: "Special requirements", value: order.specialRequirements.trim() });
   }
   return lines;
+}
+
+function clientLetters(value: unknown): ClientLetter[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is ClientLetter => {
+    if (!item || typeof item !== "object") return false;
+    const letter = item as Partial<ClientLetter>;
+    return typeof letter.id === "string" && typeof letter.at === "string" && typeof letter.to === "string" && typeof letter.subject === "string" && typeof letter.body === "string";
+  }).map((letter) => ({ ...letter, orderId: letter.orderId ?? null }));
+}
+
+/** Keep letters saved on the server when an older copy of the client record is saved. */
+export function mergeCorrespondence(incoming: CrmDocument, stored: CrmDocument): CrmDocument {
+  const seen = new Set<string>();
+  const correspondence: ClientLetter[] = [];
+  for (const letter of [...(stored.correspondence ?? []), ...(incoming.correspondence ?? [])]) {
+    if (!letter?.id || seen.has(letter.id)) continue;
+    seen.add(letter.id);
+    correspondence.push(letter);
+  }
+  return { ...incoming, correspondence };
+}
+
+export interface CorrespondenceItem {
+  id: string;
+  kind: "booking" | "email";
+  direction: "in" | "out";
+  at: string;
+  from: string;
+  to: string;
+  subject: string;
+  body: string;
+  orderId: string | null;
+}
+
+function bookingMessage(booking: BookingMatchInput): string {
+  const lines = [
+    booking.bookingDate ? `${booking.bookingDate}${booking.bookingTime ? ` at ${booking.bookingTime}` : ""}` : "",
+    booking.status ? `Status: ${booking.status}` : "",
+    ...Object.entries(booking.details ?? {}).filter(([, value]) => String(value ?? "").trim()).map(([key, value]) => `${key}: ${value}`),
+  ].filter(Boolean);
+  return lines.join("\n") || "No message text was stored with this booking.";
+}
+
+/** Booking enquiries already stored for this client, plus emails sent from the admin. */
+export function correspondenceThread(doc: CrmDocument, bookings: BookingMatchInput[]): CorrespondenceItem[] {
+  const items: CorrespondenceItem[] = bookings.map((booking) => ({
+    id: `booking:${booking.id}`,
+    kind: "booking",
+    direction: "in",
+    at: booking.createdAt || `${booking.bookingDate || "1970-01-01"}T${booking.bookingTime || "00:00"}`,
+    from: booking.email,
+    to: "JANKS Tailoring",
+    subject: booking.service || "Booking enquiry",
+    body: bookingMessage(booking),
+    orderId: null,
+  }));
+  for (const letter of doc.correspondence ?? []) {
+    items.push({
+      id: letter.id,
+      kind: "email",
+      direction: "out",
+      at: letter.at,
+      from: "JANKS Tailoring",
+      to: letter.to,
+      subject: letter.subject,
+      body: letter.body,
+      orderId: letter.orderId,
+    });
+  }
+  return items.sort((a, b) => b.at.localeCompare(a.at));
+}
+
+/**
+ * The address always comes from the open client's record.
+ * confirm must be true: the admin has reviewed recipient, subject and body.
+ */
+export function prepareClientEmail(input: {
+  confirm: boolean;
+  subject: string;
+  body: string;
+  clientEmail: string | null | undefined;
+}): { ok: true; to: string; subject: string; body: string } | { ok: false; error: string } {
+  const to = (input.clientEmail ?? "").trim();
+  if (!to.includes("@")) return { ok: false, error: "This client has no email address." };
+  if (!input.confirm) return { ok: false, error: "Review the recipient, subject and message before sending." };
+  const subject = input.subject.trim();
+  const body = input.body.trim();
+  if (!subject) return { ok: false, error: "Add a subject." };
+  if (!body) return { ok: false, error: "Write the message." };
+  if (subject.length > 200) return { ok: false, error: "The subject is too long." };
+  if (body.length > 5000) return { ok: false, error: "The message is too long." };
+  return { ok: true, to, subject, body };
 }

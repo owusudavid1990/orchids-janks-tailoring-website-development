@@ -45,3 +45,38 @@ export async function sendCrmDigest(reminders: Reminder[]): Promise<{ sent: bool
 function escape(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+
+/** Names of the settings a client email needs. Values are never returned. */
+export function clientMailMissing(): string[] {
+  const missing: string[] = [];
+  if (!process.env.SMTP_USER) missing.push("SMTP_USER");
+  if (!process.env.SMTP_PASS) missing.push("SMTP_PASS");
+  return missing;
+}
+
+/**
+ * Send one email to the open client, using the same Gmail path as the contact form.
+ * Does nothing when SMTP is not configured.
+ */
+export async function sendClientEmail(input: { to: string; subject: string; body: string }): Promise<{ sent: true } | { sent: false; missing: string[] }> {
+  const missing = clientMailMissing();
+  if (missing.length > 0) return { sent: false, missing };
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+  const replyTo = process.env.NOTIFY_EMAIL || process.env.SMTP_USER;
+  await transporter.sendMail({
+    from: `"JANKS Tailoring" <${process.env.SMTP_USER}>`,
+    to: input.to,
+    replyTo,
+    subject: input.subject,
+    text: input.body,
+    html: `
+      <div style="font-family:Georgia,serif;color:#111;max-width:640px;">
+        <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;color:#BDA055;">JANKS Tailoring</p>
+        <div style="font-size:15px;line-height:1.6;">${escape(input.body).replace(/\n/g, "<br/>")}</div>
+      </div>`,
+  });
+  return { sent: true };
+}

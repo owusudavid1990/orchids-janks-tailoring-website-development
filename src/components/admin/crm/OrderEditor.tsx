@@ -28,6 +28,7 @@ import {
   type OrderStatus,
   type PhotoMeta,
 } from "@/lib/crm/logic";
+import { Correspondence } from "@/components/admin/crm/Correspondence";
 import { FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
 
 interface Photo {
@@ -144,6 +145,7 @@ export function OrderEditor({
         {active?.id === "payment" ? <Payment order={order} onChange={onChange} balance={balance} /> : null}
         {active?.id === "timeline" ? <Timeline order={order} onChange={onChange} /> : null}
         {active?.id === "factory" ? <Factory order={order} onChange={onChange} /> : null}
+        {active?.id === "mail" ? <Correspondence clientId={clientId} orderId={order.id} /> : null}
       </div>
 
       {message ? <p className="mt-4 text-sm text-[#BDA055]">{message}</p> : null}
@@ -177,6 +179,7 @@ async function downloadExcel(clientId: string, orderId: string, name: string) {
 function sectionList(order: Order) {
   const items = [
     { id: "header", label: "Header" },
+    { id: "mail", label: "Mail" },
     { id: order.type === "suit" ? "jacket" : order.type, label: order.type === "suit" ? "Jacket" : order.type === "shirt" ? "Shirt" : "Coat" },
   ];
   if (order.type === "suit") {

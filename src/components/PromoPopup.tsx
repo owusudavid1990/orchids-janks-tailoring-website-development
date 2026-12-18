@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,10 +11,16 @@ const DISMISS_KEY = "janks-promo-welcome15-dismissed";
 const PROMO_CODE = "WELCOME15";
 
 export function PromoPopup() {
+  const pathname = usePathname();
+  const onAdmin = pathname?.startsWith("/admin") ?? false;
   const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (onAdmin) {
+      setVisible(false);
+      return;
+    }
     if (localStorage.getItem(DISMISS_KEY)) return;
 
     // Show once the visitor has engaged (scrolled ~60% of a screen) or has been here a
@@ -39,7 +46,9 @@ export function PromoPopup() {
     window.addEventListener("scroll", onScroll, { passive: true });
     timer = setTimeout(show, 20000);
     return cleanup;
-  }, []);
+  }, [onAdmin]);
+
+  if (onAdmin) return null;
 
   const dismiss = () => {
     setVisible(false);
