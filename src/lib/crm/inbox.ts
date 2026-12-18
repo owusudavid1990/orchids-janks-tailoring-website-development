@@ -1,6 +1,6 @@
 import { ImapFlow } from "imapflow";
 import { simpleParser } from "mailparser";
-import { extractAddress, type MailboxNote } from "@/lib/crm/logic";
+import { extractAddress, htmlToPlainText, type MailboxNote } from "@/lib/crm/logic";
 
 export type InboxState = "ready" | "unavailable" | "refused";
 
@@ -76,6 +76,8 @@ async function readBox(client: ImapFlow, path: string, email: string): Promise<M
       const from = parsed.from?.value.map((item) => item.address || "").filter(Boolean) ?? [];
       const to = addressList(parsed.to);
       const cc = addressList(parsed.cc);
+      const plain = (parsed.text || "").trim();
+      const html = typeof parsed.html === "string" ? parsed.html : "";
       notes.push({
         id: `mailbox:${parsed.messageId || `${path}:${message.uid}`}`,
         at: (parsed.date ?? new Date()).toISOString(),
@@ -83,7 +85,7 @@ async function readBox(client: ImapFlow, path: string, email: string): Promise<M
         to,
         cc,
         subject: parsed.subject || "",
-        body: (parsed.text || "").trim().slice(0, 4000),
+        body: (plain || htmlToPlainText(html)).slice(0, 4000),
       });
     }
     return notes;

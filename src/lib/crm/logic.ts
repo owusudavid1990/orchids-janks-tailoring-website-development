@@ -877,7 +877,7 @@ export interface CorrespondenceItem {
   id: string;
   kind: "booking" | "email";
   source: "booking" | "mailbox" | "contact" | "admin";
-  direction: "in" | "out";
+  direction: "in" | "out" | "other";
   at: string;
   from: string;
   to: string;
@@ -900,6 +900,39 @@ export interface MailboxNote {
 export function extractAddress(value: string): string {
   const match = value.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
   return match ? match[0].toLowerCase() : "";
+}
+
+const JANKS_MAILBOX = "jankstailoring@gmail.com";
+
+/** The JANKS mailbox is the published address, or whatever address SMTP_USER is. */
+export function isJanksMailbox(address: string, mailboxLogin?: string | null): boolean {
+  const key = emailKey(extractAddress(address) || address);
+  if (!key) return false;
+  if (key === emailKey(JANKS_MAILBOX)) return true;
+  const login = emailKey(extractAddress(mailboxLogin ?? "") || mailboxLogin);
+  return Boolean(login && key === login);
+}
+
+/** Readable text from an HTML-only message. Tags are removed, not shown. */
+export function htmlToPlainText(html: string): string {
+  const decoded = html
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n• ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, "\"")
+    .replace(/&#39;|&apos;/gi, "'");
+  return decoded
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
 }
 
 /** True only when the open client's address is a sender or recipient. */
@@ -932,20 +965,27 @@ export function correspondenceThread(
   bookings: BookingMatchInput[],
   mailbox: MailboxNote[] = [],
   clientEmail?: string | null,
+  mailboxLogin?: string | null,
 ): CorrespondenceItem[] {
   const matched = clientEmail ? mailbox.filter((note) => mailboxMatchesClient(note, clientEmail)) : [];
   const want = emailKey(clientEmail);
   const mailboxItems: CorrespondenceItem[] = matched.map((note) => {
-    const from = extractAddress(note.from);
-    const direction = from && from === want ? "in" as const : "out" as const;
+    const from = extractAddress(note.from) || note.from.trim();
+    const to = note.to.map((address) => extractAddress(address) || address.trim()).filter(Boolean).join(", ");
+    const fromKey = emailKey(from);
+    const direction = fromKey && fromKey === want
+      ? "in" as const
+      : isJanksMailbox(from, mailboxLogin)
+        ? "out" as const
+        : "other" as const;
     return {
       id: note.id,
       kind: "email",
       source: "mailbox",
       direction,
       at: note.at,
-      from: from || "JANKS Tailoring",
-      to: direction === "in" ? "JANKS Tailoring" : (clientEmail ?? "").trim(),
+      from: from || "(unknown sender)",
+      to: to || "(no recipient)",
       subject: note.subject.trim() || "(no subject)",
       body: note.body.trim() || "(no message text)",
       orderId: null,

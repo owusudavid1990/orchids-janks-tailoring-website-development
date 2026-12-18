@@ -25,7 +25,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   return NextResponse.json({
     email: bundle.client.email,
     inbox: { state: inbox.state, note: inbox.note ?? null },
-    items: correspondenceThread(bundle.doc, bookings, inbox.messages, bundle.client.email),
+    items: correspondenceThread(bundle.doc, bookings, inbox.messages, bundle.client.email, process.env.SMTP_USER),
   });
 }
 

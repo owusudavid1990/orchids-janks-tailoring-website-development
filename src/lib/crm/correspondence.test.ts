@@ -4,6 +4,7 @@ import {
   correspondenceThread,
   documentFromProfile,
   emptyDocument,
+  htmlToPlainText,
   mailboxMatchesClient,
   mergeCorrespondence,
   prepareClientEmail,
@@ -97,6 +98,33 @@ describe("client correspondence", () => {
     assert.equal(items.find((item) => item.subject === "Re: Cloth")?.to, "james@example.com");
     assert.equal(items.some((item) => item.body.includes("must not appear")), false);
     assert.equal(items.some((item) => item.from.includes("someoneelse") || item.to.includes("someoneelse")), false);
+  });
+
+  it("does not call a third-party sender Sent, and keeps their real addresses", () => {
+    const invoice: MailboxNote = {
+      id: "mailbox:xero",
+      at: "2026-12-12T09:00:00.000Z",
+      from: "messaging-service@post.xero.com",
+      to: ["nketia53@gmail.com"],
+      cc: [],
+      subject: "Invoice #JNKT-0001 from JANKS tailoring ltd is due",
+      body: "Amount due",
+    };
+    const [item] = correspondenceThread(emptyDocument(), [], [invoice], "nketia53@gmail.com", "jankstailoring@gmail.com");
+    assert.equal(item.direction, "other");
+    assert.equal(item.from, "messaging-service@post.xero.com");
+    assert.equal(item.to, "nketia53@gmail.com");
+  });
+
+  it("turns an HTML-only appointment into readable text", () => {
+    const text = htmlToPlainText(
+      "<html><body><p>Appointment Confirmed</p><p>Saturday, 19 December 2026 at 9:00 am</p><p>Service Consultation</p></body></html>",
+    );
+    assert.match(text, /Appointment Confirmed/);
+    assert.match(text, /Saturday, 19 December 2026 at 9:00 am/);
+    assert.equal(text.includes("<"), false);
+    assert.equal(htmlToPlainText("<style>p{color:red}</style><p>Dear Kwaku</p>").includes("color"), false);
+    assert.match(htmlToPlainText("<style>p{color:red}</style><p>Dear Kwaku</p>"), /Dear Kwaku/);
   });
 
   it("does not show mailbox mail when the client has no address", () => {

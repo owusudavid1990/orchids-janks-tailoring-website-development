@@ -170,7 +170,9 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
 function itemLabel(item: CorrespondenceItem): string {
   if (item.source === "booking") return "Booking";
   if (item.source === "contact") return "Contact form";
-  return item.direction === "in" ? "Received" : "Sent";
+  if (item.direction === "in") return "Received";
+  if (item.direction === "out") return "Sent";
+  return "In mailbox";
 }
 
 function formatWhen(value: string): string {
