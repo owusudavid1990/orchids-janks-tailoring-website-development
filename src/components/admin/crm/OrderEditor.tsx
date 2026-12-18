@@ -16,6 +16,7 @@ import {
   quantityChoices,
 } from "@/lib/crm/catalogue";
 import {
+  agreementReadiness,
   bellyWarning,
   formatMoney,
   missingRequirements,
@@ -70,6 +71,7 @@ export function OrderEditor({
   const active = sections.find((item) => item.id === section) ?? sections[0];
   const missing = missingRequirements(order, clientName);
   const balance = orderBalance(order.payment);
+  const agreement = agreementReadiness(order);
 
   const setHeader = (key: string, value: string) => onChange({ ...order, header: { ...order.header, [key]: value } });
   const setStyle = (id: string, value: string | string[]) => onChange({ ...order, style: { ...order.style, [id]: value } });
@@ -84,9 +86,16 @@ export function OrderEditor({
             {order.type}
           </p>
           <h1 className="mt-1 font-cinzel text-3xl">{order.orderNo || "New order"}</h1>
+          <p className={`mt-2 max-w-xl text-sm ${agreement.ready ? "text-[#BDA055]" : "text-amber-100/90"}`}>{agreement.reason}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusChip status={order.status} />
+          <Link
+            href={`/admin/clients/${clientId}/orders/${order.id}/agreement`}
+            className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#BDA055]/60 hover:text-[#BDA055]"
+          >
+            Agreement
+          </Link>
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/card`, "_blank")}>PDF card</GhostButton>
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/ticket`, "_blank")}>Factory ticket</GhostButton>
           <GhostButton onClick={() => downloadExcel(clientId, order.id, order.orderNo || order.type)}>Excel</GhostButton>

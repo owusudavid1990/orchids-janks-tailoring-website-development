@@ -621,3 +621,204 @@ export function clientInitials(first: string, last?: string | null): string {
   const b = (last ?? "").trim().charAt(0);
   return (a + b).toUpperCase() || "•";
 }
+
+/**
+ * When the admin may operate the final service agreement for one order.
+ *
+ * The Measure tab is filled when every body measurement for the garments on
+ * that order has a number. A suit with no vest does not need vest figures.
+ * Production is about to begin once the order is Ordered (sent to the
+ * workroom) or already further along. Cancelled orders stay closed.
+ *
+ * The PDF and Word file are the approved agreement. These lines only show
+ * the client and order details that belong in its blank fields.
+ */
+
+export const AGREEMENT_FILES = {
+  pdf: {
+    filename: "JANKS_Service_Agreement_logo.pdf",
+    contentType: "application/pdf",
+  },
+  docx: {
+    filename: "JANKS_Service_Agreement_logo.docx",
+    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+} as const;
+
+export type AgreementFileKind = keyof typeof AGREEMENT_FILES;
+
+/** Ordered is the workroom handoff. Later statuses keep the agreement available. */
+const AGREEMENT_PRODUCTION_STATUSES: OrderStatus[] = [
+  "ordered",
+  "in_production",
+  "fitting_1",
+  "fitting_2",
+  "ready",
+  "delivered",
+];
+
+const AGREEMENT_GROUP_LABEL: Record<string, string> = {
+  jacket: "Jacket",
+  trousers: "Trousers",
+  vest: "Vest",
+  shirt: "Shirt",
+  coat: "Coat",
+};
+
+export interface MissingMeasurement {
+  group: string;
+  part: string;
+}
+
+export interface AgreementReadiness {
+  ready: boolean;
+  measurementsFilled: boolean;
+  productionAboutToBegin: boolean;
+  missing: MissingMeasurement[];
+  reason: string;
+}
+
+export interface AgreementParty {
+  name: string;
+  phone: string | null;
+  email: string | null;
+  address: string;
+}
+
+export interface AgreementDetail {
+  label: string;
+  value: string;
+}
+
+export function agreementFileUrl(clientId: string, orderId: string, file: AgreementFileKind, download = false): string {
+  const params = new URLSearchParams({ file });
+  if (download) params.set("download", "1");
+  return `/api/admin/crm/clients/${encodeURIComponent(clientId)}/orders/${encodeURIComponent(orderId)}/agreement?${params}`;
+}
+
+export function measurementGroupsForAgreement(order: Order): string[] {
+  if (order.type === "shirt") return ["shirt"];
+  if (order.type === "coat") return ["coat"];
+  const qty = Number(order.header.vestQty);
+  const groups = ["jacket", "trousers"];
+  if (Number.isFinite(qty) && qty > 0) groups.push("vest");
+  return groups;
+}
+
+export function missingMeasurements(order: Order): MissingMeasurement[] {
+  const missing: MissingMeasurement[] = [];
+  for (const group of measurementGroupsForAgreement(order)) {
+    const label = AGREEMENT_GROUP_LABEL[group] ?? group;
+    const block = order.measurements[group];
+    if (!block || block.points.length === 0) {
+      missing.push({ group: label, part: "No measurements entered" });
+      continue;
+    }
+    for (const point of block.points) {
+      if (point.body == null || Number.isNaN(point.body)) missing.push({ group: label, part: point.part });
+    }
+  }
+  return missing;
+}
+
+export function agreementReadiness(order: Order): AgreementReadiness {
+  const missing = missingMeasurements(order);
+  const measurementsFilled = missing.length === 0;
+  const productionAboutToBegin = AGREEMENT_PRODUCTION_STATUSES.includes(order.status);
+  const ready = measurementsFilled && productionAboutToBegin;
+  let reason: string;
+  if (!measurementsFilled) {
+    reason = "Measurements are still missing, so this agreement is not ready to operate.";
+  } else if (order.status === "cancelled") {
+    reason = "This order is cancelled, so the agreement is not operated.";
+  } else if (!productionAboutToBegin) {
+    reason = "Measurements are filled. The agreement can be operated once this order is set to Ordered, when it is sent to the workroom and production is about to begin.";
+  } else if (order.status === "ordered") {
+    reason = "Measurements are filled and this order is Ordered, so production is about to begin. The agreement can be viewed and downloaded.";
+  } else {
+    reason = `Measurements are filled and the order status is ${statusLabel(order.status)}. The agreement can be viewed and downloaded.`;
+  }
+  return { ready, measurementsFilled, productionAboutToBegin, missing, reason };
+}
+
+function recordedValue(value: string | null | undefined): string {
+  const text = (value ?? "").trim();
+  return text || "Not recorded";
+}
+
+function agreementGarmentLine(order: Order): string {
+  if (order.type === "suit") {
+    const vest = Number(order.header.vestQty);
+    const vestText = Number.isFinite(vest) && vest > 0 ? `vest ${order.header.vestQty}` : "no vest";
+    return `Suit — jacket ${order.header.jacketQty || "1"}, trousers ${order.header.pantsQty || "1"}, ${vestText}`;
+  }
+  if (order.type === "shirt") return `Shirt — quantity ${order.header.quantity || "1"}`;
+  return `Coat — quantity ${order.header.quantity || "1"}`;
+}
+
+function agreementClothLine(order: Order): string {
+  const pairs: [string, string | undefined][] = order.type === "shirt"
+    ? [
+        ["Fabric", order.header.fabricCode],
+        ["Buttons", order.header.buttonCode],
+        ["Contrast fabric", order.header.contrastFabricCode],
+      ]
+    : order.type === "coat"
+      ? [
+          ["Fabric", order.header.jacketFabricCode],
+          ["Lining", order.header.liningCode],
+          ["Buttons", order.header.jacketButtons],
+          ["Satin", order.header.tuxedoSatinColor],
+        ]
+      : [
+          ["Jacket fabric", order.header.jacketFabricCode],
+          ["Trousers fabric", order.header.pantsFabric],
+          ["Lining", order.header.liningCode],
+          ["Jacket buttons", order.header.jacketButtons],
+          ["Trousers buttons", order.header.pantsButtons],
+        ];
+  const filled = pairs.filter((pair): pair is [string, string] => Boolean(pair[1]?.trim()));
+  if (filled.length === 0) return "Not recorded";
+  return filled.map(([label, value]) => `${label}: ${value.trim()}`).join(" · ");
+}
+
+function agreementSplitPrice(price: number | null): { deposit: string; balance: string } {
+  if (price == null || Number.isNaN(price)) return { deposit: "Not recorded", balance: "Not recorded" };
+  const deposit = roundMoney(price * 0.7);
+  return { deposit: formatMoney(deposit), balance: formatMoney(roundMoney(price - deposit)) };
+}
+
+export function agreementDetails(order: Order, party: AgreementParty): AgreementDetail[] {
+  const consultation = order.timeline
+    .filter((event) => event.status === "consultation" && event.at)
+    .map((event) => event.at)
+    .sort()[0];
+  const split = agreementSplitPrice(order.payment.price);
+  const lines: AgreementDetail[] = [
+    { label: "Agreement reference", value: recordedValue(order.orderNo) },
+    { label: "Date", value: recordedValue(order.orderDate) },
+    { label: "Customer name", value: recordedValue(party.name) },
+    { label: "Customer phone", value: recordedValue(party.phone) },
+    { label: "Customer email", value: recordedValue(party.email) },
+    { label: "Consultation date", value: recordedValue(consultation) },
+    { label: "Service", value: "Not recorded on this order" },
+    { label: "Garment", value: agreementGarmentLine(order) },
+    { label: "Occasion", value: "Not recorded on this order" },
+    { label: "Required-by date", value: recordedValue(order.deliveryDate) },
+    { label: "Cloth", value: "Not recorded whether this is JANKS cloth or the customer’s own" },
+    { label: "Cloth, lining and trims", value: agreementClothLine(order) },
+    { label: "Style details", value: "Recorded on this order’s style tabs" },
+    { label: "Agreed price", value: order.payment.price == null ? "Not recorded" : formatMoney(order.payment.price) },
+    { label: "Deposit, 70%", value: split.deposit },
+    { label: "Balance, 30%", value: split.balance },
+    { label: "Deposit recorded on the order", value: order.payment.deposit == null ? "Not recorded" : formatMoney(order.payment.deposit) },
+    { label: "Custom shirt add-on", value: order.type === "shirt" ? "Yes — this order is a shirt" : "Not recorded on this order" },
+    { label: "Customer’s own cloth", value: "Not recorded on this order" },
+    { label: "Agreed completion or delivery date", value: recordedValue(order.deliveryDate) },
+    { label: "Delivery address", value: recordedValue(party.address) },
+  ];
+  if (order.specialRequirements.trim()) {
+    lines.push({ label: "Special requirements", value: order.specialRequirements.trim() });
+  }
+  return lines;
+}

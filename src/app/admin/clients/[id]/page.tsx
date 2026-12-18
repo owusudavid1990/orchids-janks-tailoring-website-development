@@ -10,6 +10,7 @@ import { resizeImageFile } from "@/lib/resize-image";
 import { bodyFields, catalogueImageUrl, illustrationNote, measurementIllustration } from "@/lib/crm/catalogue";
 import { Lightbox, OptionCards } from "@/components/admin/crm/pieces";
 import {
+  agreementReadiness,
   bellyWarning,
   formatMoney,
   orderBalance,
@@ -221,18 +222,24 @@ function Orders({ doc, clientId, onCreate }: { doc: CrmDocument; clientId: strin
       </div>
       {doc.orders.length === 0 ? <EmptyState title="No orders yet" body="A suit can include trousers and a vest. A shirt and a coat are their own orders." /> : (
         <div className="space-y-3">
-          {doc.orders.map((order) => (
+          {doc.orders.map((order) => {
+            const agreement = agreementReadiness(order);
+            return (
             <Link key={order.id} href={`/admin/clients/${clientId}/orders/${order.id}`} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4 hover:border-[#BDA055]/50">
               <div>
                 <p className="font-cinzel text-lg">{orderLabel(order)}</p>
                 <p className="text-sm text-white/45">{order.orderDate || "No order date"}{order.deliveryDate ? ` · deliver ${order.deliveryDate}` : ""}</p>
+                <p className={`mt-1 text-xs ${agreement.ready ? "text-[#BDA055]" : "text-white/40"}`}>
+                  {agreement.ready ? "Agreement ready" : !agreement.measurementsFilled ? "Agreement: measurements still missing" : order.status === "cancelled" ? "Agreement not operated" : "Agreement waits until the order is Ordered"}
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
                 <StatusChip status={order.status} />
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
