@@ -1,6 +1,6 @@
 import { ImapFlow } from "imapflow";
 import { simpleParser } from "mailparser";
-import { extractAddress, htmlToPlainText, type MailboxNote } from "@/lib/crm/logic";
+import { extractAddress, mailboxMessageBody, type MailboxNote } from "@/lib/crm/logic";
 
 export type InboxState = "ready" | "unavailable" | "refused";
 
@@ -72,21 +72,26 @@ async function readBox(client: ImapFlow, path: string, email: string): Promise<M
     const notes: MailboxNote[] = [];
     for await (const message of client.fetch(recent, { source: true, uid: true }, { uid: true })) {
       if (!message.source) continue;
-      const parsed = await simpleParser(message.source);
-      const from = parsed.from?.value.map((item) => item.address || "").filter(Boolean) ?? [];
-      const to = addressList(parsed.to);
-      const cc = addressList(parsed.cc);
-      const plain = (parsed.text || "").trim();
-      const html = typeof parsed.html === "string" ? parsed.html : "";
-      notes.push({
-        id: `mailbox:${parsed.messageId || `${path}:${message.uid}`}`,
-        at: (parsed.date ?? new Date()).toISOString(),
-        from: from[0] || "",
-        to,
-        cc,
-        subject: parsed.subject || "",
-        body: (plain || htmlToPlainText(html)).slice(0, 4000),
-      });
+      try {
+        const parsed = await simpleParser(message.source);
+        const from = parsed.from?.value.map((item) => item.address || "").filter(Boolean) ?? [];
+        const to = addressList(parsed.to);
+        const cc = addressList(parsed.cc);
+        const plain = (parsed.text || "").trim();
+        const html = typeof parsed.html === "string" ? parsed.html : "";
+        const hasImage = (parsed.attachments ?? []).some((item) => String(item.contentType || "").toLowerCase().startsWith("image/"));
+        notes.push({
+          id: `mailbox:${parsed.messageId || `${path}:${message.uid}`}`,
+          at: (parsed.date ?? new Date()).toISOString(),
+          from: from[0] || "",
+          to,
+          cc,
+          subject: parsed.subject || "",
+          body: mailboxMessageBody(plain, html, hasImage).slice(0, 4000),
+        });
+      } catch (err) {
+        console.error("[inbox] skipped one message:", redact(err));
+      }
     }
     return notes;
   } finally {

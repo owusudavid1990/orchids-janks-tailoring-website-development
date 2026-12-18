@@ -913,26 +913,80 @@ export function isJanksMailbox(address: string, mailboxLogin?: string | null): b
   return Boolean(login && key === login);
 }
 
+const HTML_CONVERT_LIMIT = 200_000;
+
+/** Drop inlined data: URIs before any regular expression touches the HTML. */
+export function stripDataUris(html: string): { html: string; hadImage: boolean } {
+  const parts: string[] = [];
+  let hadImage = false;
+  let i = 0;
+  const lower = html.toLowerCase();
+  while (i < html.length) {
+    const at = lower.indexOf("data:", i);
+    if (at < 0) {
+      parts.push(html.slice(i));
+      break;
+    }
+    parts.push(html.slice(i, at));
+    const isImage = lower.startsWith("data:image", at);
+    let end = at + 5;
+    while (end < html.length) {
+      const code = html.charCodeAt(end);
+      if (code === 34 || code === 39 || code === 62 || code === 32 || code === 9 || code === 10 || code === 13) break;
+      end++;
+    }
+    if (end - at > 80) {
+      if (isImage) hadImage = true;
+      i = end;
+    } else {
+      parts.push(html.slice(at, at + 5));
+      i = at + 5;
+    }
+  }
+  return { html: parts.join(""), hadImage };
+}
+
 /** Readable text from an HTML-only message. Tags are removed, not shown. */
 export function htmlToPlainText(html: string): string {
-  const decoded = html
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n")
-    .replace(/<li[^>]*>/gi, "\n• ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, "\"")
-    .replace(/&#39;|&apos;/gi, "'");
-  return decoded
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
+  try {
+    const stripped = stripDataUris(html);
+    const capped = stripped.html.length > HTML_CONVERT_LIMIT ? stripped.html.slice(0, HTML_CONVERT_LIMIT) : stripped.html;
+    const decoded = capped
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n")
+      .replace(/<li[^>]*>/gi, "\n• ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, "\"")
+      .replace(/&#39;|&apos;/gi, "'");
+    const text = decoded
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+    if (text) return text;
+    if (stripped.hadImage) return "This message contains an image.";
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+/** Plain text for one mailbox message. An image-only note does not throw. */
+export function mailboxMessageBody(plain: string, html: string, hasImage = false): string {
+  try {
+    const text = plain.trim() || htmlToPlainText(html);
+    if (text && text !== "This message contains an image.") return text;
+    if (text === "This message contains an image." || hasImage) return "This message contains an image.";
+    return "";
+  } catch {
+    return hasImage ? "This message contains an image." : "";
+  }
 }
 
 /** True only when the open client's address is a sender or recipient. */

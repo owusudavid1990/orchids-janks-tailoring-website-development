@@ -127,6 +127,16 @@ describe("client correspondence", () => {
     assert.match(htmlToPlainText("<style>p{color:red}</style><p>Dear Kwaku</p>"), /Dear Kwaku/);
   });
 
+  it("does not scan an inlined image, and says the message contains one", () => {
+    const huge = `<img src="data:image/jpeg;base64,${"A".repeat(2_000_000)}">`;
+    const text = htmlToPlainText(huge);
+    assert.equal(text, "This message contains an image.");
+    assert.equal(text.includes("AAAA"), false);
+    const withWords = htmlToPlainText(`<p>Appointment Confirmed</p>${huge}`);
+    assert.match(withWords, /Appointment Confirmed/);
+    assert.equal(withWords.includes("AAAA"), false);
+  });
+
   it("does not show mailbox mail when the client has no address", () => {
     const note: MailboxNote = {
       id: "mailbox:1",
