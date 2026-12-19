@@ -95,6 +95,7 @@ const nextConfig: NextConfig = {
     "/api/admin/crm/catalogue/[...path]": ["./src/data/crm-images/**/*"],
     "/api/admin/crm/illustrations/[...path]": ["./src/data/crm-webp/**/*"],
     "/api/admin/crm/clients/[id]/orders/[orderId]/agreement": ["./src/data/admin-documents/**/*"],
+    "/api/admin/crm/clients/[id]/orders/[orderId]/invoice": ["./src/data/admin-documents/fonts/**/*"],
   },
   typescript: {
     ignoreBuildErrors: true,

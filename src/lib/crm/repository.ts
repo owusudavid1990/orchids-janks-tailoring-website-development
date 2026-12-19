@@ -30,6 +30,7 @@ import {
   type ClientLetter,
   type CrmDocument,
   type AgreementForm,
+  type InvoiceForm,
   type Order,
   type PhotoMeta,
   type Reminder,
@@ -441,9 +442,28 @@ export async function saveOrderAgreement(clientId: string, orderId: string, agre
   return order;
 }
 
+/**
+ * Stores the invoice on this order inside the client record.
+ * Passing null clears a saved invoice so the page fills from the client and the order again.
+ * The client profile, the order number, and the order payment are left as they are.
+ */
+export async function saveOrderInvoice(clientId: string, orderId: string, invoice: InvoiceForm | null, email: string): Promise<Order> {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  const order = bundle.doc.orders.find((item) => item.id === orderId);
+  if (!order) throw new Error("Order not found");
+  if (invoice) order.invoice = invoice;
+  else delete order.invoice;
+  order.updatedAt = new Date().toISOString();
+  await persist(clientId, bundle.doc, email, `Invoice ${order.orderNo || order.type}`);
+  return order;
+}
+
 export async function upsertOrder(clientId: string, order: Order, email: string) {
   const bundle = await loadClientBundle(clientId);
   if (!bundle) throw new Error("Client not found");
+  const previous = bundle.doc.orders.find((item) => item.id === order.id);
+  if (previous?.invoice && order.invoice === undefined) order.invoice = previous.invoice;
   const orders = bundle.doc.orders.filter((item) => item.id !== order.id);
   orders.unshift(order);
   bundle.doc.orders = orders;

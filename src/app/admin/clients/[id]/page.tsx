@@ -32,7 +32,7 @@ interface Booking {
   reference?: string;
 }
 
-const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings", "Mail"] as const;
+const TABS = ["Overview", "Orders", "Shape", "Measure", "Photos", "Bookings", "Mail", "Invoice"] as const;
 
 export default function ClientProfilePage() {
   const params = useParams();
@@ -200,8 +200,9 @@ export default function ClientProfilePage() {
           {tab === "Photos" ? <Photos photos={photos} onUpload={upload} /> : null}
           {tab === "Bookings" ? <Bookings clientId={clientId} bookings={bookings} orders={doc.orders} onChange={load} onDelete={removeBooking} /> : null}
           {tab === "Mail" ? <Correspondence clientId={clientId} /> : null}
+          {tab === "Invoice" ? <Invoices doc={doc} clientId={clientId} /> : null}
         </div>
-        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" && tab !== "Mail" ? (
+        {tab !== "Orders" && tab !== "Photos" && tab !== "Bookings" && tab !== "Mail" && tab !== "Invoice" ? (
           <GoldButton className="mt-6" disabled={saving} onClick={save}>{saving ? "Saving…" : "Save client"}</GoldButton>
         ) : null}
       </section>
@@ -269,6 +270,12 @@ function Orders({ doc, clientId, onCreate, onDelete }: { doc: CrmDocument; clien
               <div className="flex items-center gap-3">
                 <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
                 <StatusChip status={order.status} />
+                <Link
+                  href={`/admin/clients/${clientId}/orders/${order.id}/invoice`}
+                  className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#BDA055]/60 hover:text-[#BDA055]"
+                >
+                  Invoice
+                </Link>
                 <DeleteButton onClick={() => onDelete(order)}>Delete</DeleteButton>
               </div>
             </div>
@@ -276,6 +283,31 @@ function Orders({ doc, clientId, onCreate, onDelete }: { doc: CrmDocument; clien
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+function Invoices({ doc, clientId }: { doc: CrmDocument; clientId: string }) {
+  if (doc.orders.length === 0) {
+    return <EmptyState title="No invoices yet" body="Open an order for this client, then create the invoice from that order. The client’s name, email, phone, and order number are filled in there." />;
+  }
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-white/55">Each invoice belongs to one order. Open the order you are working on, and the client details are already filled in.</p>
+      {doc.orders.map((order) => (
+        <div key={order.id} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4">
+          <div className="min-w-0 flex-1">
+            <p className="font-cinzel text-lg">{orderLabel(order)}</p>
+            <p className="text-sm text-white/45">{order.invoice ? "Invoice saved on this order" : "No invoice saved yet"}</p>
+          </div>
+          <Link
+            href={`/admin/clients/${clientId}/orders/${order.id}/invoice`}
+            className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#BDA055]/60 hover:text-[#BDA055]"
+          >
+            {order.invoice ? "Open invoice" : "Create invoice"}
+          </Link>
+        </div>
+      ))}
     </div>
   );
 }

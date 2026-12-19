@@ -31,6 +31,7 @@ import {
   type PhotoMeta,
 } from "@/lib/crm/logic";
 import { Correspondence } from "@/components/admin/crm/Correspondence";
+import { InvoiceEditor } from "@/components/admin/crm/InvoiceEditor";
 import { confirmDelete, DeleteButton, FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
 
 interface Photo {
@@ -123,6 +124,12 @@ export function OrderEditor({
           >
             Agreement
           </Link>
+          <Link
+            href={`/admin/clients/${clientId}/orders/${order.id}/invoice`}
+            className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase text-white/75 transition hover:border-[#BDA055]/60 hover:text-[#BDA055]"
+          >
+            Invoice
+          </Link>
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/card`, "_blank")}>PDF card</GhostButton>
           <GhostButton onClick={() => window.open(`/admin/clients/${clientId}/orders/${order.id}/ticket`, "_blank")}>Factory ticket</GhostButton>
           <GhostButton onClick={() => downloadExcel(clientId, order.id, order.orderNo || order.type)}>Excel</GhostButton>
@@ -173,6 +180,7 @@ export function OrderEditor({
         {active?.id === "timeline" ? <Timeline order={order} onChange={onChange} /> : null}
         {active?.id === "factory" ? <Factory order={order} onChange={onChange} /> : null}
         {active?.id === "mail" ? <Correspondence clientId={clientId} orderId={order.id} /> : null}
+        {active?.id === "invoice" ? <InvoiceEditor clientId={clientId} orderId={order.id} embedded /> : null}
       </div>
 
       {actionError ? <p className="mt-4 text-sm text-amber-100">{actionError}</p> : null}
@@ -208,6 +216,7 @@ function sectionList(order: Order) {
   const items = [
     { id: "header", label: "Header" },
     { id: "mail", label: "Mail" },
+    { id: "invoice", label: "Invoice" },
     { id: order.type === "suit" ? "jacket" : order.type, label: order.type === "suit" ? "Jacket" : order.type === "shirt" ? "Shirt" : "Coat" },
   ];
   if (order.type === "suit") {
