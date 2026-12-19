@@ -66,8 +66,8 @@ function invoiceNotes(value: string | null | undefined): string {
   return (value ?? "").replace(/\r\n/g, "\n").trim();
 }
 
-export function emptyInvoiceLine(): InvoiceLineItem {
-  return { id: newId(), description: "", quantity: 1, unitPrice: null };
+export function emptyInvoiceLine(id = newId()): InvoiceLineItem {
+  return { id, description: "", quantity: 1, unitPrice: null };
 }
 
 export function invoiceLineAmount(item: InvoiceLineItem): number | null {
@@ -90,12 +90,11 @@ export function formatInvoiceMoney(amount: number | null): string {
 
 /**
  * Fresh invoice for the open order. Client name, email, phone, order reference
- * and today's date are filled in. Line prices are left blank. A deposit already
- * recorded on the order is copied as the amount paid. Bank and VAT stay blank.
+ * and today's date are filled in. Line prices and the amount paid are left blank
+ * so the admin enters them. Bank and VAT stay blank.
  */
 export function invoiceSource(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
   const orderNo = invoiceText(order.orderNo);
-  const deposit = order.payment.deposit;
   return {
     invoiceNumber: orderNo,
     date: londonToday(now),
@@ -113,8 +112,8 @@ export function invoiceSource(order: Order, party: InvoiceParty, now = new Date(
     accountName: "",
     sortCode: "",
     accountNumber: "",
-    lineItems: [emptyInvoiceLine()],
-    amountPaid: deposit == null || Number.isNaN(deposit) ? null : roundMoney(deposit),
+    lineItems: [emptyInvoiceLine("line-1")],
+    amountPaid: null,
     notes: "",
   };
 }

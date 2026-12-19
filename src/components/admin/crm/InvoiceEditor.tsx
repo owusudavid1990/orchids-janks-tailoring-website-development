@@ -97,10 +97,11 @@ export function InvoiceEditor({
   };
   const saved = order ? resolveInvoiceForm(order, party) : null;
   const savedKey = saved ? JSON.stringify(saved) : "";
-  if (savedKey !== synced) {
+  useEffect(() => {
+    if (savedKey === synced) return;
     setSynced(savedKey);
     setFields(savedKey ? JSON.parse(savedKey) as InvoiceForm : null);
-  }
+  }, [savedKey, synced]);
 
   const dirty = Boolean(fields && saved && JSON.stringify(fields) !== JSON.stringify(saved));
   const total = fields ? invoiceTotal(fields.lineItems) : 0;
@@ -345,8 +346,8 @@ export function InvoicePaper({ form, example }: { form: InvoiceForm; example?: b
   const bank = [form.bankName, form.accountName, form.sortCode ? `Sort code ${form.sortCode}` : "", form.accountNumber ? `Account ${form.accountNumber}` : ""].filter(Boolean);
 
   return (
-    <article className="invoice-paper mx-auto max-w-3xl bg-white px-6 py-8 text-black print:max-w-none print:px-0">
-      <header className="flex items-end justify-between border-b border-[#BDA055] pb-4">
+    <article className="invoice-paper mx-auto max-w-3xl bg-white px-6 py-8 pb-24 text-black print:max-w-none print:px-0 print:pb-8">
+      <header className="flex flex-col gap-2 border-b border-[#BDA055] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#8a7040]">JANKS Tailoring</p>
           <h2 className="font-cinzel text-3xl">Invoice</h2>
@@ -371,9 +372,9 @@ export function InvoicePaper({ form, example }: { form: InvoiceForm; example?: b
         <thead>
           <tr className="border-b border-black/15 text-[10px] tracking-[0.14em] uppercase text-black/45">
             <th className="py-2 font-normal">Description</th>
-            <th className="py-2 font-normal">Qty</th>
-            <th className="py-2 font-normal">Unit price</th>
-            <th className="py-2 text-right font-normal">Amount</th>
+            <th className="whitespace-nowrap py-2 font-normal">Qty</th>
+            <th className="whitespace-nowrap py-2 font-normal">Unit price</th>
+            <th className="whitespace-nowrap py-2 text-right font-normal">Amount</th>
           </tr>
         </thead>
         <tbody>

@@ -57,13 +57,14 @@ describe("order invoice", () => {
     assert.equal(source.lineItems.length, 1);
     assert.equal(source.lineItems[0].description, "");
     assert.equal(source.lineItems[0].unitPrice, null);
-    assert.equal(source.amountPaid, 800);
+    assert.equal(source.amountPaid, null);
     assert.equal(invoiceTotal(source.lineItems), 0);
+    assert.equal(source.lineItems[0].id, "line-1");
+    assert.deepEqual(invoiceSource(suit(), party, new Date("2026-12-19T12:00:00Z")), source);
   });
 
   it("leaves a missing phone blank and does not copy the order price onto a line", () => {
     const order = suit();
-    order.payment.deposit = null;
     const source = invoiceSource(order, { ...party, phone: "  " }, new Date("2026-12-19T12:00:00Z"));
     assert.equal(source.phone, "");
     assert.equal(source.amountPaid, null);

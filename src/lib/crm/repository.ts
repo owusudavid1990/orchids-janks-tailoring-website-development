@@ -78,7 +78,10 @@ interface FixtureRow {
   photos: CrmPhoto[];
 }
 
-const fixture = new Map<string, FixtureRow>();
+/** Shared across Next.js route modules so a local fixture save is visible on the next read. */
+const fixtureHost = globalThis as typeof globalThis & { __janksCrmFixture?: Map<string, FixtureRow> };
+const fixture = fixtureHost.__janksCrmFixture ?? new Map<string, FixtureRow>();
+fixtureHost.__janksCrmFixture = fixture;
 
 function ensureFixture() {
   if (fixture.size > 0) return;
