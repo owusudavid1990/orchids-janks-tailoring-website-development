@@ -26,7 +26,7 @@ describe("client mail attachments", () => {
     }
   });
 
-  it("rejects unsafe types, empty files, and totals over 18 MB", () => {
+  it("rejects unsafe types, empty files, and totals over 4 MB", () => {
     assert.equal(validateMailAttachmentMeta([{ name: "payload.exe", size: 20, type: "application/x-msdownload" }]).ok, false);
     assert.equal(validateMailAttachmentMeta([{ name: "page.html", size: 20, type: "text/html" }]).ok, false);
     assert.equal(validateMailAttachmentMeta([{ name: "icon.svg", size: 20, type: "image/svg+xml" }]).ok, false);
@@ -37,18 +37,27 @@ describe("client mail attachments", () => {
       type: "application/pdf",
     }));
     assert.equal(validateMailAttachmentMeta(tooMany).ok, false);
+    assert.equal(MAIL_ATTACHMENT_MAX_TOTAL_BYTES, 4 * 1024 * 1024);
     const over = validateMailAttachmentMeta([
       { name: "large.pdf", size: MAIL_ATTACHMENT_MAX_TOTAL_BYTES, type: "application/pdf" },
       { name: "extra.pdf", size: 1, type: "application/pdf" },
     ]);
     assert.equal(over.ok, false);
-    if (!over.ok) assert.match(over.error, /18 MB/);
+    if (!over.ok) {
+      assert.match(over.error, /4 MB/);
+      assert.match(over.error, /or less/);
+    }
+    const oneTooBig = validateMailAttachmentMeta([
+      { name: "huge.pdf", size: 4 * 1024 * 1024 + 1, type: "application/pdf" },
+    ]);
+    assert.equal(oneTooBig.ok, false);
+    if (!oneTooBig.ok) assert.match(oneTooBig.error, /4 MB/);
   });
 
   it("strips a path from the file name and formats the size", () => {
     assert.equal(mailAttachmentFilename("../../secret/cloth sample.pdf"), "cloth sample.pdf");
     assert.equal(formatMailAttachmentSize(2048), "2.0 KB");
-    assert.equal(formatMailAttachmentSize(18 * 1024 * 1024), "18 MB");
+    assert.equal(formatMailAttachmentSize(4 * 1024 * 1024), "4 MB");
   });
 
   it("reads allowed files and refuses a renamed executable", async () => {
@@ -118,6 +127,8 @@ describe("client mail attachments", () => {
     assert.match(compose, /Choose files/);
     assert.match(compose, /Review before sending/);
     assert.match(compose, /Attachments/);
+    assert.match(compose, /MAIL_ATTACHMENT_MAX_TOTAL_BYTES/);
+    assert.equal(compose.includes("18 MB"), false);
     const loadStart = compose.indexOf("const load = useCallback");
     const loadEnd = compose.indexOf("useEffect(() => { load(); }", loadStart);
     const loadFn = compose.slice(loadStart, loadEnd);

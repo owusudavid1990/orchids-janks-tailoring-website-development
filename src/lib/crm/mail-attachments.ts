@@ -4,9 +4,12 @@
  */
 
 export const MAIL_ATTACHMENT_MAX_COUNT = 10;
-/** Gmail SMTP accepts about 25 MB after encoding. 18 MB of files stays under that. */
-export const MAIL_ATTACHMENT_MAX_TOTAL_BYTES = 18 * 1024 * 1024;
-export const MAIL_ATTACHMENT_MAX_FILE_BYTES = 18 * 1024 * 1024;
+/**
+ * Vercel Functions reject request bodies over 4.5 MB.
+ * 4 MB of files leaves room for the rest of the multipart form.
+ */
+export const MAIL_ATTACHMENT_MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+export const MAIL_ATTACHMENT_MAX_FILE_BYTES = 4 * 1024 * 1024;
 export const MAIL_ATTACHMENT_MAX_NAME = 180;
 
 export const MAIL_ATTACHMENT_ACCEPT = [
@@ -71,7 +74,8 @@ export function formatMailAttachmentSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
   if (bytes < 1024) return `${Math.round(bytes)} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`;
+  const megabytes = bytes / (1024 * 1024);
+  return `${Number.isInteger(megabytes) ? megabytes.toFixed(0) : megabytes.toFixed(1)} MB`;
 }
 
 export function mailAttachmentFilename(name: string): string {

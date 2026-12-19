@@ -8,6 +8,7 @@ import type { CorrespondenceItem } from "@/lib/crm/logic";
 import {
   MAIL_ATTACHMENT_ACCEPT,
   MAIL_ATTACHMENT_MAX_COUNT,
+  MAIL_ATTACHMENT_MAX_FILE_BYTES,
   MAIL_ATTACHMENT_MAX_TOTAL_BYTES,
   formatMailAttachmentSize,
   validateMailAttachmentMeta,
@@ -275,7 +276,7 @@ export function Correspondence({ clientId, orderId }: { clientId: string; orderI
         <div id="client-mail-attachments" className="space-y-3">
           <FieldLabel>Attachments</FieldLabel>
           <p className="text-xs text-white/40">
-            Documents, images, and PDFs. Up to {MAIL_ATTACHMENT_MAX_COUNT} files, {formatMailAttachmentSize(MAIL_ATTACHMENT_MAX_TOTAL_BYTES)} in total.
+            Documents, images, and PDFs. Up to {MAIL_ATTACHMENT_MAX_COUNT} files, {formatMailAttachmentSize(MAIL_ATTACHMENT_MAX_TOTAL_BYTES)} in total, and {formatMailAttachmentSize(MAIL_ATTACHMENT_MAX_FILE_BYTES)} for any one file.
             Files stay with this draft while this page is open.
           </p>
           <input
