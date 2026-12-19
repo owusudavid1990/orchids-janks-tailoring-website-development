@@ -103,6 +103,12 @@ export interface Order {
   signOff: Record<string, SignOffRole>;
   payment: Payment;
   timeline: TimelineEvent[];
+  /**
+   * Party lines written into this order's service agreement.
+   * Absent means the agreement uses the client and the order.
+   * Editing these lines does not change the client profile or `orderNo`.
+   */
+  agreement?: AgreementForm;
   isExample: boolean;
   createdAt: string;
   updatedAt: string;
@@ -361,6 +367,7 @@ export function duplicateOrder(order: Order, now = new Date()): Order {
   copy.orderDate = today;
   copy.deliveryDate = "";
   copy.signOff = emptySignOff();
+  delete copy.agreement;
   copy.timeline = [{ id: newId(), status: "draft", at: today, note: "Duplicated from a previous order" }];
   copy.payment = {
     currency: "GBP",
@@ -646,8 +653,8 @@ export function clientInitials(first: string, last?: string | null): string {
  *
  * The approved PDF and Word file can be viewed and downloaded at any point
  * in the order: draft, any status before Ordered, Ordered and later, and
- * cancelled. Missing measurements do not close the file. The file bytes
- * themselves are not rewritten here.
+ * cancelled. Missing measurements do not close the file. This check does
+ * not rewrite the approved template. The agreement route fills a copy.
  *
  * `missing` still lists body measurements that have no number. A suit with
  * no vest does not need vest figures. Those lines are information only.
@@ -709,10 +716,84 @@ export interface AgreementDetail {
   value: string;
 }
 
-export function agreementFileUrl(clientId: string, orderId: string, file: AgreementFileKind, download = false): string {
+export function agreementFileUrl(clientId: string, orderId: string, file: AgreementFileKind, download = false, revision?: string): string {
   const params = new URLSearchParams({ file });
   if (download) params.set("download", "1");
+  if (revision) params.set("v", revision);
   return `/api/admin/crm/clients/${encodeURIComponent(clientId)}/orders/${encodeURIComponent(orderId)}/agreement?${params}`;
+}
+
+/**
+ * The six blank lines in section 01 of the approved agreement.
+ * Values are stored on the order and can differ from the client profile.
+ */
+export interface AgreementForm {
+  reference: string;
+  date: string;
+  customerName: string;
+  phone: string;
+  email: string;
+  consultationDate: string;
+}
+
+export const AGREEMENT_FORM_FIELDS: { key: keyof AgreementForm; label: string }[] = [
+  { key: "reference", label: "Agreement reference" },
+  { key: "date", label: "Date" },
+  { key: "customerName", label: "Customer name" },
+  { key: "phone", label: "Customer phone" },
+  { key: "email", label: "Customer email" },
+  { key: "consultationDate", label: "Consultation date" },
+];
+
+const AGREEMENT_FIELD_LIMIT = 160;
+
+function agreementText(value: string | null | undefined): string {
+  return (value ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** Earliest consultation recorded on the order, or blank. */
+export function agreementConsultationDate(order: Order): string {
+  const dates = order.timeline
+    .filter((event) => event.status === "consultation" && event.at.trim())
+    .map((event) => event.at.trim());
+  dates.sort();
+  return dates[0] ?? "";
+}
+
+/**
+ * Party lines taken from the client and the order, before any saved edit.
+ * Date is the order date, or today in UK time when the order has no date.
+ */
+export function agreementSource(order: Order, party: AgreementParty, now = new Date()): AgreementForm {
+  const orderDate = agreementText(order.orderDate);
+  return {
+    reference: agreementText(order.orderNo),
+    date: orderDate || londonToday(now),
+    customerName: agreementText(party.name),
+    phone: agreementText(party.phone),
+    email: agreementText(party.email),
+    consultationDate: agreementConsultationDate(order),
+  };
+}
+
+/** A saved edit, or null when the agreement should follow the client and the order. */
+export function parseAgreementForm(value: unknown): AgreementForm | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const form = {} as AgreementForm;
+  for (const field of AGREEMENT_FORM_FIELDS) {
+    const item = raw[field.key];
+    if (typeof item !== "string") return null;
+    const text = agreementText(item);
+    if (text.length > AGREEMENT_FIELD_LIMIT) return null;
+    form[field.key] = text;
+  }
+  return form;
+}
+
+/** Saved party lines when this order has them, otherwise the client and the order. */
+export function resolveAgreementForm(order: Order, party: AgreementParty, now = new Date()): AgreementForm {
+  return parseAgreementForm(order.agreement) ?? agreementSource(order, party, now);
 }
 
 export function measurementGroupsForAgreement(order: Order): string[] {

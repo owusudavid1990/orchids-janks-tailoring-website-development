@@ -29,6 +29,7 @@ import {
   type BookingMatchInput,
   type ClientLetter,
   type CrmDocument,
+  type AgreementForm,
   type Order,
   type PhotoMeta,
   type Reminder,
@@ -421,6 +422,23 @@ export async function createClientRecord(input: {
   });
   await persist(client.id, doc, email, "Client opened");
   return client;
+}
+
+/**
+ * Stores the agreement party lines on this order inside the client record.
+ * Passing null clears a saved edit so the agreement follows the client and the order again.
+ * The client profile and the order number are left as they are.
+ */
+export async function saveOrderAgreement(clientId: string, orderId: string, agreement: AgreementForm | null, email: string): Promise<Order> {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  const order = bundle.doc.orders.find((item) => item.id === orderId);
+  if (!order) throw new Error("Order not found");
+  if (agreement) order.agreement = agreement;
+  else delete order.agreement;
+  order.updatedAt = new Date().toISOString();
+  await persist(clientId, bundle.doc, email, `Agreement ${order.orderNo || order.type}`);
+  return order;
 }
 
 export async function upsertOrder(clientId: string, order: Order, email: string) {
