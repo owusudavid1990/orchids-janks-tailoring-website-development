@@ -77,7 +77,7 @@ export function customerFooterHtml(tone: EmailTone): string {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin-top:28px;">
       <tr>
         <td style="padding-top:22px;border-top:1px solid ${color.rule};font-family:Georgia,serif;">
-          <img src="${LOGO_URL}" alt="JANKS Tailoring" width="320" height="180" style="display:block;border:0;outline:none;text-decoration:none;width:320px;max-width:100%;height:auto;" />
+          <img src="${LOGO_URL}" alt="JANKS Tailoring" width="180" height="101" style="display:block;border:0;outline:none;text-decoration:none;width:180px;max-width:100%;height:auto;" />
           <p style="margin:14px 0 0;font-family:Georgia,serif;font-size:15px;line-height:1.4;color:${color.name};">Kwaku Acheampong</p>
           <p style="margin:2px 0 0;font-family:Georgia,serif;font-size:13px;line-height:1.5;color:${color.muted};">CEO &amp; Creative Director, JANKS Tailoring Ltd</p>
           <p style="margin:2px 0 0;font-family:Georgia,serif;font-size:13px;line-height:1.5;"><a href="${SITE_URL}" target="_blank" style="color:${color.link};text-decoration:underline;">jankstailoring.com</a></p>
