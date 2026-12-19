@@ -7,7 +7,7 @@
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
-        "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-test-alias.mjs --test src/lib/crm/logic.test.ts src/lib/crm/xlsx-patch.test.ts src/lib/crm/illustrations.test.ts src/lib/crm/agreement.test.ts src/lib/crm/correspondence.test.ts src/lib/email-footer.test.ts"
+        "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-test-alias.mjs --test src/lib/crm/logic.test.ts src/lib/crm/xlsx-patch.test.ts src/lib/crm/illustrations.test.ts src/lib/crm/agreement.test.ts src/lib/crm/correspondence.test.ts src/lib/crm/mail-attachments.test.ts src/lib/email-footer.test.ts"
     },
     "dependencies": {
         "@anthropic-ai/sdk": "^0.90.0",

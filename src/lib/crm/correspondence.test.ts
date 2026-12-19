@@ -178,6 +178,7 @@ describe("mail compose stays put when earlier emails arrive", () => {
     const loadFn = source.slice(loadStart, loadEnd);
     assert.equal(loadFn.includes("setSubject"), false);
     assert.equal(loadFn.includes("setBody"), false);
+    assert.equal(loadFn.includes("setAttachments"), false);
     const config = fs.readFileSync(path.join(root, "next.config.ts"), "utf8");
     assert.equal(config.includes('pathname.startsWith("/api/admin")'), true);
     assert.equal(config.includes('handler: "NetworkOnly"'), true);
