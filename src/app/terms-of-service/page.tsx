@@ -45,7 +45,7 @@ We reserve the right to decline orders that cannot be fulfilled due to design li
     id: "returns",
     icon: RefreshCcw,
     title: "Returns & Refunds",
-    content: `Ready-to-wear accessory returns are accepted within **30 days from delivery** if the item is unused, unworn, with tags and in original packaging. Bespoke and made-to-measure garments are non-refundable once cutting has started.
+    content: `Ready-to-wear accessory returns are accepted within **30 days from delivery** if the item is unused, unworn, with tags and in original packaging. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded.
 
 See our [Return & Refund Policy](/return-policy) for exchanges, refunds, and exceptions.`,
   },
@@ -61,7 +61,7 @@ See our [Shipping Policy](/shipping-policy) for delivery times and costs.`,
     id: "cancellations",
     icon: CalendarX,
     title: "Cancellations",
-    content: `Because custom garments begin production quickly, made-to-measure orders can only be cancelled within 24 hours of purchase, and ready-to-wear orders may be cancelled before dispatch. After these periods, cancellations cannot be accepted.`,
+    content: `Custom garments begin production quickly. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded. Ready-to-wear orders may be cancelled before dispatch.`,
   },
   {
     id: "accuracy",
