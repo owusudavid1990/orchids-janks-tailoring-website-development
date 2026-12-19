@@ -12,6 +12,7 @@ import {
   invoiceLineAmount,
   invoicePdfFilename,
   invoiceTotal,
+  JANKS_INVOICE_LOGO,
   resolveInvoiceForm,
   type InvoiceParty,
 } from "@/lib/crm/invoice";
@@ -43,10 +44,11 @@ const BUSINESS_FIELDS: { key: keyof InvoiceForm; label: string }[] = [
 ];
 
 const BANK_FIELDS: { key: keyof InvoiceForm; label: string }[] = [
-  { key: "bankName", label: "Bank" },
   { key: "accountName", label: "Account name" },
-  { key: "sortCode", label: "Sort code" },
   { key: "accountNumber", label: "Account number" },
+  { key: "sortCode", label: "Sort code" },
+  { key: "bankAddress", label: "Bank address" },
+  { key: "bankName", label: "Bank" },
 ];
 
 export function InvoiceEditor({
@@ -290,12 +292,12 @@ export function InvoiceEditor({
             <div>
               <h2 className="font-cinzel text-xl">Payment details</h2>
               <p className="mt-2 text-sm text-white/55">
-                Bank details are not stored on the site or in the admin, so these lines start blank. Fill them in if this invoice should show them. Saving keeps them on this order only.
+                A new invoice starts with the JANKS account name, account number, sort code, and bank address. These lines can be edited on this invoice. Saving keeps them on this order only.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {BANK_FIELDS.map((field) => (
-                <label key={field.key}>
+                <label key={field.key} className={field.key === "bankAddress" ? "sm:col-span-2" : ""}>
                   <FieldLabel>{field.label}</FieldLabel>
                   <input
                     className={inputClass}
@@ -343,17 +345,23 @@ export function InvoicePaper({ form, example }: { form: InvoiceForm; example?: b
     form.businessPhone,
     form.vatNumber ? `VAT ${form.vatNumber}` : "",
   ].filter(Boolean), [form]);
-  const bank = [form.bankName, form.accountName, form.sortCode ? `Sort code ${form.sortCode}` : "", form.accountNumber ? `Account ${form.accountNumber}` : ""].filter(Boolean);
+  const bank = [
+    form.accountName ? `Account name: ${form.accountName}` : "",
+    form.accountNumber ? `Account number: ${form.accountNumber}` : "",
+    form.sortCode ? `Sort code: ${form.sortCode}` : "",
+    form.bankAddress ? `Bank address: ${form.bankAddress}` : "",
+    form.bankName,
+  ].filter(Boolean);
 
   return (
     <article className="invoice-paper mx-auto max-w-3xl bg-white px-6 py-8 pb-24 text-black print:max-w-none print:px-0 print:pb-8">
-      <header className="flex flex-col gap-2 border-b border-[#BDA055] pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[11px] tracking-[0.28em] uppercase text-[#8a7040]">JANKS Tailoring</p>
-          <h2 className="font-cinzel text-3xl">Invoice</h2>
-          <p className="text-sm text-black/60">{form.invoiceNumber || "No invoice number"} · {form.date || "No date"}</p>
+      <header className="border-b border-[#BDA055] pb-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <img src={JANKS_INVOICE_LOGO} alt="JANKS Tailoring" className="h-16 w-auto max-w-[11rem] object-contain object-left" />
+          {example ? <p className="text-xs tracking-[0.14em] uppercase text-[#8a7040]">Example — not a real client</p> : null}
         </div>
-        {example ? <p className="text-xs tracking-[0.14em] uppercase text-[#8a7040]">Example — not a real client</p> : null}
+        <h2 className="mt-4 font-cinzel text-3xl">Invoice</h2>
+        <p className="text-sm text-black/60">{form.invoiceNumber || "No invoice number"} · {form.date || "No date"}</p>
       </header>
       <section className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>

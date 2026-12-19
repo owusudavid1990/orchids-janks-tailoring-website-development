@@ -753,7 +753,7 @@ export interface InvoiceLineItem {
 
 /**
  * Invoice stored on one order. Party lines can differ from the client profile.
- * Bank details and the VAT number start blank: the site does not store them.
+ * Payment details start from the JANKS account. The VAT number starts blank.
  */
 export interface InvoiceForm {
   invoiceNumber: string;
@@ -772,6 +772,7 @@ export interface InvoiceForm {
   accountName: string;
   sortCode: string;
   accountNumber: string;
+  bankAddress: string;
   lineItems: InvoiceLineItem[];
   amountPaid: number | null;
   notes: string;

@@ -16,6 +16,7 @@ import {
 import type { InvoiceForm } from "./logic.ts";
 
 const FONT_PATH = path.join(process.cwd(), "src/data/admin-documents/fonts/EBGaramond-Regular.ttf");
+const LOGO_PATH = path.join(process.cwd(), "public/email/janks-signature-logo.png");
 const PAGE = { width: 595.28, height: 841.89 };
 const MARGIN = 48;
 const GOLD = rgb(0.541, 0.439, 0.251);
@@ -75,8 +76,21 @@ export async function buildInvoicePdf(form: InvoiceForm): Promise<Buffer> {
     y = PAGE.height - MARGIN;
   };
 
-  page.drawText("JANKS TAILORING", { x: MARGIN, y, size: 11, font, color: GOLD });
-  y -= 22;
+  if (fs.existsSync(LOGO_PATH)) {
+    const logo = await pdf.embedPng(fs.readFileSync(LOGO_PATH));
+    const logoWidth = 132;
+    const logoHeight = logoWidth * (logo.height / logo.width);
+    page.drawImage(logo, {
+      x: MARGIN,
+      y: y - logoHeight + 10,
+      width: logoWidth,
+      height: logoHeight,
+    });
+    y -= logoHeight + 8;
+  } else {
+    page.drawText("JANKS TAILORING", { x: MARGIN, y, size: 11, font, color: GOLD });
+    y -= 22;
+  }
   page.drawText("Invoice", { x: MARGIN, y, size: 26, font, color: INK });
   const number = textForFont(font, form.invoiceNumber || "—");
   page.drawText(number, {
@@ -172,10 +186,11 @@ export async function buildInvoicePdf(form: InvoiceForm): Promise<Buffer> {
   }
 
   const bank = [
-    form.bankName,
-    form.accountName,
+    form.accountName ? `Account name ${form.accountName}` : "",
+    form.accountNumber ? `Account number ${form.accountNumber}` : "",
     form.sortCode ? `Sort code ${form.sortCode}` : "",
-    form.accountNumber ? `Account ${form.accountNumber}` : "",
+    form.bankAddress ? `Bank address ${form.bankAddress}` : "",
+    form.bankName,
   ].filter(Boolean);
   if (bank.length) {
     y -= 12;

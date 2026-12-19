@@ -1,7 +1,7 @@
 /**
  * Invoice rules for one client order. Totals are pounds sterling.
- * Business lines reuse details already published on the site. Bank details
- * and the VAT number are not stored anywhere, so those lines start blank.
+ * Business lines reuse details already published on the site.
+ * Payment details start from the JANKS account. The VAT number starts blank.
  */
 
 import {
@@ -22,7 +22,7 @@ export interface InvoiceParty {
 
 /**
  * JANKS details already published on jankstailoring.com.
- * VAT and bank details are omitted on purpose: they are not on the site or in the admin.
+ * The VAT number is omitted on purpose: it is not on the site or in the admin.
  */
 export const JANKS_INVOICE_BUSINESS = {
   businessName: "JANKS TAILORING LTD",
@@ -31,6 +31,16 @@ export const JANKS_INVOICE_BUSINESS = {
   businessEmail: "jankstailoring@gmail.com",
   businessPhone: "+447565533096",
 } as const;
+
+/** Payment details supplied for JANKS invoices. Editable on an individual invoice. */
+export const JANKS_INVOICE_PAYMENT = {
+  accountName: "JANKS Tailoring Ltd",
+  accountNumber: "29455950",
+  sortCode: "04-06-05",
+  bankAddress: "4th Floor, The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+} as const;
+
+export const JANKS_INVOICE_LOGO = "/email/janks-signature-logo.png";
 
 export const INVOICE_TEXT_FIELDS: { key: keyof Omit<InvoiceForm, "lineItems" | "amountPaid">; label: string }[] = [
   { key: "invoiceNumber", label: "Invoice number" },
@@ -49,6 +59,7 @@ export const INVOICE_TEXT_FIELDS: { key: keyof Omit<InvoiceForm, "lineItems" | "
   { key: "accountName", label: "Account name" },
   { key: "sortCode", label: "Sort code" },
   { key: "accountNumber", label: "Account number" },
+  { key: "bankAddress", label: "Bank address" },
   { key: "notes", label: "Notes" },
 ];
 
@@ -91,7 +102,8 @@ export function formatInvoiceMoney(amount: number | null): string {
 /**
  * Fresh invoice for the open order. Client name, email, phone, order reference
  * and today's date are filled in. Line prices and the amount paid are left blank
- * so the admin enters them. Bank and VAT stay blank.
+ * so the admin enters them. Payment details start from the JANKS account.
+ * The VAT number stays blank.
  */
 export function invoiceSource(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
   const orderNo = invoiceText(order.orderNo);
@@ -109,9 +121,10 @@ export function invoiceSource(order: Order, party: InvoiceParty, now = new Date(
     businessPhone: JANKS_INVOICE_BUSINESS.businessPhone,
     vatNumber: "",
     bankName: "",
-    accountName: "",
-    sortCode: "",
-    accountNumber: "",
+    accountName: JANKS_INVOICE_PAYMENT.accountName,
+    sortCode: JANKS_INVOICE_PAYMENT.sortCode,
+    accountNumber: JANKS_INVOICE_PAYMENT.accountNumber,
+    bankAddress: JANKS_INVOICE_PAYMENT.bankAddress,
     lineItems: [emptyInvoiceLine("line-1")],
     amountPaid: null,
     notes: "",
@@ -156,7 +169,7 @@ function parseLine(value: unknown): InvoiceLineItem | null {
 
 function textLimit(key: keyof InvoiceForm): number {
   if (key === "notes") return NOTES_LIMIT;
-  if (key === "registeredOffice") return OFFICE_LIMIT;
+  if (key === "registeredOffice" || key === "bankAddress") return OFFICE_LIMIT;
   return TEXT_LIMIT;
 }
 
@@ -167,6 +180,10 @@ export function parseInvoiceForm(value: unknown): InvoiceForm | null {
   const form = {} as InvoiceForm;
   for (const field of INVOICE_TEXT_FIELDS) {
     const item = raw[field.key];
+    if (field.key === "bankAddress" && item == null) {
+      form.bankAddress = "";
+      continue;
+    }
     if (typeof item !== "string") return null;
     const text = field.key === "notes" ? invoiceNotes(item) : invoiceText(item);
     if (text.length > textLimit(field.key)) return null;
@@ -186,9 +203,22 @@ export function parseInvoiceForm(value: unknown): InvoiceForm | null {
   return form;
 }
 
+function paymentBlank(form: InvoiceForm): boolean {
+  return !form.accountName && !form.accountNumber && !form.sortCode && !form.bankAddress;
+}
+
 /** Saved invoice when this order has one, otherwise a fresh invoice from the client and the order. */
 export function resolveInvoiceForm(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
-  return parseInvoiceForm(order.invoice) ?? invoiceSource(order, party, now);
+  const saved = parseInvoiceForm(order.invoice);
+  if (!saved) return invoiceSource(order, party, now);
+  if (!paymentBlank(saved)) return saved;
+  return {
+    ...saved,
+    accountName: JANKS_INVOICE_PAYMENT.accountName,
+    sortCode: JANKS_INVOICE_PAYMENT.sortCode,
+    accountNumber: JANKS_INVOICE_PAYMENT.accountNumber,
+    bankAddress: JANKS_INVOICE_PAYMENT.bankAddress,
+  };
 }
 
 export function invoiceFileUrl(clientId: string, orderId: string, download = false, revision?: string): string {

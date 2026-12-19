@@ -7,6 +7,7 @@ import { describe, it } from "node:test";
 import { buildInvoicePdf } from "./invoice-document.ts";
 import {
   JANKS_INVOICE_BUSINESS,
+  JANKS_INVOICE_PAYMENT,
   invoiceBalance,
   invoiceLineAmount,
   invoiceSource,
@@ -38,7 +39,7 @@ const party = {
 };
 
 describe("order invoice", () => {
-  it("fills the client, the order, the date, and the stored JANKS details, and leaves prices, VAT and bank blank", () => {
+  it("fills the client, the order, the date, the stored JANKS details, and the payment details, and leaves prices and VAT blank", () => {
     const source = invoiceSource(suit(), party, new Date("2026-12-19T12:00:00Z"));
     assert.equal(source.invoiceNumber, "EX-S-1001");
     assert.equal(source.orderReference, "EX-S-1001");
@@ -51,9 +52,11 @@ describe("order invoice", () => {
     assert.match(source.registeredOffice, /Paul Street/);
     assert.equal(source.vatNumber, "");
     assert.equal(source.bankName, "");
-    assert.equal(source.accountName, "");
-    assert.equal(source.sortCode, "");
-    assert.equal(source.accountNumber, "");
+    assert.equal(source.accountName, JANKS_INVOICE_PAYMENT.accountName);
+    assert.equal(source.accountName, "JANKS Tailoring Ltd");
+    assert.equal(source.sortCode, "04-06-05");
+    assert.equal(source.accountNumber, "29455950");
+    assert.match(source.bankAddress, /Featherstone Building/);
     assert.equal(source.lineItems.length, 1);
     assert.equal(source.lineItems[0].description, "");
     assert.equal(source.lineItems[0].unitPrice, null);
@@ -132,6 +135,8 @@ describe("order invoice", () => {
     assert.equal(editor.includes("Save invoice"), true);
     assert.equal(editor.includes("Print"), true);
     assert.equal(editor.includes("Save as PDF"), true);
+    assert.equal(editor.includes("JANKS_INVOICE_LOGO"), true);
+    assert.equal(fs.existsSync(path.join(root, "public/email/janks-signature-logo.png")), true);
     const orderEditor = fs.readFileSync(path.join(root, "src/components/admin/crm/OrderEditor.tsx"), "utf8");
     assert.equal(orderEditor.includes("/invoice"), true);
     assert.equal(orderEditor.includes('label: "Invoice"'), true);
@@ -149,8 +154,6 @@ describe("order invoice", () => {
       amountPaid: 50,
       notes: "EXAMPLE invoice for review. Not a real client.",
       vatNumber: "",
-      sortCode: "",
-      accountNumber: "",
     };
     const pdf = await buildInvoicePdf(form);
     assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
@@ -165,7 +168,28 @@ describe("order invoice", () => {
     assert.match(text, /£50\.00/);
     assert.match(text, /£130\.00/);
     assert.match(text, /JANKS TAILORING LTD/);
+    assert.match(text, /JANKS Tailoring Ltd/);
+    assert.match(text, /29455950/);
+    assert.match(text, /04-06-05/);
+    assert.match(text, /Featherstone Building/);
     assert.equal(text.includes("VAT"), false);
+    const images = pdfImages(pdf);
+    assert.match(images, /image/);
+  });
+
+  it("still reads an older saved invoice that has no bank address", () => {
+    const older = { ...invoiceSource(suit(), party, new Date("2026-12-19T12:00:00Z")) } as Record<string, unknown>;
+    delete older.bankAddress;
+    older.accountName = "";
+    older.accountNumber = "";
+    older.sortCode = "";
+    const parsed = parseInvoiceForm(older);
+    assert.equal(parsed?.bankAddress, "");
+    const order = suit();
+    order.invoice = parsed!;
+    const resolved = resolveInvoiceForm(order, party, new Date("2026-12-19T12:00:00Z"));
+    assert.equal(resolved.accountName, "JANKS Tailoring Ltd");
+    assert.equal(resolved.accountNumber, "29455950");
   });
 });
 
@@ -175,6 +199,17 @@ function pdfPageText(bytes: Buffer): string {
   fs.writeFileSync(file, bytes);
   try {
     return execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function pdfImages(bytes: Buffer): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "invoice-img-"));
+  const file = path.join(dir, "invoice.pdf");
+  fs.writeFileSync(file, bytes);
+  try {
+    return execFileSync("pdfimages", ["-list", file], { encoding: "utf8" });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
