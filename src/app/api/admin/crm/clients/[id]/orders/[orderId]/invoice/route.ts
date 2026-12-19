@@ -1,0 +1,91 @@
+import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/admin-auth";
+import { buildInvoicePdf } from "@/lib/crm/invoice-document";
+import {
+  invoicePdfFilename,
+  invoiceSource,
+  parseInvoiceForm,
+  resolveInvoiceForm,
+  type InvoiceParty,
+} from "@/lib/crm/invoice";
+import { loadClientBundle, saveOrderInvoice } from "@/lib/crm/repository";
+
+interface Params { params: Promise<{ id: string; orderId: string }> }
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+function partyFor(bundle: NonNullable<Awaited<ReturnType<typeof loadClientBundle>>>): InvoiceParty {
+  return {
+    name: `${bundle.client.first_name} ${bundle.client.last_name ?? ""}`.trim(),
+    phone: bundle.client.phone,
+    email: bundle.client.email,
+  };
+}
+
+function notFound(message: string) {
+  const status = message === "Client not found" || message === "Order not found" ? 404 : 500;
+  return NextResponse.json({ error: message }, { status });
+}
+
+/** The invoice PDF for one order. Admin only. Nothing is emailed. */
+export async function GET(req: NextRequest, { params }: Params) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response!;
+
+  if (req.nextUrl.searchParams.get("file") !== "pdf") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
+  const { id, orderId } = await params;
+  const bundle = await loadClientBundle(id);
+  if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
+  const order = bundle.doc.orders.find((item) => item.id === orderId);
+  if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
+
+  const form = resolveInvoiceForm(order, partyFor(bundle));
+  const body = await buildInvoicePdf(form);
+  const filename = invoicePdfFilename(form);
+  const download = req.nextUrl.searchParams.get("download") === "1";
+  return new NextResponse(new Uint8Array(body), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${filename}"`,
+      "Content-Length": String(body.length),
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+}
+
+/** Save or clear the invoice stored on this order. Does not change the client, the order number, or the payment. */
+export async function PUT(req: NextRequest, { params }: Params) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response!;
+
+  const { id, orderId } = await params;
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Missing invoice details" }, { status: 400 });
+  }
+
+  const invoice = body.reset === true ? null : parseInvoiceForm(body.invoice);
+  if (body.reset !== true && !invoice) {
+    return NextResponse.json({ error: "Missing invoice details" }, { status: 400 });
+  }
+
+  try {
+    const order = await saveOrderInvoice(id, orderId, invoice, auth.email || "admin");
+    const bundle = await loadClientBundle(id);
+    if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
+    const party = partyFor(bundle);
+    return NextResponse.json({
+      order,
+      invoice: resolveInvoiceForm(order, party),
+      source: invoiceSource(order, party),
+    });
+  } catch (err) {
+    return notFound(err instanceof Error ? err.message : String(err));
+  }
+}

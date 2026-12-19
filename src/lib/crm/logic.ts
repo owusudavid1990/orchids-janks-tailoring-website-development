@@ -109,6 +109,12 @@ export interface Order {
    * Editing these lines does not change the client profile or `orderNo`.
    */
   agreement?: AgreementForm;
+  /**
+   * Invoice kept on this order. Absent means the invoice has not been saved yet
+   * and the page fills the client, the order, and the stored JANKS details.
+   * Editing the invoice does not change the client profile or `orderNo`.
+   */
+  invoice?: InvoiceForm;
   isExample: boolean;
   createdAt: string;
   updatedAt: string;
@@ -368,6 +374,7 @@ export function duplicateOrder(order: Order, now = new Date()): Order {
   copy.deliveryDate = "";
   copy.signOff = emptySignOff();
   delete copy.agreement;
+  delete copy.invoice;
   copy.timeline = [{ id: newId(), status: "draft", at: today, note: "Duplicated from a previous order" }];
   copy.payment = {
     currency: "GBP",
@@ -734,6 +741,41 @@ export interface AgreementForm {
   phone: string;
   email: string;
   consultationDate: string;
+}
+
+/** One billed line on an order invoice. Amounts are pounds sterling. */
+export interface InvoiceLineItem {
+  id: string;
+  description: string;
+  quantity: number;
+  unitPrice: number | null;
+}
+
+/**
+ * Invoice stored on one order. Party lines can differ from the client profile.
+ * Payment details start from the JANKS account. The VAT number starts blank.
+ */
+export interface InvoiceForm {
+  invoiceNumber: string;
+  date: string;
+  customerName: string;
+  phone: string;
+  email: string;
+  orderReference: string;
+  businessName: string;
+  companyNumber: string;
+  registeredOffice: string;
+  businessEmail: string;
+  businessPhone: string;
+  vatNumber: string;
+  bankName: string;
+  accountName: string;
+  sortCode: string;
+  accountNumber: string;
+  bankAddress: string;
+  lineItems: InvoiceLineItem[];
+  amountPaid: number | null;
+  notes: string;
 }
 
 export const AGREEMENT_FORM_FIELDS: { key: keyof AgreementForm; label: string }[] = [
