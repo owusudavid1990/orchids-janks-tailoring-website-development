@@ -1,5 +1,12 @@
 import nodemailer from "nodemailer";
 import type { Reminder } from "@/lib/crm/logic";
+import {
+  MAIL_ATTACHMENT_MAX_FILE_BYTES,
+  MAIL_ATTACHMENT_MAX_TOTAL_BYTES,
+  formatMailAttachmentSize,
+  mailAttachmentContentType,
+  validateMailAttachmentMeta,
+} from "@/lib/crm/mail-attachments";
 import { customerFooterHtml, customerFooterText } from "@/lib/email-footer";
 
 /**
@@ -71,26 +78,104 @@ export function renderClientEmail(body: string): { text: string; html: string } 
   };
 }
 
+export interface ClientMailAttachment {
+  filename: string;
+  contentType: string;
+  content: Buffer;
+}
+
+export interface ClientMailMessage {
+  from: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+  html: string;
+  attachments: { filename: string; content: Buffer; contentType: string }[];
+}
+
+/**
+ * The message that would be sent to the open client.
+ * Building it does not send. Attachments sit beside the signature and offers.
+ */
+export function buildClientMailMessage(input: {
+  to: string;
+  subject: string;
+  body: string;
+  fromAddress: string;
+  replyTo: string;
+  attachments?: ClientMailAttachment[];
+}): ClientMailMessage {
+  const rendered = renderClientEmail(input.body);
+  return {
+    from: `"JANKS Tailoring" <${input.fromAddress}>`,
+    to: input.to,
+    replyTo: input.replyTo,
+    subject: input.subject,
+    text: rendered.text,
+    html: rendered.html,
+    attachments: (input.attachments ?? []).map((file) => ({
+      filename: file.filename,
+      content: file.content,
+      contentType: file.contentType,
+    })),
+  };
+}
+
+/** Read uploaded files after the shared name, type, and size checks. */
+export async function readClientMailAttachments(
+  files: File[],
+): Promise<{ ok: true; attachments: ClientMailAttachment[] } | { ok: false; error: string }> {
+  const checked = validateMailAttachmentMeta(files.map((file) => ({ name: file.name, size: file.size, type: file.type })));
+  if (!checked.ok) return checked;
+
+  const attachments: ClientMailAttachment[] = [];
+  let total = 0;
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const meta = checked.files[i];
+    const content = Buffer.from(await file.arrayBuffer());
+    if (content.length !== file.size) {
+      return { ok: false, error: `${meta.name} could not be read.` };
+    }
+    total += content.length;
+    if (content.length > MAIL_ATTACHMENT_MAX_FILE_BYTES || total > MAIL_ATTACHMENT_MAX_TOTAL_BYTES) {
+      return { ok: false, error: `Attachments together must be ${formatMailAttachmentSize(MAIL_ATTACHMENT_MAX_TOTAL_BYTES)} or less.` };
+    }
+    attachments.push({
+      filename: meta.name,
+      contentType: mailAttachmentContentType(meta.name, meta.type),
+      content,
+    });
+  }
+  return { ok: true, attachments };
+}
+
 /**
  * Send one email to the open client, using the same Gmail path as the contact form.
  * Does nothing when SMTP is not configured.
  */
-export async function sendClientEmail(input: { to: string; subject: string; body: string }): Promise<{ sent: true } | { sent: false; missing: string[] }> {
+export async function sendClientEmail(input: {
+  to: string;
+  subject: string;
+  body: string;
+  attachments?: ClientMailAttachment[];
+}): Promise<{ sent: true } | { sent: false; missing: string[] }> {
   const missing = clientMailMissing();
   if (missing.length > 0) return { sent: false, missing };
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
-  const replyTo = process.env.NOTIFY_EMAIL || process.env.SMTP_USER;
-  const rendered = renderClientEmail(input.body);
-  await transporter.sendMail({
-    from: `"JANKS Tailoring" <${process.env.SMTP_USER}>`,
+  const fromAddress = process.env.SMTP_USER as string;
+  const replyTo = process.env.NOTIFY_EMAIL || fromAddress;
+  await transporter.sendMail(buildClientMailMessage({
     to: input.to,
-    replyTo,
     subject: input.subject,
-    text: rendered.text,
-    html: rendered.html,
-  });
+    body: input.body,
+    fromAddress,
+    replyTo,
+    attachments: input.attachments,
+  }));
   return { sent: true };
 }
