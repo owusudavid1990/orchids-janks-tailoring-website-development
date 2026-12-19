@@ -10,6 +10,7 @@ import nodemailer from "nodemailer";
 import { escapeHtml } from "@/lib/validation";
 import { buildIcs, calendarLinkFor, formatBookingWhen, type CalendarEvent } from "@/lib/calendar";
 import { BUSINESS, SERVICES, FIELDS, type CalendarChoice } from "@/config/booking-form";
+import { customerFooterHtml, customerFooterText } from "@/lib/email-footer";
 
 const GOLD = "#BDA055";
 
@@ -103,8 +104,19 @@ export function calendarEventFor(d: BookingEmailData, confirmed: boolean): Calen
   };
 }
 
-/** Shared shell so every email looks like it came from the same business. */
-function shell(title: string, subtitle: string, body: string) {
+/**
+ * Shared shell so every email looks like it came from the same business.
+ * Customer mail replaces the one-line close with the signature and shop offers.
+ * The team booking alert keeps the one-line close and does not get those offers.
+ */
+export function renderBookingShell(title: string, subtitle: string, body: string, customer = false) {
+  const close = customer
+    ? customerFooterHtml("dark")
+    : `<div style="border-top:1px solid #333;margin-top:32px;padding-top:20px;">
+        <p style="font-size:12px;color:#555;margin:0;">
+          ${BUSINESS.name} · ${BUSINESS.location} · jankstailoring@gmail.com
+        </p>
+      </div>`;
   return `
     <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;background:#1c1c1c;color:#FAF9F7;padding:40px;">
       <div style="border-bottom:1px solid ${GOLD};padding-bottom:24px;margin-bottom:24px;">
@@ -112,12 +124,24 @@ function shell(title: string, subtitle: string, body: string) {
         <p style="color:#999;font-size:13px;margin:0;">${subtitle}</p>
       </div>
       ${body}
-      <div style="border-top:1px solid #333;margin-top:32px;padding-top:20px;">
-        <p style="font-size:12px;color:#555;margin:0;">
-          ${BUSINESS.name} · ${BUSINESS.location} · jankstailoring@gmail.com
-        </p>
-      </div>
+      ${close}
     </div>`;
+}
+
+function shell(title: string, subtitle: string, body: string) {
+  return renderBookingShell(title, subtitle, body, false);
+}
+
+function textBlocks(parts: Array<string | false | null | undefined>): string {
+  return parts.filter((part): part is string => Boolean(part && part.trim())).join("\n\n");
+}
+
+/** Customer booking email: message, then signature, then offers. Does not send. */
+export function customerBookingDocument(title: string, subtitle: string, htmlBody: string, textBody: string): { html: string; text: string } {
+  return {
+    html: renderBookingShell(title, subtitle, htmlBody, true),
+    text: `${textBody.trim()}\n\n${customerFooterText()}`,
+  };
 }
 
 function detailTable(rows: Array<[string, string]>) {
@@ -176,15 +200,10 @@ export async function sendBookingReceived(d: BookingEmailData) {
   });
 
   // To the customer
-  await t.sendMail({
-    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
-    to: d.email,
-    subject: `Your JANKS appointment — ${when}`,
-    attachments: [ics],
-    html: shell(
-      "Appointment Requested",
-      `${BUSINESS.name}, ${BUSINESS.location}`,
-      `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
+  const customer = customerBookingDocument(
+    "Appointment Requested",
+    `${BUSINESS.name}, ${BUSINESS.location}`,
+    `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
        <p style="font-size:14px;color:#bbb;line-height:1.7;margin-bottom:28px;">
          Thank you for booking with ${BUSINESS.name}. We have reserved the time below and
          will confirm it within <strong style="color:${GOLD};">${BUSINESS.responseTime}</strong>.
@@ -208,8 +227,23 @@ export async function sendBookingReceived(d: BookingEmailData) {
        </p>
        <p style="font-size:13px;color:#777;line-height:1.6;">
          Need to change or cancel? Reply to this email quoting ${d.reference}.
-       </p>`
-    ),
+       </p>`,
+    textBlocks([
+      `Dear ${d.firstName},`,
+      `Thank you for booking with ${BUSINESS.name}. We have reserved the time below and will confirm it within ${BUSINESS.responseTime}.`,
+      `Appointment: ${when}\nService: ${d.service}\nReference: ${d.reference}`,
+      link ? `${link.label}: ${link.url}` : "",
+      "A calendar file is attached — opening it adds the appointment to Apple Calendar, Outlook, Google Calendar or whichever calendar you use.",
+      `Need to change or cancel? Reply to this email quoting ${d.reference}.`,
+    ]),
+  );
+  await t.sendMail({
+    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
+    to: d.email,
+    subject: `Your JANKS appointment — ${when}`,
+    attachments: [ics],
+    text: customer.text,
+    html: customer.html,
   });
 }
 
@@ -217,15 +251,14 @@ export async function sendBookingReceived(d: BookingEmailData) {
 
 export async function sendBookingConfirmed(d: BookingEmailData) {
   const t = transporter();
-  const when = formatBookingWhen(d.date, d.time);
   const event = calendarEventFor(d, true);
-  const name = escapeHtml(d.firstName);
+  const confirmed = composeBookingConfirmed(d);
 
   await t.sendMail({
     from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
     to: d.email,
     replyTo: process.env.NOTIFY_EMAIL,
-    subject: `Confirmed — your JANKS appointment on ${when}`,
+    subject: confirmed.subject,
     attachments: [
       {
         filename: `janks-appointment-${d.reference}.ics`,
@@ -235,10 +268,18 @@ export async function sendBookingConfirmed(d: BookingEmailData) {
         contentType: "text/calendar; charset=utf-8; method=PUBLISH",
       },
     ],
-    html: shell(
-      "Appointment Confirmed",
-      `${BUSINESS.name}, ${BUSINESS.location}`,
-      `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
+    text: confirmed.text,
+    html: confirmed.html,
+  });
+}
+
+export function composeBookingConfirmed(d: BookingEmailData): { subject: string; html: string; text: string } {
+  const when = formatBookingWhen(d.date, d.time);
+  const name = escapeHtml(d.firstName);
+  const document = customerBookingDocument(
+    "Appointment Confirmed",
+    `${BUSINESS.name}, ${BUSINESS.location}`,
+    `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
        <p style="font-size:14px;color:#bbb;line-height:1.7;margin-bottom:28px;">
          Your appointment is confirmed. We look forward to seeing you.
        </p>
@@ -250,9 +291,15 @@ export async function sendBookingConfirmed(d: BookingEmailData) {
        <p style="font-size:13px;color:#777;line-height:1.6;">
          The attached calendar file updates the provisional entry you were sent earlier.
          If anything changes, reply to this email quoting ${d.reference}.
-       </p>`
-    ),
-  });
+       </p>`,
+    textBlocks([
+      `Dear ${d.firstName},`,
+      "Your appointment is confirmed. We look forward to seeing you.",
+      `Appointment: ${when}\nService: ${d.service}\nReference: ${d.reference}`,
+      `The attached calendar file updates the provisional entry you were sent earlier. If anything changes, reply to this email quoting ${d.reference}.`,
+    ]),
+  );
+  return { subject: `Confirmed — your JANKS appointment on ${when}`, ...document };
 }
 
 // ── 3. Cancelled ───────────────────────────────────────────────────────────
@@ -261,16 +308,10 @@ export async function sendBookingCancelled(d: BookingEmailData) {
   const t = transporter();
   const when = formatBookingWhen(d.date, d.time);
   const name = escapeHtml(d.firstName);
-
-  await t.sendMail({
-    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
-    to: d.email,
-    replyTo: process.env.NOTIFY_EMAIL,
-    subject: `Your JANKS appointment on ${when} has been cancelled`,
-    html: shell(
-      "Appointment Cancelled",
-      `${BUSINESS.name}, ${BUSINESS.location}`,
-      `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
+  const cancelled = customerBookingDocument(
+    "Appointment Cancelled",
+    `${BUSINESS.name}, ${BUSINESS.location}`,
+    `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
        <p style="font-size:14px;color:#bbb;line-height:1.7;margin-bottom:28px;">
          We're sorry — the appointment below has been cancelled. If this wasn't expected,
          please reply to this email and we'll put it right.
@@ -289,8 +330,23 @@ export async function sendBookingCancelled(d: BookingEmailData) {
        </div>
        <p style="font-size:13px;color:#777;line-height:1.6;">
          Please also remove the appointment from your own calendar.
-       </p>`
-    ),
+       </p>`,
+    textBlocks([
+      `Dear ${d.firstName},`,
+      "We're sorry — the appointment below has been cancelled. If this wasn't expected, please reply to this email and we'll put it right.",
+      `Was booked for: ${when}\nService: ${d.service}\nReference: ${d.reference}`,
+      "Choose another time: https://jankstailoring.com/book",
+      "Please also remove the appointment from your own calendar.",
+    ]),
+  );
+
+  await t.sendMail({
+    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
+    to: d.email,
+    replyTo: process.env.NOTIFY_EMAIL,
+    subject: `Your JANKS appointment on ${when} has been cancelled`,
+    text: cancelled.text,
+    html: cancelled.html,
   });
 }
 
@@ -300,16 +356,10 @@ export async function sendBookingReminder(d: BookingEmailData) {
   const t = transporter();
   const when = formatBookingWhen(d.date, d.time);
   const name = escapeHtml(d.firstName);
-
-  await t.sendMail({
-    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
-    to: d.email,
-    replyTo: process.env.NOTIFY_EMAIL,
-    subject: `Tomorrow — your JANKS appointment at ${d.time}`,
-    html: shell(
-      "A Reminder",
-      `${BUSINESS.name}, ${BUSINESS.location}`,
-      `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
+  const reminder = customerBookingDocument(
+    "A Reminder",
+    `${BUSINESS.name}, ${BUSINESS.location}`,
+    `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
        <p style="font-size:14px;color:#bbb;line-height:1.7;margin-bottom:28px;">
          A short note that your appointment with us is tomorrow.
        </p>
@@ -321,8 +371,22 @@ export async function sendBookingReminder(d: BookingEmailData) {
        <p style="font-size:13px;color:#777;line-height:1.6;">
          If you can no longer make it, please reply to this email so we can offer
          the time to someone else.
-       </p>`
-    ),
+       </p>`,
+    textBlocks([
+      `Dear ${d.firstName},`,
+      "A short note that your appointment with us is tomorrow.",
+      `Appointment: ${when}\nService: ${d.service}\nReference: ${d.reference}`,
+      "If you can no longer make it, please reply to this email so we can offer the time to someone else.",
+    ]),
+  );
+
+  await t.sendMail({
+    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
+    to: d.email,
+    replyTo: process.env.NOTIFY_EMAIL,
+    subject: `Tomorrow — your JANKS appointment at ${d.time}`,
+    text: reminder.text,
+    html: reminder.html,
   });
 }
 
@@ -333,15 +397,10 @@ export async function sendReviewRequest(d: BookingEmailData) {
   const name = escapeHtml(d.firstName);
   const service = escapeHtml(d.service);
 
-  await t.sendMail({
-    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
-    to: d.email,
-    replyTo: process.env.NOTIFY_EMAIL,
-    subject: `How was your ${service || "appointment"} with ${BUSINESS.name}?`,
-    html: shell(
-      "Thank You",
-      `${BUSINESS.name}, ${BUSINESS.location}`,
-      `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
+  const review = customerBookingDocument(
+    "Thank You",
+    `${BUSINESS.name}, ${BUSINESS.location}`,
+    `<p style="font-size:15px;margin-bottom:20px;">Dear ${name},</p>
        <p style="font-size:14px;color:#bbb;line-height:1.7;margin-bottom:28px;">
          Thank you for choosing ${BUSINESS.name}. We hope you're delighted with the result.
          If you have a moment, a short review helps other clients find us — and means a great
@@ -357,7 +416,21 @@ export async function sendReviewRequest(d: BookingEmailData) {
        <p style="font-size:13px;color:#777;line-height:1.6;">
          Thank you again for trusting us with your commission. Reply to this email any time
          — we're always happy to hear from you, quoting ${d.reference} if it's about this appointment.
-       </p>`
-    ),
+       </p>`,
+    textBlocks([
+      `Dear ${d.firstName},`,
+      `Thank you for choosing ${BUSINESS.name}. We hope you're delighted with the result. If you have a moment, a short review helps other clients find us — and means a great deal to a small, independent tailoring business like ours.`,
+      `Leave a Google Review: ${GOOGLE_REVIEWS_URL}`,
+      `Thank you again for trusting us with your commission. Reply to this email any time — we're always happy to hear from you, quoting ${d.reference} if it's about this appointment.`,
+    ]),
+  );
+
+  await t.sendMail({
+    from: `"${BUSINESS.name}" <${process.env.SMTP_USER}>`,
+    to: d.email,
+    replyTo: process.env.NOTIFY_EMAIL,
+    subject: `How was your ${service || "appointment"} with ${BUSINESS.name}?`,
+    text: review.text,
+    html: review.html,
   });
 }

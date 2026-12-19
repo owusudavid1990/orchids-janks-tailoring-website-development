@@ -4,6 +4,7 @@ import { recordContactForMatchingClient } from "@/lib/crm/repository";
 import { upsertShopifyCustomer } from "@/lib/shopify-customers";
 import { rateLimit, getClientIp, tooManyRequests } from "@/lib/rate-limit";
 import { contactSchema, escapeHtml, firstIssue } from "@/lib/validation";
+import { renderVisitorConfirmation } from "@/lib/visitor-email";
 
 // Max 5 submissions per IP per 10 minutes
 const LIMIT = 5;
@@ -71,36 +72,22 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    // Confirm to client
+    // Confirm to the visitor. Newsletter signups already use this same send.
+    const visitor = renderVisitorConfirmation({
+      isConsultation,
+      nameHtml: name,
+      nameText: nameRaw,
+      serviceHtml: service,
+      serviceText: serviceRaw,
+      messageHtml: message ? message.replace(/\n/g, "<br/>") : "",
+      messageText: messageRaw,
+    });
     await transporter.sendMail({
       from: `"JANKS Tailoring" <${process.env.SMTP_USER}>`,
       to: emailRaw,
       subject: clientSubject,
-      html: `
-        <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; background: #1c1c1c; color: #FAF9F7; padding: 40px;">
-          <div style="border-bottom: 1px solid #BDA055; padding-bottom: 24px; margin-bottom: 24px;">
-            <h1 style="font-size: 24px; color: #BDA055; margin: 0 0 4px;">${isConsultation ? "Consultation Request Received" : "Message Received"}</h1>
-            <p style="color: #999; font-size: 13px; margin: 0;">JANKS Tailoring, London</p>
-          </div>
-          <p style="font-size: 15px; margin-bottom: 24px;">Dear ${name},</p>
-          <p style="font-size: 14px; color: #bbb; line-height: 1.7; margin-bottom: 24px;">
-            ${isConsultation
-              ? `Thank you for your consultation request${service ? ` for a <strong style="color: #FAF9F7;">${service}</strong>` : ""}. A member of the JANKS team will be in touch within <strong style="color: #BDA055;">24 hours</strong> to confirm your appointment details.`
-              : `Thank you for reaching out to JANKS Tailoring. We have received your message and will get back to you within <strong style="color: #BDA055;">24 hours</strong>.`
-            }
-          </p>
-          ${message ? `
-          <div style="border-left: 2px solid #BDA055; padding-left: 16px; margin-bottom: 32px;">
-            <p style="font-size: 13px; color: #777; line-height: 1.6; margin: 0;">${message.replace(/\n/g, "<br/>")}</p>
-          </div>` : ""}
-          <p style="font-size: 13px; color: #777; line-height: 1.6;">
-            If you have any further questions, please reply to this email or call us on <a href="tel:+447565533096" style="color: #BDA055;">+44 7565 533096</a>.
-          </p>
-          <div style="border-top: 1px solid #333; margin-top: 32px; padding-top: 20px;">
-            <p style="font-size: 12px; color: #555; margin: 0;">JANKS Tailoring · London · jankstailoring@gmail.com</p>
-          </div>
-        </div>
-      `,
+      text: visitor.text,
+      html: visitor.html,
     });
 
     // Sync customer to Shopify (best-effort, non-blocking).

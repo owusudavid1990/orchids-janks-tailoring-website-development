@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import type { Reminder } from "@/lib/crm/logic";
+import { customerFooterHtml, customerFooterText } from "@/lib/email-footer";
 
 /**
  * Fitting and delivery reminders go to the atelier only.
@@ -55,6 +56,22 @@ export function clientMailMissing(): string[] {
 }
 
 /**
+ * The open-client email, with the signature and shop offers after the message.
+ * Rendering does not send. The stored letter stays the message the admin wrote.
+ */
+export function renderClientEmail(body: string): { text: string; html: string } {
+  return {
+    text: `${body}\n\n${customerFooterText()}`,
+    html: `
+      <div style="font-family:Georgia,serif;color:#111;max-width:640px;">
+        <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;color:#BDA055;">JANKS Tailoring</p>
+        <div style="font-size:15px;line-height:1.6;">${escape(body).replace(/\n/g, "<br/>")}</div>
+        ${customerFooterHtml("light")}
+      </div>`,
+  };
+}
+
+/**
  * Send one email to the open client, using the same Gmail path as the contact form.
  * Does nothing when SMTP is not configured.
  */
@@ -66,17 +83,14 @@ export async function sendClientEmail(input: { to: string; subject: string; body
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
   const replyTo = process.env.NOTIFY_EMAIL || process.env.SMTP_USER;
+  const rendered = renderClientEmail(input.body);
   await transporter.sendMail({
     from: `"JANKS Tailoring" <${process.env.SMTP_USER}>`,
     to: input.to,
     replyTo,
     subject: input.subject,
-    text: input.body,
-    html: `
-      <div style="font-family:Georgia,serif;color:#111;max-width:640px;">
-        <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;color:#BDA055;">JANKS Tailoring</p>
-        <div style="font-size:15px;line-height:1.6;">${escape(input.body).replace(/\n/g, "<br/>")}</div>
-      </div>`,
+    text: rendered.text,
+    html: rendered.html,
   });
   return { sent: true };
 }
