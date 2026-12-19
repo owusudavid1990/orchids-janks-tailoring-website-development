@@ -53,7 +53,7 @@ describe("order invoice", () => {
     assert.equal(source.vatNumber, "");
     assert.equal(source.bankName, "");
     assert.equal(source.accountName, JANKS_INVOICE_PAYMENT.accountName);
-    assert.equal(source.accountName, "JANKS Tailoring Ltd");
+    assert.equal(source.accountName, "JANKS TAILORING LTD");
     assert.equal(source.sortCode, "04-06-05");
     assert.equal(source.accountNumber, "29455950");
     assert.match(source.bankAddress, /Featherstone Building/);
@@ -167,8 +167,8 @@ describe("order invoice", () => {
     assert.match(text, /£180\.00/);
     assert.match(text, /£50\.00/);
     assert.match(text, /£130\.00/);
-    assert.match(text, /JANKS TAILORING LTD/);
-    assert.match(text, /JANKS Tailoring Ltd/);
+    assert.match(text, /Account name JANKS TAILORING LTD/);
+    assert.equal(text.includes("JANKS Tailoring Ltd"), false);
     assert.match(text, /29455950/);
     assert.match(text, /04-06-05/);
     assert.match(text, /Featherstone Building/);
@@ -188,8 +188,18 @@ describe("order invoice", () => {
     const order = suit();
     order.invoice = parsed!;
     const resolved = resolveInvoiceForm(order, party, new Date("2026-12-19T12:00:00Z"));
-    assert.equal(resolved.accountName, "JANKS Tailoring Ltd");
+    assert.equal(resolved.accountName, "JANKS TAILORING LTD");
     assert.equal(resolved.accountNumber, "29455950");
+  });
+
+  it("shows the legal account name for the earlier default, and keeps a name typed differently", () => {
+    const order = suit();
+    const saved = invoiceSource(order, party, new Date("2026-12-19T12:00:00Z"));
+    order.invoice = { ...saved, accountName: "JANKS Tailoring Ltd" };
+    assert.equal(resolveInvoiceForm(order, party).accountName, "JANKS TAILORING LTD");
+    order.invoice = { ...saved, accountName: "JANKS Tailoring" };
+    assert.equal(resolveInvoiceForm(order, party).accountName, "JANKS Tailoring");
+    assert.equal(order.invoice.accountName, "JANKS Tailoring");
   });
 });
 

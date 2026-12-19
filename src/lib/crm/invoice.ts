@@ -34,7 +34,7 @@ export const JANKS_INVOICE_BUSINESS = {
 
 /** Payment details supplied for JANKS invoices. Editable on an individual invoice. */
 export const JANKS_INVOICE_PAYMENT = {
-  accountName: "JANKS Tailoring Ltd",
+  accountName: "JANKS TAILORING LTD",
   accountNumber: "29455950",
   sortCode: "04-06-05",
   bankAddress: "4th Floor, The Featherstone Building, 66 City Road, London, EC1Y 2AL",
@@ -207,11 +207,19 @@ function paymentBlank(form: InvoiceForm): boolean {
   return !form.accountName && !form.accountNumber && !form.sortCode && !form.bankAddress;
 }
 
+/** The earlier invoice default. A saved copy of that default is shown as the legal name. */
+const PREVIOUS_ACCOUNT_NAME = "JANKS Tailoring Ltd";
+
+function withLegalAccountName(form: InvoiceForm): InvoiceForm {
+  if (form.accountName !== PREVIOUS_ACCOUNT_NAME) return form;
+  return { ...form, accountName: JANKS_INVOICE_PAYMENT.accountName };
+}
+
 /** Saved invoice when this order has one, otherwise a fresh invoice from the client and the order. */
 export function resolveInvoiceForm(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
   const saved = parseInvoiceForm(order.invoice);
   if (!saved) return invoiceSource(order, party, now);
-  if (!paymentBlank(saved)) return saved;
+  if (!paymentBlank(saved)) return withLegalAccountName(saved);
   return {
     ...saved,
     accountName: JANKS_INVOICE_PAYMENT.accountName,
