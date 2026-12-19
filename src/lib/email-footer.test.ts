@@ -17,10 +17,11 @@ function assertCustomerClose(value: string) {
   assert.match(value, /\+44 7565 533096/);
   assert.match(value, /https:\/\/jankstailoring\.com\/book/);
   assert.match(value, /WELCOME15/);
-  assert.match(value, /15% off 3 collections, one use per customer/);
-  assert.match(value, /ties, cufflinks and pocket squares/);
+  assert.match(value, /15% Off Your First Order/);
+  assert.match(value, /Ties, cufflinks, and pocket squares — ready to ship/);
   assert.match(value, /Does not combine with other offers/);
   assert.match(value, /Free UK delivery on orders of £50 and over/);
+  assert.equal(value.includes("15% off 3 collections"), false);
   assert.match(value, /WELCOME10/);
   assert.match(value, /10% off entire order, one use per customer/);
   assert.match(value, /JANKSWELCOME15/);
@@ -39,11 +40,15 @@ describe("customer email signature and offers", () => {
       const html = customerFooterHtml(tone);
       assertCustomerClose(html);
       assert.match(html, new RegExp(LOGO_URL.replace(/[.]/g, "\\.")));
+      assert.equal(html.includes("janks-logo.webp"), false);
+      assert.match(html, /cufflink-collection\.webp/);
+      assert.match(html, /href="https:\/\/jankstailoring\.com\/category"/);
+      assert.match(html, /Browse accessories/);
       assert.match(html, new RegExp(`href="${SHOP_URL}"`));
       assert.match(html, new RegExp(`href="${MAILING_LIST_URL}"`));
-      assert.ok(html.indexOf("Kwaku Acheampong") < html.indexOf("Current offers"));
-      assert.ok(html.indexOf("Current offers") < html.indexOf("WELCOME15"));
-      assert.ok(html.indexOf("WELCOME15") < html.indexOf("Join our mailing list"));
+      assert.ok(html.indexOf("Kwaku Acheampong") < html.indexOf("Welcome to JANKS"));
+      assert.ok(html.indexOf("Welcome to JANKS") < html.indexOf("WELCOME10"));
+      assert.ok(html.indexOf("WELCOME10") < html.indexOf("Join our mailing list"));
       assert.equal(html.includes("<style"), false);
     }
   });
@@ -54,7 +59,8 @@ describe("customer email signature and offers", () => {
     assert.equal(text.includes("<"), false);
     assert.ok(text.indexOf("Kwaku Acheampong") < text.indexOf("Current offers"));
     assert.ok(text.indexOf("Current offers") < text.indexOf("Join our mailing list"));
-    assert.equal(text.split(SHOP_URL).length, 5);
+    assert.match(text, /Browse accessories: https:\/\/jankstailoring\.com\/category/);
+    assert.equal(text.split(SHOP_URL).length, 4);
   });
 
   it("appends the close after an admin client message and escapes the message", () => {
@@ -86,13 +92,15 @@ describe("customer email signature and offers", () => {
     assert.ok(confirmed.text.indexOf("Dear Ada,") < confirmed.text.indexOf("Kwaku Acheampong"));
     assertCustomerClose(confirmed.html);
     assertCustomerClose(confirmed.text);
-    assert.match(confirmed.html, /janks-logo\.webp/);
+    assert.match(confirmed.html, /janks-signature-logo\.png/);
+    assert.equal(confirmed.html.includes("janks-logo.webp"), false);
 
     const team = renderBookingShell("New Appointment Booked", "Reference BK-204", "<p>Client: Ada Mensah</p>", false);
     assert.match(team, /New Appointment Booked/);
     assert.equal(team.includes("Kwaku Acheampong"), false);
     assert.equal(team.includes("WELCOME15"), false);
     assert.equal(team.includes("Join our mailing list"), false);
+    assert.equal(team.includes("janks-signature-logo.png"), false);
     assert.equal(team.includes("janks-logo.webp"), false);
   });
 
