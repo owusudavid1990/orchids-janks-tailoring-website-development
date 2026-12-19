@@ -17,7 +17,7 @@ function assertCustomerClose(value: string) {
   assert.match(value, /\+44 7565 533096/);
   assert.match(value, /https:\/\/jankstailoring\.com\/book/);
   assert.match(value, /WELCOME15/);
-  assert.match(value, /15% Off Your First Order/);
+  assert.match(value, /15% OFF YOUR FIRST ORDER/);
   assert.match(value, /Ties, cufflinks, and pocket squares — ready to ship/);
   assert.match(value, /Does not combine with other offers/);
   assert.match(value, /Free UK delivery on orders of £50 and over/);
@@ -41,9 +41,10 @@ describe("customer email signature and offers", () => {
       assertCustomerClose(html);
       assert.match(html, new RegExp(LOGO_URL.replace(/[.]/g, "\\.")));
       assert.equal(html.includes("janks-logo.webp"), false);
-      assert.match(html, /cufflink-collection\.webp/);
+      assert.equal(html.includes("background:#000000"), false);
+      assert.equal(html.includes("cufflink-collection.webp"), false);
+      assert.match(html, /welcome15-popup\.png/);
       assert.match(html, /href="https:\/\/jankstailoring\.com\/category"/);
-      assert.match(html, /Browse accessories/);
       assert.match(html, new RegExp(`href="${SHOP_URL}"`));
       assert.match(html, new RegExp(`href="${MAILING_LIST_URL}"`));
       assert.ok(html.indexOf("Kwaku Acheampong") < html.indexOf("Welcome to JANKS"));

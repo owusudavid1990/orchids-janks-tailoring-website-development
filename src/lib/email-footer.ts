@@ -2,14 +2,14 @@
  * Signature and shop offers for emails a customer or client receives.
  *
  * The signature matches the one saved on jankstailoring@gmail.com, with the
- * gold and green signature logo above it. WELCOME15 is shown as the website
- * welcome popup. WELCOME10, JANKSWELCOME15, and the pocket-square offer follow.
+ * gold and green signature logo above it. WELCOME15 is the live welcome-popup
+ * card. WELCOME10, JANKSWELCOME15, and the pocket-square offer follow.
  * The expired Black Friday discount is not included.
  * The phone is the signature number only.
  */
 
 export const LOGO_URL = "https://jankstailoring.com/email/janks-signature-logo.png";
-export const CUFFLINK_URL = "https://jankstailoring.com/cufflink-collection.webp";
+export const WELCOME_POPUP_URL = "https://jankstailoring.com/email/welcome15-popup.png";
 export const ACCESSORIES_URL = "https://jankstailoring.com/category";
 export const SHOP_URL = "https://shop.jankstailoring.com";
 export const MAILING_LIST_URL = "https://jankstailoring.com/#mailing-list";
@@ -32,11 +32,13 @@ interface Offer {
 
 const WELCOME15 = {
   kicker: "Welcome to JANKS",
-  heading: "15% Off Your First Order",
+  heading: "15% OFF YOUR FIRST ORDER",
   detail:
     "Ties, cufflinks, and pocket squares — ready to ship. Does not combine with other offers. Free UK delivery on orders of £50 and over.",
   code: "WELCOME15",
 };
+
+const WELCOME15_ALT = `${WELCOME15.kicker}. ${WELCOME15.heading}. ${WELCOME15.detail} Code ${WELCOME15.code}.`;
 
 const OFFERS: Offer[] = [
   {
@@ -53,33 +55,12 @@ const OFFERS: Offer[] = [
   },
 ];
 
-/** The website welcome popup, laid out with a table so mail clients keep the photo beside the offer. */
+/** The live website welcome card, linked to the accessories shop. */
 function welcomePopupHtml(): string {
   return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background:#FAF9F7;margin:0 0 18px;">
-      <tr>
-        <td width="188" valign="middle" style="width:188px;background:#FAF9F7;font-size:0;line-height:0;">
-          <img src="${CUFFLINK_URL}" alt="JANKS Tailoring accessories" width="188" height="251" style="display:block;border:0;outline:none;text-decoration:none;width:188px;max-width:100%;height:auto;" />
-        </td>
-        <td valign="middle" style="background:#FAF9F7;padding:22px 18px;font-family:Georgia,serif;">
-          <p style="margin:0 0 8px;font-family:Georgia,serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:#BDA055;">${WELCOME15.kicker}</p>
-          <p style="margin:0 0 10px;font-family:Georgia,serif;font-size:22px;line-height:1.2;color:#2D2D2D;">${WELCOME15.heading}</p>
-          <p style="margin:0 0 16px;font-family:Georgia,serif;font-size:13px;line-height:1.5;color:#5c5852;">${WELCOME15.detail}</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 14px;">
-            <tr>
-              <td style="border:1px dashed #c8c2b8;padding:12px 14px;font-family:Georgia,serif;font-size:16px;letter-spacing:0.15em;color:#2D2D2D;">${WELCOME15.code}</td>
-            </tr>
-          </table>
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">
-            <tr>
-              <td align="center" bgcolor="#2D2D2D" style="background:#2D2D2D;">
-                <a href="${ACCESSORIES_URL}" target="_blank" style="display:block;padding:14px 12px;font-family:Georgia,serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#FAF9F7;text-decoration:none;">Browse accessories</a>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>`;
+    <a href="${ACCESSORIES_URL}" target="_blank" style="text-decoration:none;">
+      <img src="${WELCOME_POPUP_URL}" alt="${WELCOME15_ALT}" width="520" height="327" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:520px;height:auto;margin:0 0 18px;" />
+    </a>`;
 }
 
 function offerLink(offer: Offer, tone: EmailTone): string {
@@ -96,7 +77,7 @@ export function customerFooterHtml(tone: EmailTone): string {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin-top:28px;">
       <tr>
         <td style="padding-top:22px;border-top:1px solid ${color.rule};font-family:Georgia,serif;">
-          <img src="${LOGO_URL}" alt="JANKS Tailoring" width="320" height="180" style="display:block;border:0;outline:none;text-decoration:none;width:320px;max-width:100%;height:auto;background:#000000;" />
+          <img src="${LOGO_URL}" alt="JANKS Tailoring" width="320" height="180" style="display:block;border:0;outline:none;text-decoration:none;width:320px;max-width:100%;height:auto;" />
           <p style="margin:14px 0 0;font-family:Georgia,serif;font-size:15px;line-height:1.4;color:${color.name};">Kwaku Acheampong</p>
           <p style="margin:2px 0 0;font-family:Georgia,serif;font-size:13px;line-height:1.5;color:${color.muted};">CEO &amp; Creative Director, JANKS Tailoring Ltd</p>
           <p style="margin:2px 0 0;font-family:Georgia,serif;font-size:13px;line-height:1.5;"><a href="${SITE_URL}" target="_blank" style="color:${color.link};text-decoration:underline;">jankstailoring.com</a></p>
