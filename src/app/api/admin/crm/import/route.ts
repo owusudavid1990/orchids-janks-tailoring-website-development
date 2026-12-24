@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { createClientRecord, listWorkspace, upsertOrder } from "@/lib/crm/repository";
+import { allocateOrderReference, createClientRecord, listWorkspace, orderReferenceInUse, upsertOrder } from "@/lib/crm/repository";
 import { importOrderWorkbook } from "@/lib/crm/excel";
 import { createOrder, documentFromProfile, newId } from "@/lib/crm/logic";
+import { normalizeNumber } from "@/lib/crm/numbering";
 import { measurementParts, styleFields } from "@/lib/crm/catalogue";
 
 /** Opens a filled factory workbook as a client and an order. Blank templates create an empty draft. */
@@ -44,7 +45,10 @@ export async function POST(req: NextRequest) {
       measurementGroups: measurementParts(imported.type),
     });
     order.id = newId();
-    order.orderNo = imported.orderNo;
+    const importedNo = normalizeNumber(imported.orderNo);
+    order.orderNo = importedNo && !(await orderReferenceInUse(importedNo))
+      ? importedNo
+      : await allocateOrderReference();
     order.orderDate = imported.orderDate || order.orderDate;
     order.deliveryDate = imported.deliveryDate;
     order.header = { ...order.header, ...imported.header };

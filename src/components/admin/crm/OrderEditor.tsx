@@ -240,7 +240,11 @@ function Header({ order, onChange, setHeader }: { order: Order; onChange: (order
   const qty = quantityChoices();
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <label><FieldLabel>Order number</FieldLabel><input className={inputClass} value={order.orderNo} onChange={(e) => onChange({ ...order, orderNo: e.target.value })} /></label>
+      <label>
+        <FieldLabel>Order number</FieldLabel>
+        <input className={inputClass} value={order.orderNo} onChange={(e) => onChange({ ...order, orderNo: e.target.value })} />
+        <span className="mt-1 block text-[11px] text-white/40">Assigned automatically when the order is opened.</span>
+      </label>
       <label>
         <FieldLabel>Status</FieldLabel>
         <select className={inputClass} value={order.status} onChange={(e) => onChange(withStatus(order, e.target.value as OrderStatus))}>

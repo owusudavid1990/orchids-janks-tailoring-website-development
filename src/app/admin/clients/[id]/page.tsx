@@ -298,7 +298,11 @@ function Invoices({ doc, clientId }: { doc: CrmDocument; clientId: string }) {
         <div key={order.id} className="flex flex-wrap items-center justify-between gap-3 border border-white/10 p-4">
           <div className="min-w-0 flex-1">
             <p className="font-cinzel text-lg">{orderLabel(order)}</p>
-            <p className="text-sm text-white/45">{order.invoice ? "Invoice saved on this order" : "No invoice saved yet"}</p>
+            <p className="text-sm text-white/45">
+              {order.invoice?.invoiceNumber || order.invoiceNo
+                ? `${order.invoice?.invoiceNumber || order.invoiceNo}${order.invoice ? " · saved on this order" : " · assigned, not saved yet"}`
+                : "No invoice saved yet"}
+            </p>
           </div>
           <Link
             href={`/admin/clients/${clientId}/orders/${order.id}/invoice`}

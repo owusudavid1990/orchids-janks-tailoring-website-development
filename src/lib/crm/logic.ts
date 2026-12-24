@@ -115,6 +115,11 @@ export interface Order {
    * Editing the invoice does not change the client profile or `orderNo`.
    */
   invoice?: InvoiceForm;
+  /**
+   * Invoice number reserved when the invoice is first opened.
+   * A saved invoice keeps its own `invoiceNumber`. This value is reused on reset.
+   */
+  invoiceNo?: string;
   isExample: boolean;
   createdAt: string;
   updatedAt: string;
@@ -369,12 +374,13 @@ export function duplicateOrder(order: Order, now = new Date()): Order {
   const copy = structuredClone(order);
   copy.id = newId();
   copy.status = "draft";
-  copy.orderNo = order.orderNo ? `${order.orderNo}-copy` : "";
+  copy.orderNo = "";
   copy.orderDate = today;
   copy.deliveryDate = "";
   copy.signOff = emptySignOff();
   delete copy.agreement;
   delete copy.invoice;
+  delete copy.invoiceNo;
   copy.timeline = [{ id: newId(), status: "draft", at: today, note: "Duplicated from a previous order" }];
   copy.payment = {
     currency: "GBP",

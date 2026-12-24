@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { loadClientBundle, upsertOrder } from "@/lib/crm/repository";
+import { allocateOrderReference, loadClientBundle, orderReferenceInUse, upsertOrder } from "@/lib/crm/repository";
 import { createOrder, missingRequirements, type Order, type OrderType } from "@/lib/crm/logic";
+import { keepOrAssign, normalizeNumber } from "@/lib/crm/numbering";
 import { measurementParts, styleFields } from "@/lib/crm/catalogue";
 
 interface Params { params: Promise<{ id: string }> }
@@ -31,7 +32,17 @@ export async function POST(req: NextRequest, { params }: Params) {
     if (body.order && body.order.type === type) {
       Object.assign(order, body.order, { id: order.id, type, isExample: bundle.doc.isExample });
     }
+    const requested = normalizeNumber(order.orderNo);
+    if (requested && await orderReferenceInUse(requested)) {
+      return NextResponse.json({ error: "That order reference is already in use" }, { status: 409 });
+    }
+    order.orderNo = keepOrAssign(requested, () => "");
+    if (!order.orderNo) order.orderNo = await allocateOrderReference();
     await upsertOrder(id, order, auth.email || "admin");
+    if (await orderReferenceInUse(order.orderNo, order.id)) {
+      order.orderNo = await allocateOrderReference();
+      await upsertOrder(id, order, auth.email || "admin");
+    }
     return NextResponse.json({ order });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });

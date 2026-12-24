@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { archiveClientRecord, loadClientBundle, saveClientDetails } from "@/lib/crm/repository";
+import { archiveClientRecord, ensureClientOrderReferences, loadClientBundle, saveClientDetails } from "@/lib/crm/repository";
 import { bookingsForClient, type CrmDocument } from "@/lib/crm/logic";
 
 interface Params { params: Promise<{ id: string }> }
@@ -12,6 +12,8 @@ export async function GET(req: NextRequest, { params }: Params) {
   try {
     const bundle = await loadClientBundle(id);
     if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
+    const ensured = await ensureClientOrderReferences(id, auth.email || "admin");
+    if (ensured) bundle.doc = ensured;
     const matches = bookingsForClient(
       { email: bundle.client.email, phone: bundle.client.phone, links: bundle.doc.bookingLinks },
       bundle.bookings

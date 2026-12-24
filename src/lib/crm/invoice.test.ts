@@ -28,6 +28,7 @@ function suit() {
     now: new Date("2026-12-06T12:00:00Z"),
   });
   order.orderNo = "EX-S-1001";
+  order.invoiceNo = "INV-2026-0001";
   order.payment = { currency: "GBP", price: 2450, deposit: 800, paidStatus: "deposit" };
   return order;
 }
@@ -41,7 +42,7 @@ const party = {
 describe("order invoice", () => {
   it("fills the client, the order, the date, the stored JANKS details, and the payment details, and leaves prices and VAT blank", () => {
     const source = invoiceSource(suit(), party, new Date("2026-12-19T12:00:00Z"));
-    assert.equal(source.invoiceNumber, "EX-S-1001");
+    assert.equal(source.invoiceNumber, "INV-2026-0001");
     assert.equal(source.orderReference, "EX-S-1001");
     assert.equal(source.date, "2026-12-19");
     assert.equal(source.customerName, "James Hart");
@@ -86,6 +87,23 @@ describe("order invoice", () => {
     assert.equal(invoiceBalance(181, null), 181);
   });
 
+  it("keeps a saved invoice number and fills a blank one from the reserved number", () => {
+    const order = suit();
+    const saved = invoiceSource(order, party, new Date("2026-12-19T12:00:00Z"));
+    order.invoice = { ...saved, invoiceNumber: "INV-2026-0044", orderReference: "EX-S-1001" };
+    const resolved = resolveInvoiceForm(order, party, new Date("2026-12-19T12:00:00Z"));
+    assert.equal(resolved.invoiceNumber, "INV-2026-0044");
+    assert.equal(resolved.orderReference, "EX-S-1001");
+    order.invoice = { ...saved, invoiceNumber: "", orderReference: "" };
+    const filled = resolveInvoiceForm(order, party, new Date("2026-12-19T12:00:00Z"));
+    assert.equal(filled.invoiceNumber, "INV-2026-0001");
+    assert.equal(filled.orderReference, "EX-S-1001");
+    const unsaved = suit();
+    unsaved.invoiceNo = undefined;
+    assert.equal(invoiceSource(unsaved, party).invoiceNumber, "");
+    assert.equal(invoiceSource(unsaved, party).orderReference, "EX-S-1001");
+  });
+
   it("keeps a saved edit on the order and does not change the order number", () => {
     const order = suit();
     const edited: InvoiceForm = {
@@ -117,6 +135,12 @@ describe("order invoice", () => {
     assert.ok(source.indexOf("requireAdmin", getAt) > getAt);
     assert.ok(source.indexOf("requireAdmin", putAt) > putAt);
     assert.ok(source.indexOf("saveOrderInvoice", putAt) > source.indexOf("requireAdmin", putAt));
+    assert.equal(source.includes("ensureOrderInvoiceNumber"), true);
+    assert.equal(source.includes("allocateInvoiceNumber"), true);
+    const ordersRoute = fs.readFileSync(path.join(root, "src/app/api/admin/crm/clients/[id]/orders/route.ts"), "utf8");
+    assert.equal(ordersRoute.includes("allocateOrderReference"), true);
+    const clientRoute = fs.readFileSync(path.join(root, "src/app/api/admin/crm/clients/[id]/route.ts"), "utf8");
+    assert.equal(clientRoute.includes("ensureClientOrderReferences"), true);
     const repo = fs.readFileSync(path.join(root, "src/lib/crm/repository.ts"), "utf8");
     const saveAt = repo.indexOf("export async function saveOrderInvoice");
     const nextFn = repo.indexOf("export async function", saveAt + 10);
@@ -161,6 +185,7 @@ describe("order invoice", () => {
     assert.match(text, /James Hart/);
     assert.match(text, /example\.james\.hart@example\.com/);
     assert.match(text, /07700 900123/);
+    assert.match(text, /INV-2026-0001/);
     assert.match(text, /EX-S-1001/);
     assert.match(text, /2026-12-19/);
     assert.match(text, /EXAMPLE navy two-piece suit/);

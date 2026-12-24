@@ -35,6 +35,14 @@ import {
   type PhotoMeta,
   type Reminder,
 } from "@/lib/crm/logic";
+import {
+  collectInvoiceNumbers,
+  collectOrderReferences,
+  nextInvoiceNumber,
+  nextOrderReference,
+  normalizeNumber,
+  numberTaken,
+} from "@/lib/crm/numbering";
 
 export interface CrmPhoto extends ClientPhoto {
   url: string | null;
@@ -296,6 +304,91 @@ export async function loadClientBundle(id: string) {
   };
 }
 
+async function currentDocuments(): Promise<CrmDocument[]> {
+  if (fixtureEnabled()) {
+    ensureFixture();
+    return [...fixture.values()].map((row) => row.doc);
+  }
+  const { data, error } = await supabaseAdmin
+    .from("crm_profile_versions")
+    .select("data")
+    .eq("is_current", true);
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => documentFromProfile(row.data).doc);
+}
+
+export async function allocateOrderReference(now = new Date()): Promise<string> {
+  return nextOrderReference(collectOrderReferences(await currentDocuments()), now);
+}
+
+export async function allocateInvoiceNumber(now = new Date()): Promise<string> {
+  return nextInvoiceNumber(collectInvoiceNumbers(await currentDocuments()), now);
+}
+
+export async function orderReferenceInUse(orderNo: string, exceptOrderId?: string): Promise<boolean> {
+  return numberTaken(orderNo, await currentDocuments(), "order", exceptOrderId);
+}
+
+export async function invoiceNumberInUse(invoiceNumber: string, exceptOrderId?: string): Promise<boolean> {
+  return numberTaken(invoiceNumber, await currentDocuments(), "invoice", exceptOrderId);
+}
+
+/** Fill blank order references on this client. Saved references are left as they are. */
+export async function ensureClientOrderReferences(clientId: string, email: string): Promise<CrmDocument | null> {
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) return null;
+  const missing = bundle.doc.orders.filter((order) => !normalizeNumber(order.orderNo));
+  if (missing.length === 0) return bundle.doc;
+  const used = collectOrderReferences(await currentDocuments());
+  for (const order of missing) {
+    const next = nextOrderReference(used);
+    order.orderNo = next;
+    used.push(next);
+  }
+  await persist(clientId, bundle.doc, email, "Order references");
+  return bundle.doc;
+}
+
+/**
+ * Reserve an invoice number when the invoice is opened.
+ * A saved invoice number is kept. Resetting the invoice reuses the reserved number.
+ */
+export async function ensureOrderInvoiceNumber(clientId: string, orderId: string, email: string): Promise<Order> {
+  await ensureClientOrderReferences(clientId, email);
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  const order = bundle.doc.orders.find((item) => item.id === orderId);
+  if (!order) throw new Error("Order not found");
+
+  const savedNumber = normalizeNumber(order.invoice?.invoiceNumber);
+  if (savedNumber) {
+    if (normalizeNumber(order.invoiceNo) !== savedNumber) {
+      order.invoiceNo = savedNumber;
+      order.updatedAt = new Date().toISOString();
+      await persist(clientId, bundle.doc, email, `Invoice ${order.orderNo || order.type}`);
+    }
+    return order;
+  }
+
+  const reserved = normalizeNumber(order.invoiceNo);
+  if (reserved) {
+    if (order.invoice && !normalizeNumber(order.invoice.invoiceNumber)) {
+      order.invoice = { ...order.invoice, invoiceNumber: reserved };
+      order.updatedAt = new Date().toISOString();
+      await persist(clientId, bundle.doc, email, `Invoice ${order.orderNo || order.type}`);
+    }
+    return order;
+  }
+
+  const used = collectInvoiceNumbers(await currentDocuments());
+  const next = nextInvoiceNumber(used);
+  order.invoiceNo = next;
+  if (order.invoice) order.invoice = { ...order.invoice, invoiceNumber: next };
+  order.updatedAt = new Date().toISOString();
+  await persist(clientId, bundle.doc, email, `Invoice ${order.orderNo || order.type}`);
+  return order;
+}
+
 async function persist(id: string, doc: CrmDocument, email: string, label: string) {
   if (fixtureEnabled()) {
     const row = fixture.get(id);
@@ -455,8 +548,12 @@ export async function saveOrderInvoice(clientId: string, orderId: string, invoic
   if (!bundle) throw new Error("Client not found");
   const order = bundle.doc.orders.find((item) => item.id === orderId);
   if (!order) throw new Error("Order not found");
-  if (invoice) order.invoice = invoice;
-  else delete order.invoice;
+  if (invoice) {
+    order.invoice = invoice;
+    if (normalizeNumber(invoice.invoiceNumber)) order.invoiceNo = normalizeNumber(invoice.invoiceNumber);
+  } else {
+    delete order.invoice;
+  }
   order.updatedAt = new Date().toISOString();
   await persist(clientId, bundle.doc, email, `Invoice ${order.orderNo || order.type}`);
   return order;
@@ -467,6 +564,8 @@ export async function upsertOrder(clientId: string, order: Order, email: string)
   if (!bundle) throw new Error("Client not found");
   const previous = bundle.doc.orders.find((item) => item.id === order.id);
   if (previous?.invoice && order.invoice === undefined) order.invoice = previous.invoice;
+  if (previous?.invoiceNo && !normalizeNumber(order.invoiceNo)) order.invoiceNo = previous.invoiceNo;
+  if (previous?.orderNo && !normalizeNumber(order.orderNo)) order.orderNo = previous.orderNo;
   const orders = bundle.doc.orders.filter((item) => item.id !== order.id);
   orders.unshift(order);
   bundle.doc.orders = orders;
