@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { loadClientBundle, removeOrder, upsertOrder } from "@/lib/crm/repository";
+import { allocateOrderReference, loadClientBundle, orderReferenceInUse, removeOrder, upsertOrder } from "@/lib/crm/repository";
 import { duplicateOrder, type Order } from "@/lib/crm/logic";
+import { normalizeNumber } from "@/lib/crm/numbering";
 import { assertOrderReady } from "@/app/api/admin/crm/clients/[id]/orders/route";
 
 interface Params { params: Promise<{ id: string; orderId: string }> }
@@ -17,6 +18,12 @@ export async function PUT(req: NextRequest, { params }: Params) {
   try {
     const bundle = await loadClientBundle(id);
     if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
+    const previous = bundle.doc.orders.find((item) => item.id === orderId);
+    const requested = normalizeNumber(order.orderNo);
+    if (requested && await orderReferenceInUse(requested, orderId)) {
+      return NextResponse.json({ error: "That order reference is already in use" }, { status: 409 });
+    }
+    order.orderNo = requested || normalizeNumber(previous?.orderNo) || await allocateOrderReference();
     const name = `${bundle.client.first_name} ${bundle.client.last_name ?? ""}`.trim();
     const problem = assertOrderReady(order, name);
     if (problem) return NextResponse.json({ error: problem }, { status: 400 });
@@ -53,7 +60,12 @@ export async function POST(req: NextRequest, { params }: Params) {
     if (!source) return NextResponse.json({ error: "Order not found" }, { status: 404 });
     const copy = duplicateOrder(source);
     copy.isExample = bundle.doc.isExample;
+    copy.orderNo = await allocateOrderReference();
     await upsertOrder(id, copy, auth.email || "admin");
+    if (await orderReferenceInUse(copy.orderNo, copy.id)) {
+      copy.orderNo = await allocateOrderReference();
+      await upsertOrder(id, copy, auth.email || "admin");
+    }
     return NextResponse.json({ order: copy });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });

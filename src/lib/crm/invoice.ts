@@ -100,15 +100,15 @@ export function formatInvoiceMoney(amount: number | null): string {
 }
 
 /**
- * Fresh invoice for the open order. Client name, email, phone, order reference
- * and today's date are filled in. Line prices and the amount paid are left blank
- * so the admin enters them. Payment details start from the JANKS account.
- * The VAT number stays blank.
+ * Fresh invoice for the open order. Client name, email, phone, order reference,
+ * reserved invoice number, and today's date are filled in. Line prices and the
+ * amount paid are left blank so the admin enters them. Payment details start
+ * from the JANKS account. The VAT number stays blank.
  */
 export function invoiceSource(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
   const orderNo = invoiceText(order.orderNo);
   return {
-    invoiceNumber: orderNo,
+    invoiceNumber: invoiceText(order.invoiceNo),
     date: londonToday(now),
     customerName: invoiceText(party.name),
     phone: invoiceText(party.phone),
@@ -215,18 +215,26 @@ function withLegalAccountName(form: InvoiceForm): InvoiceForm {
   return { ...form, accountName: JANKS_INVOICE_PAYMENT.accountName };
 }
 
+function withReservedNumbers(form: InvoiceForm, order: Order): InvoiceForm {
+  const invoiceNumber = form.invoiceNumber || invoiceText(order.invoiceNo);
+  const orderReference = form.orderReference || invoiceText(order.orderNo);
+  if (invoiceNumber === form.invoiceNumber && orderReference === form.orderReference) return form;
+  return { ...form, invoiceNumber, orderReference };
+}
+
 /** Saved invoice when this order has one, otherwise a fresh invoice from the client and the order. */
 export function resolveInvoiceForm(order: Order, party: InvoiceParty, now = new Date()): InvoiceForm {
   const saved = parseInvoiceForm(order.invoice);
   if (!saved) return invoiceSource(order, party, now);
-  if (!paymentBlank(saved)) return withLegalAccountName(saved);
-  return {
-    ...saved,
+  const named = withLegalAccountName(saved);
+  if (!paymentBlank(named)) return withReservedNumbers(named, order);
+  return withReservedNumbers({
+    ...named,
     accountName: JANKS_INVOICE_PAYMENT.accountName,
     sortCode: JANKS_INVOICE_PAYMENT.sortCode,
     accountNumber: JANKS_INVOICE_PAYMENT.accountNumber,
     bankAddress: JANKS_INVOICE_PAYMENT.bankAddress,
-  };
+  }, order);
 }
 
 export function invoiceFileUrl(clientId: string, orderId: string, download = false, revision?: string): string {

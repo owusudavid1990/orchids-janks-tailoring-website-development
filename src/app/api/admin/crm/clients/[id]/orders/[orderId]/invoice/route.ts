@@ -8,7 +8,14 @@ import {
   resolveInvoiceForm,
   type InvoiceParty,
 } from "@/lib/crm/invoice";
-import { loadClientBundle, saveOrderInvoice } from "@/lib/crm/repository";
+import {
+  allocateInvoiceNumber,
+  ensureOrderInvoiceNumber,
+  invoiceNumberInUse,
+  loadClientBundle,
+  saveOrderInvoice,
+} from "@/lib/crm/repository";
+import { normalizeNumber } from "@/lib/crm/numbering";
 
 interface Params { params: Promise<{ id: string; orderId: string }> }
 
@@ -28,35 +35,49 @@ function notFound(message: string) {
   return NextResponse.json({ error: message }, { status });
 }
 
-/** The invoice PDF for one order. Admin only. Nothing is emailed. */
+async function openedInvoice(clientId: string, orderId: string, email: string) {
+  await ensureOrderInvoiceNumber(clientId, orderId, email);
+  const bundle = await loadClientBundle(clientId);
+  if (!bundle) throw new Error("Client not found");
+  const order = bundle.doc.orders.find((item) => item.id === orderId);
+  if (!order) throw new Error("Order not found");
+  const party = partyFor(bundle);
+  return { bundle, order, party, form: resolveInvoiceForm(order, party) };
+}
+
+/** The invoice for one order. Admin only. Nothing is emailed. */
 export async function GET(req: NextRequest, { params }: Params) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response!;
 
-  if (req.nextUrl.searchParams.get("file") !== "pdf") {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-
   const { id, orderId } = await params;
-  const bundle = await loadClientBundle(id);
-  if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
-  const order = bundle.doc.orders.find((item) => item.id === orderId);
-  if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
+  try {
+    const opened = await openedInvoice(id, orderId, auth.email || "admin");
+    if (req.nextUrl.searchParams.get("file") !== "pdf") {
+      return NextResponse.json({
+        client: opened.bundle.client,
+        order: opened.order,
+        invoice: opened.form,
+        source: invoiceSource(opened.order, opened.party),
+      });
+    }
 
-  const form = resolveInvoiceForm(order, partyFor(bundle));
-  const body = await buildInvoicePdf(form);
-  const filename = invoicePdfFilename(form);
-  const download = req.nextUrl.searchParams.get("download") === "1";
-  return new NextResponse(new Uint8Array(body), {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${filename}"`,
-      "Content-Length": String(body.length),
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-      "X-Robots-Tag": "noindex, nofollow",
-    },
-  });
+    const body = await buildInvoicePdf(opened.form);
+    const filename = invoicePdfFilename(opened.form);
+    const download = req.nextUrl.searchParams.get("download") === "1";
+    return new NextResponse(new Uint8Array(body), {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${filename}"`,
+        "Content-Length": String(body.length),
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  } catch (err) {
+    return notFound(err instanceof Error ? err.message : String(err));
+  }
 }
 
 /** Save or clear the invoice stored on this order. Does not change the client, the order number, or the payment. */
@@ -76,14 +97,25 @@ export async function PUT(req: NextRequest, { params }: Params) {
   }
 
   try {
+    if (invoice) {
+      const reserved = await ensureOrderInvoiceNumber(id, orderId, auth.email || "admin");
+      invoice.invoiceNumber = normalizeNumber(invoice.invoiceNumber)
+        || normalizeNumber(reserved.invoiceNo)
+        || await allocateInvoiceNumber();
+      if (await invoiceNumberInUse(invoice.invoiceNumber, orderId)) {
+        return NextResponse.json({ error: "That invoice number is already in use" }, { status: 409 });
+      }
+      if (!normalizeNumber(invoice.orderReference)) invoice.orderReference = reserved.orderNo;
+    }
     const order = await saveOrderInvoice(id, orderId, invoice, auth.email || "admin");
     const bundle = await loadClientBundle(id);
     if (!bundle) return NextResponse.json({ error: "Client not found" }, { status: 404 });
     const party = partyFor(bundle);
+    const saved = bundle.doc.orders.find((item) => item.id === orderId) ?? order;
     return NextResponse.json({
-      order,
-      invoice: resolveInvoiceForm(order, party),
-      source: invoiceSource(order, party),
+      order: saved,
+      invoice: resolveInvoiceForm(saved, party),
+      source: invoiceSource(saved, party),
     });
   } catch (err) {
     return notFound(err instanceof Error ? err.message : String(err));

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
-import { loadClientBundle, upsertOrder } from "@/lib/crm/repository";
+import { allocateOrderReference, loadClientBundle, orderReferenceInUse, upsertOrder } from "@/lib/crm/repository";
 import { exportOrderWorkbook, importOrderWorkbook } from "@/lib/crm/excel";
 import { createOrder, newId, type Order } from "@/lib/crm/logic";
+import { normalizeNumber } from "@/lib/crm/numbering";
 import { measurementParts, styleFields } from "@/lib/crm/catalogue";
 
 interface Params { params: Promise<{ id: string; orderId: string }> }
@@ -56,10 +57,15 @@ export async function POST(req: NextRequest, { params }: Params) {
       : bundle.doc.orders.find((order) => order.id === orderId);
     if (!base) return NextResponse.json({ error: "Order not found" }, { status: 404 });
 
+    const importedNo = normalizeNumber(imported.orderNo);
+    const keptNo = importedNo || normalizeNumber(base.orderNo);
+    const orderNo = keptNo && !(await orderReferenceInUse(keptNo, orderId === "new" ? undefined : base.id))
+      ? keptNo
+      : await allocateOrderReference();
     const order: Order = {
       ...base,
       type: imported.type,
-      orderNo: imported.orderNo || base.orderNo,
+      orderNo,
       orderDate: imported.orderDate || base.orderDate,
       deliveryDate: imported.deliveryDate || base.deliveryDate,
       header: { ...base.header, ...imported.header },

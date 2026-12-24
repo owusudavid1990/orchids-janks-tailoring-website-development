@@ -152,7 +152,8 @@ describe("service agreement readiness", () => {
     assert.equal(parseAgreementForm({ ...edited, reference: "x".repeat(161) }), null);
     const copy = duplicateOrder(order, new Date("2026-12-18T12:00:00Z"));
     assert.equal(copy.agreement, undefined);
-    assert.equal(copy.orderNo, "S-100-copy");
+    assert.equal(copy.orderNo, "");
+    assert.equal(copy.invoiceNo, undefined);
   });
 });
 

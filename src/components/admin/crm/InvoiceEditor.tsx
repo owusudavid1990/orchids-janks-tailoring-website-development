@@ -16,7 +16,7 @@ import {
   resolveInvoiceForm,
   type InvoiceParty,
 } from "@/lib/crm/invoice";
-import { orderLabel, type CrmDocument, type InvoiceForm, type InvoiceLineItem, type Order } from "@/lib/crm/logic";
+import { orderLabel, type InvoiceForm, type InvoiceLineItem, type Order } from "@/lib/crm/logic";
 
 interface ClientRow {
   first_name?: string;
@@ -71,15 +71,14 @@ export function InvoiceEditor({
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await adminFetch(`/api/admin/crm/clients/${clientId}`);
+      const res = await adminFetch(`/api/admin/crm/clients/${clientId}/orders/${orderId}/invoice`);
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setMessage(json.error || "Couldn't open this invoice.");
         setLoading(false);
         return;
       }
-      const doc = json.doc as CrmDocument;
-      const found = doc.orders.find((item) => item.id === orderId) ?? null;
+      const found = (json.order as Order | undefined) ?? null;
       setClient(json.client ?? null);
       setOrder(found);
       if (!found) setMessage("That order is no longer on this client.");
@@ -183,7 +182,7 @@ export function InvoiceEditor({
             <div>
               <h2 className="font-cinzel text-xl">Client and order</h2>
               <p className="mt-2 text-sm text-white/55">
-                These lines are filled from the open order. Saving keeps them on this invoice and does not change the client’s name, email, or phone, or the order number. Nothing is emailed.
+                The invoice number is assigned automatically when this invoice is opened. The order reference comes from the order. Saving keeps these lines on this invoice and does not change the client’s name, email, or phone, or the order number. Nothing is emailed.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
