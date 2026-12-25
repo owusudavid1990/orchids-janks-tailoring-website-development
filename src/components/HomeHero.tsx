@@ -5,14 +5,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import {
+  HERO_AUTO_MS,
+  HERO_SLIDE_COUNT,
+  HERO_VIDEO_SLIDE,
+  heroVideoProgress,
+  heroVideoSafetyMs,
+  shouldAdvanceOnVideoEnded,
+  shouldPlayHeroVideo,
+  shouldUseFixedSlideTimer,
+} from "@/lib/hero-carousel";
 
-const AUTO_MS = 7000;
-const SLIDE_COUNT = 3;
 const SLIDE_LABELS = [
   "Show eveningwear look",
+  "Show weddings and black-tie look",
   "Show formal look",
   "Show tailoring in motion",
 ] as const;
+
+const WEDDING_SLIDE_BG = "#e7e9e8";
 
 export function HomeHero() {
   const [slide, setSlide] = useState(0);
@@ -20,11 +31,35 @@ export function HomeHero() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [videoPaused, setVideoPaused] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoDuration, setVideoDuration] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const restartVideoRef = useRef(false);
 
   const goTo = useCallback((index: number) => {
-    setSlide((index + SLIDE_COUNT) % SLIDE_COUNT);
+    setSlide((index + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
+  }, []);
+
+  const playHeroVideo = useCallback((video: HTMLVideoElement, restart: boolean) => {
+    if (restart) {
+      video.currentTime = 0;
+      setVideoProgress(0);
+    }
+    const play = video.play();
+    if (!play) {
+      setVideoPlaying(!video.paused);
+      return;
+    }
+    play.then(() => {
+      setAutoplayBlocked(false);
+      setVideoPlaying(true);
+    }).catch(() => {
+      setAutoplayBlocked(true);
+      setVideoPlaying(false);
+    });
   }, []);
 
   useEffect(() => {
@@ -45,44 +80,69 @@ export function HomeHero() {
   }, [goTo, slide]);
 
   useEffect(() => {
-    if (reduceMotion || paused) return;
-    const timer = window.setTimeout(() => goTo(slide + 1), AUTO_MS);
+    if (!shouldUseFixedSlideTimer({
+      slide,
+      reduceMotion,
+      carouselPaused: paused,
+      videoPaused,
+      videoFailed,
+      autoplayBlocked,
+    })) {
+      return;
+    }
+    const timer = window.setTimeout(() => goTo(slide + 1), HERO_AUTO_MS);
     return () => window.clearTimeout(timer);
-  }, [goTo, paused, reduceMotion, slide]);
+  }, [autoplayBlocked, goTo, paused, reduceMotion, slide, videoFailed, videoPaused]);
 
   useEffect(() => {
-    if (slide !== 2) {
+    if (slide !== HERO_VIDEO_SLIDE) {
       setVideoPaused(false);
       setVideoPlaying(false);
+      setVideoFailed(false);
+      setAutoplayBlocked(false);
+      setVideoProgress(0);
+      setVideoDuration(null);
+      restartVideoRef.current = false;
+      return;
     }
+    restartVideoRef.current = true;
+    setVideoProgress(0);
   }, [slide]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (slide !== 2 || reduceMotion || videoPaused) {
+    if (!shouldPlayHeroVideo({ slide, reduceMotion, videoPaused })) {
       video.pause();
       setVideoPlaying(false);
       return;
     }
-    const play = video.play();
-    if (play) {
-      play.then(() => setVideoPlaying(true)).catch(() => {
-        setVideoPaused(true);
-        setVideoPlaying(false);
-      });
+    playHeroVideo(video, restartVideoRef.current);
+    restartVideoRef.current = false;
+  }, [playHeroVideo, reduceMotion, slide, videoPaused]);
+
+  useEffect(() => {
+    if (
+      slide !== HERO_VIDEO_SLIDE ||
+      reduceMotion ||
+      videoPaused ||
+      videoFailed ||
+      autoplayBlocked ||
+      !videoPlaying
+    ) {
+      return;
     }
-  }, [reduceMotion, slide, videoPaused]);
+    const timer = window.setTimeout(() => goTo(0), heroVideoSafetyMs(videoDuration));
+    return () => window.clearTimeout(timer);
+  }, [autoplayBlocked, goTo, reduceMotion, slide, videoDuration, videoFailed, videoPaused, videoPlaying]);
 
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
       setVideoPaused(false);
-      video.play().then(() => setVideoPlaying(true)).catch(() => {
-        setVideoPaused(true);
-        setVideoPlaying(false);
-      });
+      setAutoplayBlocked(false);
+      playHeroVideo(video, false);
     } else {
       video.pause();
       setVideoPaused(true);
@@ -90,9 +150,19 @@ export function HomeHero() {
     }
   };
 
+  const handleVideoEnded = () => {
+    setVideoPlaying(false);
+    setVideoProgress(1);
+    if (shouldAdvanceOnVideoEnded({ slide, reduceMotion })) {
+      goTo(0);
+    }
+  };
+
+  const lightSlide = slide === 1;
+
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0B241A] pt-20 xl:pt-28"
+      className={`relative w-full overflow-hidden ${lightSlide ? "bg-[#e7e9e8] pt-16 sm:pt-20" : "bg-[#0B241A] pt-20 xl:pt-28"}`}
       aria-roledescription="carousel"
       aria-label="JANKS Tailoring hero"
       onMouseEnter={() => setPaused(true)}
@@ -139,6 +209,32 @@ export function HomeHero() {
             </Link>
           </motion.div>
         ) : slide === 1 ? (
+          <motion.div
+            key="weddings"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
+            className="relative w-full aspect-[1600/900] bg-[#e7e9e8]"
+          >
+            <h1 className="sr-only">JANKS Tailoring. Get ready for that big day. Weddings and black-tie dinners.</h1>
+            <Image
+              src="/site/hero-weddings-black-tie-2027.webp"
+              alt="Weddings and black-tie dinners: blue beaded Nehru jacket and rust velvet tuxedo on mannequins"
+              fill
+              sizes="100vw"
+              className="object-contain object-center"
+            />
+            {/* Sits in the open stone space under the baked-in subtitle, clear of the mannequins. */}
+            <Link
+              href="/book"
+              className="absolute left-[5.5%] top-[74%] z-10 hidden sm:inline-flex items-center gap-3 bg-[#0B241A] text-[#F7F1E4] text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 hover:bg-[#C6A15B] hover:text-[#0B241A] transition-colors duration-300"
+            >
+              Book a consultation
+              <ArrowRight size={13} />
+            </Link>
+          </motion.div>
+        ) : slide === 2 ? (
           <motion.div
             key="ivory"
             initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -203,18 +299,28 @@ export function HomeHero() {
                 poster="/site/hero-video-2027-poster.webp"
                 autoPlay={!reduceMotion && !videoPaused}
                 muted
-                loop
                 playsInline
                 preload="metadata"
                 aria-label="JANKS Tailoring garments in motion"
                 onPlay={() => setVideoPlaying(true)}
                 onPause={() => setVideoPlaying(false)}
+                onTimeUpdate={(event) => {
+                  const video = event.currentTarget;
+                  setVideoProgress(heroVideoProgress(video.currentTime, video.duration));
+                }}
+                onLoadedMetadata={(event) => {
+                  const duration = event.currentTarget.duration;
+                  if (Number.isFinite(duration) && duration > 0) setVideoDuration(duration);
+                }}
+                onEnded={handleVideoEnded}
+                onError={() => {
+                  setVideoFailed(true);
+                  setVideoPlaying(false);
+                }}
                 onCanPlay={(event) => {
-                  if (reduceMotion || videoPaused) return;
-                  event.currentTarget.play().catch(() => {
-                    setVideoPaused(true);
-                    setVideoPlaying(false);
-                  });
+                  if (!shouldPlayHeroVideo({ slide, reduceMotion, videoPaused })) return;
+                  playHeroVideo(event.currentTarget, restartVideoRef.current);
+                  restartVideoRef.current = false;
                 }}
               >
                 <source src="/site/hero-video-2027.mp4" type="video/mp4" />
@@ -273,6 +379,18 @@ export function HomeHero() {
         </div>
       )}
 
+      {slide === 1 && (
+        <div className="sm:hidden px-5 pt-4 pb-2" style={{ backgroundColor: WEDDING_SLIDE_BG }}>
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-3 bg-[#0B241A] text-[#F7F1E4] text-[11px] tracking-[0.22em] uppercase px-5 py-3 hover:bg-[#C6A15B] hover:text-[#0B241A] transition-colors duration-300"
+          >
+            Book a consultation
+            <ArrowRight size={13} />
+          </Link>
+        </div>
+      )}
+
       <div className="flex justify-center items-center gap-4 py-3 sm:absolute sm:left-1/2 sm:bottom-4 sm:z-20 sm:-translate-x-1/2 sm:py-0">
         {SLIDE_LABELS.map((label, index) => (
           <button
@@ -283,10 +401,31 @@ export function HomeHero() {
             aria-current={slide === index}
             className="group flex items-center gap-2"
           >
-            <span className={`text-[10px] tracking-[0.18em] ${slide === index ? "text-[#C6A15B]" : "text-[#F7F1E4]/55"}`}>
+            <span className={`text-[10px] tracking-[0.18em] ${
+              slide === index
+                ? "text-[#C6A15B]"
+                : lightSlide
+                  ? "text-[#0B241A]/55"
+                  : "text-[#F7F1E4]/55"
+            }`}>
               0{index + 1}
             </span>
-            <span className={`block h-px transition-all duration-500 ${slide === index ? "w-10 bg-[#C6A15B]" : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"}`} />
+            {slide === index && index === HERO_VIDEO_SLIDE ? (
+              <span className="relative block h-px w-10 overflow-hidden bg-[#C6A15B]/35">
+                <span
+                  className="absolute inset-y-0 left-0 bg-[#C6A15B]"
+                  style={{ width: `${videoProgress * 100}%` }}
+                />
+              </span>
+            ) : (
+              <span className={`block h-px transition-all duration-500 ${
+                slide === index
+                  ? "w-10 bg-[#C6A15B]"
+                  : lightSlide
+                    ? "w-6 bg-[#0B241A]/35 group-hover:bg-[#0B241A]/70"
+                    : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"
+              }`} />
+            )}
           </button>
         ))}
       </div>
