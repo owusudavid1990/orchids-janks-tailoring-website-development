@@ -288,6 +288,7 @@ html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-d
   border: 1px solid rgba(189, 160, 85, 0.55);
   background: #070707;
   color: #bda055;
+  border-radius: 9999px;
 }
 
 .admin-install-btn:hover {
@@ -299,6 +300,14 @@ html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-d
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #111111;
   color: rgba(255, 255, 255, 0.86);
+}
+
+.admin-install-tip-compact {
+  position: fixed;
+  top: 5.25rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  width: auto;
 }
 
 .admin-install-tip-dismiss {

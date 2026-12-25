@@ -84,17 +84,26 @@ export function AdminPwaProvider({ children }: { children: React.ReactNode }) {
     showTip,
     setShowTip,
     install: async () => {
-      if (!deferredPrompt) {
+      const promptEvent = deferredPrompt;
+      if (!promptEvent) {
         setShowTip(true);
         return;
       }
-      await deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
+      // A beforeinstallprompt event can be used only once. Clear it first so a
+      // stalled browser prompt cannot leave the Install App button inert.
       setDeferredPrompt(null);
-      if (outcome === "accepted") {
-        setStandalone(true);
-        setShowTip(false);
+      try {
+        await promptEvent.prompt();
+        const { outcome } = await promptEvent.userChoice;
+        if (outcome === "accepted") {
+          setStandalone(true);
+          setShowTip(false);
+          return;
+        }
+      } catch {
+        // Fall through to the manual install tip.
       }
+      setShowTip(true);
     },
   }), [deferredPrompt, ready, showTip, standalone]);
 
@@ -108,7 +117,7 @@ export function AdminInstallButton({ compact = false }: { compact?: boolean }) {
   return (
     <div className="admin-install no-print relative">
       {ctx.showTip ? (
-        <div role="status" className="admin-install-tip absolute right-0 top-full z-50 mt-2 w-[min(18rem,calc(100vw-2rem))] px-3 py-2.5 text-[11px] leading-relaxed shadow-xl">
+        <div role="status" className={`admin-install-tip z-50 px-3 py-2.5 text-[11px] leading-relaxed shadow-xl ${compact ? "admin-install-tip-compact" : "absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2rem))]"}`}>
           <div className="flex items-start gap-2">
             <p>{installTip()}</p>
             <button
@@ -126,7 +135,7 @@ export function AdminInstallButton({ compact = false }: { compact?: boolean }) {
         type="button"
         onClick={() => { void ctx.install(); }}
         aria-label="Install App"
-        className={`admin-install-btn inline-flex items-center justify-center gap-1.5 transition-colors ${
+        className={`admin-install-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
           compact ? "h-10 w-10" : "h-10 px-3 text-[10px] tracking-[0.16em] uppercase"
         }`}
       >
