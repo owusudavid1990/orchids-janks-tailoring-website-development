@@ -33,6 +33,7 @@ import {
 import { Correspondence } from "@/components/admin/crm/Correspondence";
 import { InvoiceEditor } from "@/components/admin/crm/InvoiceEditor";
 import { confirmDelete, DeleteButton, FieldLabel, GhostButton, GoldButton, inputClass, Lightbox, OptionCards, StatusChip } from "@/components/admin/crm/pieces";
+import { DecimalInput } from "@/components/admin/crm/DecimalInput";
 
 interface Photo {
   id: string;
@@ -381,10 +382,10 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
 
 function Measurements({ order, onChange }: { order: Order; onChange: (order: Order) => void }) {
   const [zoom, setZoom] = useState<{ src: string; label: string; note: string | null } | null>(null);
-  const setPoint = (group: string, part: string, key: "body" | "finished", raw: string) => {
+  const setPoint = (group: string, part: string, key: "body" | "finished", value: number | null) => {
     const block = order.measurements[group];
     if (!block) return;
-    const points = block.points.map((point) => point.part === part ? { ...point, [key]: raw === "" ? null : Number(raw) } : point);
+    const points = block.points.map((point) => point.part === part ? { ...point, [key]: value } : point);
     onChange({ ...order, measurements: { ...order.measurements, [group]: { ...block, points } } });
   };
   return (
@@ -409,8 +410,8 @@ function Measurements({ order, onChange }: { order: Order; onChange: (order: Ord
                 </button>
               ) : <span />}
               <span className="text-sm text-white/85">{point.part}</span>
-              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Body</span><input inputMode="decimal" className={inputClass} value={point.body ?? ""} onChange={(e) => setPoint(group, point.part, "body", e.target.value)} /></label>
-              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Finished</span><input inputMode="decimal" className={inputClass} value={point.finished ?? ""} onChange={(e) => setPoint(group, point.part, "finished", e.target.value)} /></label>
+              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Body</span><DecimalInput aria-label={`${point.part} body`} value={point.body} onValue={(value) => setPoint(group, point.part, "body", value)} /></label>
+              <label className="block"><span className="mb-1 block text-[10px] tracking-[0.14em] uppercase text-white/35">Finished</span><DecimalInput aria-label={`${point.part} finished`} value={point.finished} onValue={(value) => setPoint(group, point.part, "finished", value)} /></label>
             </div>
             );
           })}
@@ -520,8 +521,8 @@ function Payment({ order, onChange, balance }: { order: Order; onChange: (order:
   const set = (patch: Partial<Order["payment"]>) => onChange({ ...order, payment: { ...order.payment, ...patch } });
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <label><FieldLabel>Price agreed (£)</FieldLabel><input inputMode="decimal" className={inputClass} value={order.payment.price ?? ""} onChange={(e) => set({ price: e.target.value === "" ? null : Number(e.target.value) })} /></label>
-      <label><FieldLabel>Deposit (£)</FieldLabel><input inputMode="decimal" className={inputClass} value={order.payment.deposit ?? ""} onChange={(e) => set({ deposit: e.target.value === "" ? null : Number(e.target.value) })} /></label>
+      <label><FieldLabel>Price agreed (£)</FieldLabel><DecimalInput aria-label="Price agreed" value={order.payment.price} onValue={(price) => set({ price })} /></label>
+      <label><FieldLabel>Deposit (£)</FieldLabel><DecimalInput aria-label="Deposit" value={order.payment.deposit} onValue={(deposit) => set({ deposit })} /></label>
       <label>
         <FieldLabel>Paid status</FieldLabel>
         <select className={inputClass} value={order.payment.paidStatus} onChange={(e) => set({ paidStatus: e.target.value as Order["payment"]["paidStatus"] })}>

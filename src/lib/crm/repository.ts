@@ -43,6 +43,8 @@ import {
   normalizeNumber,
   numberTaken,
 } from "@/lib/crm/numbering";
+import { buildOverviewClient, type OverviewClient } from "@/lib/crm/overview";
+import { persistDecimal } from "@/lib/crm/decimal";
 
 export interface CrmPhoto extends ClientPhoto {
   url: string | null;
@@ -267,6 +269,66 @@ export async function listWorkspace(): Promise<{ clients: ClientSummary[]; remin
   }
 }
 
+export async function listOverview(): Promise<{ clients: OverviewClient[]; error?: string }> {
+  const bookings = await safeBookings();
+  const today = londonToday();
+  if (fixtureEnabled()) {
+    ensureFixture();
+    const clients = [...fixture.values()].filter((row) => !row.client.archived).map((row) => buildOverviewClient({
+      id: row.client.id,
+      firstName: row.client.first_name,
+      lastName: row.client.last_name,
+      email: row.client.email,
+      phone: row.client.phone,
+      customerCode: row.doc.customerCode,
+      isExample: row.doc.isExample || /EXAMPLE/i.test(row.client.notes ?? ""),
+      doc: row.doc,
+      bookings: bookingsForClient(
+        { email: row.client.email, phone: row.client.phone, links: row.doc.bookingLinks },
+        bookings,
+      ).map((item) => item.booking),
+    }, today));
+    return { clients };
+  }
+
+  try {
+    const records = await listClients();
+    const ids = records.map((client) => client.id);
+    const docs = new Map<string, CrmDocument>();
+    if (ids.length) {
+      const { data, error } = await supabaseAdmin.from("crm_profile_versions").select("*").in("client_id", ids).eq("is_current", true);
+      if (error) throw new Error(error.message);
+      for (const row of data ?? []) docs.set(row.client_id, documentFromProfile(row.data).doc);
+    }
+    const clients = records.map((client) => {
+      const doc = docs.get(client.id) ?? documentFromProfile(null).doc;
+      return buildOverviewClient({
+        id: client.id,
+        firstName: client.first_name,
+        lastName: client.last_name,
+        email: client.email,
+        phone: client.phone,
+        customerCode: doc.customerCode,
+        isExample: doc.isExample || /EXAMPLE/i.test(client.notes ?? ""),
+        doc,
+        bookings: bookingsForClient(
+          { email: client.email, phone: client.phone, links: doc.bookingLinks },
+          bookings,
+        ).map((item) => item.booking),
+      }, today);
+    });
+    return { clients };
+  } catch (err) {
+    const message = String(err);
+    return {
+      clients: [],
+      error: isSetupError(message)
+        ? "The client tables haven't been created yet. Run docs/crm-clients-table.sql in the Supabase SQL editor, then refresh."
+        : message,
+    };
+  }
+}
+
 function fixtureDocs() {
   return [...fixture.values()].map((row) => ({
     id: row.client.id,
@@ -422,8 +484,8 @@ export async function saveClientDetails(id: string, input: {
     if (input.last_name !== undefined) row.client.last_name = input.last_name || null;
     if (input.email !== undefined) row.client.email = input.email || null;
     if (input.phone !== undefined) row.client.phone = input.phone || null;
-    if (input.height_cm !== undefined) row.client.height_cm = input.height_cm;
-    if (input.weight_kg !== undefined) row.client.weight_kg = input.weight_kg;
+    if (input.height_cm !== undefined) row.client.height_cm = persistDecimal(input.height_cm, "measure");
+    if (input.weight_kg !== undefined) row.client.weight_kg = persistDecimal(input.weight_kg, "measure");
     if (input.notes !== undefined) row.client.notes = input.notes;
     row.doc = mergeCorrespondence(input.doc, row.doc);
     return row.client;
@@ -433,8 +495,8 @@ export async function saveClientDetails(id: string, input: {
     last_name: input.last_name,
     email: input.email,
     phone: input.phone,
-    height_cm: input.height_cm ?? undefined,
-    weight_kg: input.weight_kg ?? undefined,
+    height_cm: input.height_cm === undefined ? undefined : persistDecimal(input.height_cm, "measure") ?? undefined,
+    weight_kg: input.weight_kg === undefined ? undefined : persistDecimal(input.weight_kg, "measure") ?? undefined,
     notes: input.notes,
   });
   const current = await loadClientBundle(id);

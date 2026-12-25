@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FieldLabel, GhostButton, GoldButton, inputClass } from "@/components/admin/crm/pieces";
+import { DecimalInput } from "@/components/admin/crm/DecimalInput";
+import { persistDecimal } from "@/lib/crm/decimal";
 import { adminFetch } from "@/lib/admin-fetch";
 import {
   emptyInvoiceLine,
@@ -232,11 +234,11 @@ export function InvoiceEditor({
                   </label>
                   <label>
                     <FieldLabel>Quantity</FieldLabel>
-                    <input className={inputClass} inputMode="decimal" value={String(item.quantity)} autoComplete="off" onChange={(event) => setLine(item.id, { quantity: Number(event.target.value) || 0 })} />
+                    <DecimalInput aria-label="Quantity" value={item.quantity} onValue={(quantity) => setLine(item.id, { quantity: quantity ?? 0 })} />
                   </label>
                   <label>
                     <FieldLabel>Unit price £</FieldLabel>
-                    <input className={inputClass} inputMode="decimal" value={item.unitPrice == null ? "" : String(item.unitPrice)} autoComplete="off" onChange={(event) => setLine(item.id, { unitPrice: event.target.value === "" ? null : Number(event.target.value) })} />
+                    <DecimalInput aria-label="Unit price" value={item.unitPrice} onValue={(unitPrice) => setLine(item.id, { unitPrice })} />
                   </label>
                   <div>
                     <FieldLabel>Amount</FieldLabel>
@@ -264,13 +266,7 @@ export function InvoiceEditor({
               </div>
               <label>
                 <FieldLabel>Deposit or amount paid £</FieldLabel>
-                <input
-                  className={inputClass}
-                  inputMode="decimal"
-                  value={fields.amountPaid == null ? "" : String(fields.amountPaid)}
-                  autoComplete="off"
-                  onChange={(event) => setFields({ ...fields, amountPaid: event.target.value === "" ? null : Number(event.target.value) })}
-                />
+                <DecimalInput aria-label="Deposit or amount paid" value={fields.amountPaid} onValue={(amountPaid) => setFields({ ...fields, amountPaid })} />
               </label>
               <div>
                 <FieldLabel>Balance due</FieldLabel>
@@ -421,10 +417,10 @@ function sanitizeInvoice(form: InvoiceForm): InvoiceForm {
     ...form,
     lineItems: form.lineItems.map((item) => ({
       ...item,
-      quantity: Number.isFinite(item.quantity) ? item.quantity : 0,
-      unitPrice: item.unitPrice == null || Number.isNaN(item.unitPrice) ? null : item.unitPrice,
+      quantity: persistDecimal(item.quantity, "quantity") ?? 0,
+      unitPrice: persistDecimal(item.unitPrice, "money"),
     })),
-    amountPaid: form.amountPaid == null || Number.isNaN(form.amountPaid) ? null : form.amountPaid,
+    amountPaid: persistDecimal(form.amountPaid, "money"),
   };
 }
 
