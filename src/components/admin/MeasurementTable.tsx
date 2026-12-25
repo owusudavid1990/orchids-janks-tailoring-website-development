@@ -1,6 +1,7 @@
 "use client";
 
 import type { MeasurementPoint } from "@/config/measurement-profile";
+import { DecimalInput } from "@/components/admin/crm/DecimalInput";
 
 export interface MeasurementValue {
   body?: number;
@@ -29,26 +30,22 @@ export function MeasurementTable({ points, values, unit, onChange }: Props) {
             <div key={p.id} className="grid grid-cols-[1fr_110px_110px] items-center">
               <div className="px-4 py-2 text-[13px] text-white/75">{p.label}</div>
               <div className="border-l border-white/10">
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  step="0.1"
-                  value={v.body ?? ""}
-                  onChange={(e) => onChange(p.id, "body", e.target.value === "" ? undefined : parseFloat(e.target.value))}
+                <DecimalInput
+                  aria-label={`${p.label} body`}
+                  value={v.body ?? null}
                   placeholder="—"
                   className="w-full bg-transparent text-center text-[13px] text-white px-2 py-2 focus:outline-none focus:bg-white/5 placeholder:text-white/20"
+                  onValue={(value) => onChange(p.id, "body", value ?? undefined)}
                 />
               </div>
               <div className="border-l border-white/10">
                 {p.hasFinished ? (
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    step="0.1"
-                    value={v.finished ?? ""}
-                    onChange={(e) => onChange(p.id, "finished", e.target.value === "" ? undefined : parseFloat(e.target.value))}
+                  <DecimalInput
+                    aria-label={`${p.label} finished`}
+                    value={v.finished ?? null}
                     placeholder="—"
                     className="w-full bg-transparent text-center text-[13px] text-white px-2 py-2 focus:outline-none focus:bg-white/5 placeholder:text-white/20"
+                    onValue={(value) => onChange(p.id, "finished", value ?? undefined)}
                   />
                 ) : (
                   <div className="text-center text-white/15 text-[13px] py-2">—</div>

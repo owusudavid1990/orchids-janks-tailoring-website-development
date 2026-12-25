@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { archiveClientRecord, ensureClientOrderReferences, loadClientBundle, saveClientDetails } from "@/lib/crm/repository";
 import { bookingsForClient, type CrmDocument } from "@/lib/crm/logic";
+import { persistDecimal } from "@/lib/crm/decimal";
 
 interface Params { params: Promise<{ id: string }> }
 
@@ -44,8 +45,8 @@ export async function PATCH(req: NextRequest, { params }: Params) {
       last_name: typeof body.last_name === "string" ? body.last_name.trim() : undefined,
       email: typeof body.email === "string" ? body.email.trim().toLowerCase() : undefined,
       phone: typeof body.phone === "string" ? body.phone.trim() : undefined,
-      height_cm: typeof body.height_cm === "number" ? body.height_cm : body.height_cm === null ? null : undefined,
-      weight_kg: typeof body.weight_kg === "number" ? body.weight_kg : body.weight_kg === null ? null : undefined,
+      height_cm: body.height_cm === null ? null : persistDecimal(body.height_cm, "measure") ?? (typeof body.height_cm === "number" || typeof body.height_cm === "string" ? null : undefined),
+      weight_kg: body.weight_kg === null ? null : persistDecimal(body.weight_kg, "measure") ?? (typeof body.weight_kg === "number" || typeof body.weight_kg === "string" ? null : undefined),
       notes: typeof body.notes === "string" ? body.notes : undefined,
       doc: body.doc as CrmDocument,
     }, auth.email || "admin");
