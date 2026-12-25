@@ -160,13 +160,13 @@ export function StylePicker({ category, selected, onChange, contextLabel, photos
           role="dialog"
           aria-modal="true"
           onClick={() => setZoomed(null)}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-8 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-8 cursor-zoom-out" data-admin-keep-dark=""
         >
           <div className="relative max-w-sm w-full bg-white p-6" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setZoomed(null)}
               aria-label="Close"
-              className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-gold hover:text-black transition-colors"
+              className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-gold hover:text-black transition-colors" data-admin-keep-dark=""
             >
               <X size={15} />
             </button>

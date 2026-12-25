@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { usePathname } from "next/navigation";
 import { Download, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -39,13 +38,6 @@ function installTip() {
     return "In Chrome, open the menu and choose Install app or Add to Home screen.";
   }
   return "In Edge or Chrome, use the install icon in the address bar, or open the browser menu and choose Install JANKS Tailoring Admin. Then pin it to the taskbar.";
-}
-
-function pageHasAdminTabs(pathname: string | null) {
-  return pathname === "/admin"
-    || pathname === "/admin/clients"
-    || pathname === "/admin/bookings"
-    || pathname === "/admin/agreement";
 }
 
 export function AdminPwaProvider({ children }: { children: React.ReactNode }) {
@@ -109,25 +101,20 @@ export function AdminPwaProvider({ children }: { children: React.ReactNode }) {
   return <AdminPwaContext.Provider value={value}>{children}</AdminPwaContext.Provider>;
 }
 
-export function AdminInstallButton({ tipPlacement = "below" }: { tipPlacement?: "above" | "below" }) {
+export function AdminInstallButton({ compact = false }: { compact?: boolean }) {
   const ctx = useContext(AdminPwaContext);
   if (!ctx?.ready || ctx.standalone) return null;
 
   return (
-    <div className="no-print relative flex flex-col items-end gap-2">
+    <div className="admin-install no-print relative">
       {ctx.showTip ? (
-        <div
-          role="status"
-          className={`absolute right-0 z-50 w-[min(18rem,calc(100vw-2rem))] border border-white/10 bg-[#111111] px-3 py-2.5 text-[11px] leading-relaxed text-white/70 shadow-xl ${
-            tipPlacement === "above" ? "bottom-full mb-2" : "top-full mt-2"
-          }`}
-        >
+        <div role="status" className="admin-install-tip absolute right-0 top-full z-50 mt-2 w-[min(18rem,calc(100vw-2rem))] px-3 py-2.5 text-[11px] leading-relaxed shadow-xl">
           <div className="flex items-start gap-2">
             <p>{installTip()}</p>
             <button
               type="button"
               onClick={() => ctx.setShowTip(false)}
-              className="mt-0.5 shrink-0 text-white/40 transition-colors hover:text-white"
+              className="admin-install-tip-dismiss mt-0.5 shrink-0 transition-colors"
               aria-label="Dismiss install tip"
             >
               <X size={12} />
@@ -138,24 +125,14 @@ export function AdminInstallButton({ tipPlacement = "below" }: { tipPlacement?: 
       <button
         type="button"
         onClick={() => { void ctx.install(); }}
-        className="inline-flex items-center gap-1.5 border border-[#BDA055]/45 bg-[#070707]/92 px-3 py-2 text-[10px] tracking-[0.16em] uppercase text-[#BDA055] transition-colors hover:border-[#BDA055] hover:text-[#D1BC85]"
+        aria-label="Install App"
+        className={`admin-install-btn inline-flex items-center justify-center gap-1.5 transition-colors ${
+          compact ? "h-10 w-10" : "h-10 px-3 text-[10px] tracking-[0.16em] uppercase"
+        }`}
       >
-        <Download size={12} aria-hidden="true" />
-        Install App
+        <Download size={compact ? 16 : 12} aria-hidden="true" />
+        {compact ? <span className="sr-only">Install App</span> : "Install App"}
       </button>
     </div>
-  );
-}
-
-export function AdminPwa() {
-  const pathname = usePathname();
-  if (pageHasAdminTabs(pathname)) return null;
-
-  return (
-    <header className="no-print pointer-events-none fixed bottom-4 left-3 z-40">
-      <div className="pointer-events-auto">
-        <AdminInstallButton tipPlacement="above" />
-      </div>
-    </header>
   );
 }

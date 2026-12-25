@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { AdminPwa, AdminPwaProvider } from "@/components/admin/AdminPwa";
+import { AdminPwaProvider } from "@/components/admin/AdminPwa";
+import { AdminThemeProvider } from "@/components/admin/AdminTheme";
+import "./admin-theme.css";
 
 export const viewport: Viewport = {
   themeColor: "#070707",
@@ -36,15 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
+/** Shared chrome for every /admin route, including bookings and print views. */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {/* Chrome requires the manifest link in <head>. Next can stream metadata into the body in some renders. */}
       <link rel="manifest" href="/admin-manifest.webmanifest" />
-      <AdminPwaProvider>
-        {children}
-        <AdminPwa />
-      </AdminPwaProvider>
+      <AdminThemeProvider>
+        <AdminPwaProvider>{children}</AdminPwaProvider>
+      </AdminThemeProvider>
     </>
   );
 }

@@ -10,6 +10,7 @@ import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { ShopifyCartProvider } from "@/lib/shopify-cart-context";
 import { PWAInstallBanner } from "@/components/PWAInstallBanner";
 import { MetaPixel } from "@/components/MetaPixel";
+import { ADMIN_THEME_BOOTSTRAP } from "@/lib/admin-theme";
 
 // Self-hosted (no request to fonts.googleapis.com, so nothing blocks first paint and
 // no visitor IPs are sent to Google). Same two typefaces the site already used;
@@ -154,6 +155,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB" className={`${libreFranklin.variable} ${outfit.variable} ${cinzel.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Admin theme only. The script returns at once on public routes. */}
+        <script dangerouslySetInnerHTML={{ __html: ADMIN_THEME_BOOTSTRAP }} />
+      </head>
       <body className="antialiased">
         {/* Business identity structured data */}
         {/* Plain <script> tags (not next/script) so the structured data is present in the
