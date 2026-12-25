@@ -29,8 +29,11 @@ export function DecimalInput({
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
-    if (!focused) setDraft(decimalFieldValue(value));
-  }, [value, focused]);
+    if (focused) return;
+    const current = parseDecimal(draft, true);
+    if (draft.trim() !== "" && current === (value ?? null)) return;
+    setDraft(decimalFieldValue(value));
+  }, [value, focused, draft]);
 
   return (
     <input
@@ -48,7 +51,7 @@ export function DecimalInput({
         setFocused(false);
         const parsed = parseDecimal(draft, true);
         onValue(parsed);
-        setDraft(decimalFieldValue(parsed));
+        setDraft(parsed != null && draft.trim() !== "" ? draft.replace(",", ".") : decimalFieldValue(parsed));
       }}
       onChange={(event) => {
         const next = event.target.value.replace(",", ".");

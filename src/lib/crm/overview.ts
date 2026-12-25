@@ -182,7 +182,7 @@ export function buildOverviewClient(source: OverviewSourceClient, today = london
     outstanding,
     hasUpcoming: false,
     hasBalance: outstanding > 0,
-    fullyPaid: orders.length > 0 && outstanding === 0 && orders.every((order) => order.paidStatus === "paid" || (order.balance ?? 0) === 0),
+    fullyPaid: billed > 0 && outstanding === 0 && orders.every((order) => order.status === "cancelled" || order.paidStatus === "paid" || (order.price != null && order.balance === 0)),
   };
   const until = addDays(today, 30);
   const dates = upcomingDates(client, today, until).sort();

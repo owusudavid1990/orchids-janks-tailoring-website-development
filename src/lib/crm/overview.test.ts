@@ -127,5 +127,23 @@ describe("all-clients overview", () => {
     assert.equal(clientMatchesOverview(paidClient, "ada", "paid"), true);
     assert.equal(clientMatchesOverview(paidClient, "ada", "balance"), false);
     assert.equal(clientMatchesOverview(paidClient, "JANKS-2026-0001", "all"), true);
+
+    const unpaid = suit();
+    unpaid.payment = { currency: "GBP", price: null, deposit: null, paidStatus: "unpaid" };
+    const unpaidDoc = emptyDocument();
+    unpaidDoc.orders = [unpaid];
+    const unpaidClient = buildOverviewClient({
+      id: "c3",
+      firstName: "No",
+      lastName: "Price",
+      email: null,
+      phone: null,
+      customerCode: "",
+      isExample: false,
+      doc: unpaidDoc,
+      bookings: [],
+    }, "2026-12-06");
+    assert.equal(unpaidClient.fullyPaid, false);
+    assert.equal(clientMatchesOverview(unpaidClient, "", "paid"), false);
   });
 });
