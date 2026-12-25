@@ -108,8 +108,19 @@ export function HomeHero() {
                 className="object-cover object-top"
               />
             </div>
-            <div className="order-2 lg:order-1 flex items-center bg-[#0B241A] px-6 sm:px-10 lg:px-16 py-12 lg:py-20">
-              <div className="max-w-md">
+            <div className="relative order-2 lg:order-1 flex items-center overflow-hidden px-6 sm:px-10 lg:px-16 py-12 lg:py-20">
+              <Image
+                src="/site/hero-sewing-needle.webp"
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[22%_62%] lg:object-[18%_58%]"
+              />
+              <div
+                className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,36,26,0.82)_0%,rgba(11,36,26,0.76)_46%,rgba(11,36,26,0.72)_100%)]"
+                aria-hidden
+              />
+              <div className="relative z-10 max-w-md">
                 <p className="text-[11px] tracking-[0.28em] uppercase text-[#C6A15B] mb-5">JANKS Tailoring</p>
                 <h1 className="font-cinzel text-4xl lg:text-5xl text-[#F7F1E4] leading-[1.08]">
                   Made for the moments ahead.
