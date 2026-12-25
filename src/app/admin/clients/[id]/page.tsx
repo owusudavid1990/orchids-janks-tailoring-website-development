@@ -7,6 +7,7 @@ import { Navigation } from "@/components/Navigation";
 import { Correspondence } from "@/components/admin/crm/Correspondence";
 import { Avatar, confirmDelete, DeleteButton, EmptyState, ExampleMark, FieldLabel, GhostButton, GoldButton, inputClass, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
+import { parseDecimal } from "@/lib/crm/decimal";
 import { resizeImageFile } from "@/lib/resize-image";
 import { bodyFields, catalogueImageUrl, illustrationNote, measurementIllustration } from "@/lib/crm/catalogue";
 import { Lightbox, OptionCards } from "@/components/admin/crm/pieces";
@@ -77,8 +78,8 @@ export default function ClientProfilePage() {
         last_name: client.last_name,
         email: client.email,
         phone: client.phone,
-        height_cm: client.height_cm === "" || client.height_cm == null ? null : Number(client.height_cm),
-        weight_kg: client.weight_kg === "" || client.weight_kg == null ? null : Number(client.weight_kg),
+        height_cm: client.height_cm === "" || client.height_cm == null ? null : parseDecimal(client.height_cm, true),
+        weight_kg: client.weight_kg === "" || client.weight_kg == null ? null : parseDecimal(client.weight_kg, true),
         notes: client.notes,
         doc,
       }),
@@ -229,8 +230,8 @@ function Overview({ client, setClient, doc, setDoc, bookings, owed }: { client: 
             <option value="other">Other</option>
           </select>
         </label>
-        <label><FieldLabel>Height (cm)</FieldLabel><input className={inputClass} value={client.height_cm ?? ""} onChange={(e) => set("height_cm", e.target.value)} /></label>
-        <label><FieldLabel>Weight (kg)</FieldLabel><input className={inputClass} value={client.weight_kg ?? ""} onChange={(e) => set("weight_kg", e.target.value)} /></label>
+        <label><FieldLabel>Height (cm)</FieldLabel><input inputMode="decimal" autoComplete="off" className={inputClass} value={client.height_cm ?? ""} onChange={(e) => set("height_cm", e.target.value.replace(",", "."))} /></label>
+        <label><FieldLabel>Weight (kg)</FieldLabel><input inputMode="decimal" autoComplete="off" className={inputClass} value={client.weight_kg ?? ""} onChange={(e) => set("weight_kg", e.target.value.replace(",", "."))} /></label>
         <label className="sm:col-span-2"><FieldLabel>Address</FieldLabel><input className={inputClass} value={doc.address} onChange={(e) => setDoc({ ...doc, address: e.target.value })} /></label>
         <label className="sm:col-span-2"><FieldLabel>Notes</FieldLabel><textarea className={`${inputClass} min-h-24`} value={String(client.notes ?? "")} onChange={(e) => set("notes", e.target.value)} /></label>
       </div>

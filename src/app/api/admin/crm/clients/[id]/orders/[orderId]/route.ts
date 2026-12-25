@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { allocateOrderReference, loadClientBundle, orderReferenceInUse, removeOrder, upsertOrder } from "@/lib/crm/repository";
 import { duplicateOrder, type Order } from "@/lib/crm/logic";
+import { normalizeOrderNumbers } from "@/lib/crm/decimal";
 import { normalizeNumber } from "@/lib/crm/numbering";
 import { assertOrderReady } from "@/app/api/admin/crm/clients/[id]/orders/route";
 
@@ -27,6 +28,7 @@ export async function PUT(req: NextRequest, { params }: Params) {
     const name = `${bundle.client.first_name} ${bundle.client.last_name ?? ""}`.trim();
     const problem = assertOrderReady(order, name);
     if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+    normalizeOrderNumbers(order);
     order.updatedAt = new Date().toISOString();
     await upsertOrder(id, order, auth.email || "admin");
     return NextResponse.json({ order });

@@ -42,7 +42,10 @@ function installTip() {
 }
 
 function pageHasAdminTabs(pathname: string | null) {
-  return pathname === "/admin" || pathname === "/admin/clients" || pathname === "/admin/bookings";
+  return pathname === "/admin"
+    || pathname === "/admin/clients"
+    || pathname === "/admin/bookings"
+    || pathname === "/admin/agreement";
 }
 
 export function AdminPwaProvider({ children }: { children: React.ReactNode }) {
