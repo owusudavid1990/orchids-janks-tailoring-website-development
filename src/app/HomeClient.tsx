@@ -940,12 +940,12 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
 
             {/* Copy */}
             <div className="lg:max-w-md">
-              <span className="text-[11px] tracking-[0.3em] uppercase text-charcoal/70 block mb-2">Stay informed</span>
+              <span className="text-[11px] tracking-[0.3em] uppercase text-charcoal/70 block mb-2">Stay Informed</span>
               <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal leading-tight">
-                Join the mailing list
+                Join the JANKS Family
               </h2>
               <p className="text-charcoal/75 text-sm mt-3 leading-relaxed">
-                Style notes and cloth stories, sent once a month. Never more.
+                Style notes, fabric stories, and early access to new commissions — delivered once a month, never more.
               </p>
             </div>
 
