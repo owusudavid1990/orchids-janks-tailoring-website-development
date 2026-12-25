@@ -8,7 +8,7 @@ const withPWA = withPWAInit({
   register: true,
   // Keep the admin worker and manifest off the storefront precache so updates
   // are not served stale from the site-wide service worker.
-  publicExcludes: ["!noprecache/**/*", "!admin-sw.js", "!admin-manifest.webmanifest"],
+  publicExcludes: ["!noprecache/**/*", "!admin-sw.js", "!admin-manifest.webmanifest", "!site/hero-video-2027.mp4"],
   skipWaiting: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
