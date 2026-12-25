@@ -125,7 +125,7 @@ export function Lightbox({ src, label, description, onClose }: { src: string; la
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={label}>
+    <div className="fixed inset-0 z-[80] flex flex-col bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={label} data-admin-keep-dark="">
       <div className="mb-3 flex items-center justify-between gap-3 text-white">
         <p className="font-cinzel text-lg">{label}</p>
         <div className="flex items-center gap-2">
@@ -212,7 +212,7 @@ export function OptionCards({
                 <img src={src} alt={`${option.label} illustration`} title={option.note ?? undefined} className="h-full w-full object-contain" />
                 <button
                   type="button"
-                  className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-black/70 text-white"
+                  className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-black/70 text-white" data-admin-keep-dark=""
                   aria-label={`Enlarge ${option.label}`}
                   onClick={(event) => {
                     event.stopPropagation();

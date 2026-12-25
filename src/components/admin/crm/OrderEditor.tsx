@@ -367,7 +367,7 @@ function ChoiceGrid({ title, items, selected, onPick }: { title: string; items: 
             <button type="button" key={item.image} role="radio" aria-checked={on} onClick={() => onPick(label)} className={`border p-2 text-left ${on ? "border-[#BDA055] bg-[#BDA055]/10" : "border-white/10"}`}>
               <span className="relative block aspect-[3/4] bg-[#FAF9F7]">
                 <img src={catalogueImageUrl(item.image)} alt={`${label} illustration`} className="h-full w-full object-contain" />
-                <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label, note: item.note }); }}>Zoom</span>
+                <span role="button" tabIndex={0} className="absolute right-1 top-1 bg-black/70 px-1.5 py-1 text-[10px] text-white" data-admin-keep-dark="" onClick={(event) => { event.stopPropagation(); setZoom({ src: catalogueImageUrl(item.image), label, note: item.note }); }}>Zoom</span>
               </span>
               <span className="mt-2 block text-xs tracking-[0.12em] uppercase">{label}</span>
               {item.note ? <span className="mt-1 line-clamp-3 block text-[10px] leading-snug text-white/45" title={item.note}>{item.note}</span> : null}

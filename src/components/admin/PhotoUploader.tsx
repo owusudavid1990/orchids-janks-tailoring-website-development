@@ -56,7 +56,7 @@ export function PhotoUploader({ photos, onUpload, onDelete }: Props) {
               type="button"
               onClick={() => onDelete(p.id)}
               aria-label="Delete photo"
-              className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 text-white/80 hover:bg-red-500/80 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 text-white/80 hover:bg-red-500/80 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity" data-admin-keep-dark=""
             >
               <Trash2 size={12} />
             </button>

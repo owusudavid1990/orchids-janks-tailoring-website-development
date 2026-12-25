@@ -1,0 +1,300 @@
+/*
+ * Admin CRM theme. Dark is the live design and is left untouched.
+ * Light remaps the hardcoded dark utilities inside the admin shell only.
+ */
+
+[data-janks-admin-shell] {
+  color-scheme: dark;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] {
+  color-scheme: light;
+  background: #f6f1e7;
+  color: #1c1c1c;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] main {
+  color: #1c1c1c !important;
+}
+
+/* ── Surfaces ── */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-\[\#070707\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-\[\#111\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-\[\#161616\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/30,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/40 {
+  background-color: #f6f1e7 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/90,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/95 {
+  background-color: rgba(255, 252, 247, 0.94) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white\/3,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white\/5,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white\/\[0\.02\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white\/\[0\.03\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .from-white\/\[0\.04\] {
+  background-color: #fffdf9 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white\/10,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:bg-white\/5:hover,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .focus\:bg-white\/5:focus,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .group:hover .group-hover\:bg-white\/15 {
+  background-color: #efe8d8 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #fffdf9, #f6f1e7) !important;
+}
+
+/* Paper, gold buttons, and illustration plates stay as they are. */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-\[\#FAF9F7\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-\[\#f6f1e7\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .invoice-paper {
+  color: #1c1c1c;
+}
+
+/* ── Type ── */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-white:hover {
+  color: #1c1c1c !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/90,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/85,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-white\/85:hover {
+  color: rgba(28, 28, 28, 0.9) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/80 {
+  color: rgba(28, 28, 28, 0.82) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/75,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/70,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-white\/70:hover {
+  color: rgba(28, 28, 28, 0.74) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/60 {
+  color: rgba(28, 28, 28, 0.66) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/55,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/50 {
+  color: rgba(28, 28, 28, 0.62) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/45,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/40 {
+  color: rgba(28, 28, 28, 0.56) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/35,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/30 {
+  color: rgba(28, 28, 28, 0.5) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/20,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-white\/15 {
+  color: rgba(28, 28, 28, 0.42) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-\[\#f0e2b8\] {
+  color: #6f5420 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-amber-100,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-amber-100\/90,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-amber-200 {
+  color: #8a4b08 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-yellow-300,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-yellow-400,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-yellow-400:hover {
+  color: #8a5a00 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-green-400,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-green-400:hover {
+  color: #166534 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-sky-200 {
+  color: #075985 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-indigo-100 {
+  color: #3730a3 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-emerald-100 {
+  color: #065f46 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-red-100,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-red-400,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-red-400:hover {
+  color: #9f1239 !important;
+}
+
+/* Gold stays readable on ivory. */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-\[\#BDA055\],
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .text-gold,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-\[\#BDA055\]:hover,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:text-gold:hover {
+  color: #8a7040 !important;
+}
+
+/* ── Borders ── */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-white,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-white\/20,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-white\/15,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-white\/10,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-white\/5,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e0d8c8 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:border-white\/40:hover,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:border-white\/30:hover {
+  border-color: #b7aa90 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-amber-300\/30,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-amber-300\/40,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-amber-400\/30,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-yellow-500\/30,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-yellow-500\/40 {
+  border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-amber-300\/10,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-amber-400\/10,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-yellow-500\/5 {
+  background-color: #f8edd8 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-green-500\/5,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-emerald-400\/10 {
+  background-color: #e7f4ec !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-sky-400\/10 {
+  background-color: #e7f2f8 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-indigo-300\/10 {
+  background-color: #eceaf8 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-red-950\/40,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:bg-red-950\/70:hover {
+  background-color: #f8e8ea !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .border-red-400\/50 {
+  border-color: rgba(159, 18, 57, 0.4) !important;
+}
+
+/* ── Form controls ── */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] input,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] select,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] textarea {
+  color: #1c1c1c;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/40,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] input.bg-black\/40,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] select.bg-black\/40,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] textarea.bg-black\/40 {
+  background-color: #fffdf9 !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .placeholder\:text-white\/25::placeholder,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .placeholder\:text-white\/20::placeholder {
+  color: rgba(28, 28, 28, 0.4) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] option {
+  background: #fffdf9;
+  color: #1c1c1c;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.7;
+}
+
+/* ── Overlays that stay dark so drawings remain readable ── */
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] {
+  color-scheme: dark;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark].bg-black\/90,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .bg-black\/90 {
+  background-color: rgb(0 0 0 / 0.9) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark].bg-black\/85,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .bg-black\/85 {
+  background-color: rgb(0 0 0 / 0.85) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark].bg-black\/70,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .bg-black\/70,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/70 {
+  background-color: rgb(0 0 0 / 0.7) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark].bg-black,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .bg-black {
+  background-color: #1c1c1c !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .text-white,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark].text-white,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/70.text-white {
+  color: #ffffff !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .text-white\/80,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-black\/70 .text-white\/80 {
+  color: rgb(255 255 255 / 0.8) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .text-white\/60 {
+  color: rgb(255 255 255 / 0.6) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .border-white\/20,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .border-white\/10 {
+  border-color: rgb(255 255 255 / 0.2) !important;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .hover\:bg-gold:hover.hover\:text-black:hover,
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-dark] .hover\:bg-gold:hover {
+  color: #1c1c1c !important;
+}
+
+/* Print and PDF stay on light paper, whichever screen theme is on. */
+@media print {
+  html[data-janks-admin-theme="light"] [data-janks-admin-shell],
+  html[data-janks-admin-theme="light"] [data-janks-admin-shell] main,
+  html[data-janks-admin-theme="dark"] [data-janks-admin-shell] main {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  html[data-janks-admin-theme="light"] [data-janks-admin-shell] .invoice-paper,
+  html[data-janks-admin-theme="light"] [data-janks-admin-shell] .bg-white {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
