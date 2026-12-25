@@ -5,9 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import {
+  HERO_AUTO_MS,
+  HERO_SLIDE_COUNT,
+  HERO_VIDEO_SLIDE,
+  heroVideoProgress,
+  heroVideoSafetyMs,
+  shouldAdvanceOnVideoEnded,
+  shouldPlayHeroVideo,
+  shouldUseFixedSlideTimer,
+} from "@/lib/hero-carousel";
 
-const AUTO_MS = 7000;
-const SLIDE_COUNT = 3;
 const SLIDE_LABELS = [
   "Show eveningwear look",
   "Show formal look",
@@ -20,11 +28,35 @@ export function HomeHero() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [videoPaused, setVideoPaused] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoDuration, setVideoDuration] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const restartVideoRef = useRef(false);
 
   const goTo = useCallback((index: number) => {
-    setSlide((index + SLIDE_COUNT) % SLIDE_COUNT);
+    setSlide((index + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
+  }, []);
+
+  const playHeroVideo = useCallback((video: HTMLVideoElement, restart: boolean) => {
+    if (restart) {
+      video.currentTime = 0;
+      setVideoProgress(0);
+    }
+    const play = video.play();
+    if (!play) {
+      setVideoPlaying(!video.paused);
+      return;
+    }
+    play.then(() => {
+      setAutoplayBlocked(false);
+      setVideoPlaying(true);
+    }).catch(() => {
+      setAutoplayBlocked(true);
+      setVideoPlaying(false);
+    });
   }, []);
 
   useEffect(() => {
@@ -45,48 +77,81 @@ export function HomeHero() {
   }, [goTo, slide]);
 
   useEffect(() => {
-    if (reduceMotion || paused) return;
-    const timer = window.setTimeout(() => goTo(slide + 1), AUTO_MS);
+    if (!shouldUseFixedSlideTimer({
+      slide,
+      reduceMotion,
+      carouselPaused: paused,
+      videoPaused,
+      videoFailed,
+      autoplayBlocked,
+    })) {
+      return;
+    }
+    const timer = window.setTimeout(() => goTo(slide + 1), HERO_AUTO_MS);
     return () => window.clearTimeout(timer);
-  }, [goTo, paused, reduceMotion, slide]);
+  }, [autoplayBlocked, goTo, paused, reduceMotion, slide, videoFailed, videoPaused]);
 
   useEffect(() => {
-    if (slide !== 2) {
+    if (slide !== HERO_VIDEO_SLIDE) {
       setVideoPaused(false);
       setVideoPlaying(false);
+      setVideoFailed(false);
+      setAutoplayBlocked(false);
+      setVideoProgress(0);
+      setVideoDuration(null);
+      restartVideoRef.current = false;
+      return;
     }
+    restartVideoRef.current = true;
+    setVideoProgress(0);
   }, [slide]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (slide !== 2 || reduceMotion || videoPaused) {
+    if (!shouldPlayHeroVideo({ slide, reduceMotion, videoPaused })) {
       video.pause();
       setVideoPlaying(false);
       return;
     }
-    const play = video.play();
-    if (play) {
-      play.then(() => setVideoPlaying(true)).catch(() => {
-        setVideoPaused(true);
-        setVideoPlaying(false);
-      });
+    playHeroVideo(video, restartVideoRef.current);
+    restartVideoRef.current = false;
+  }, [playHeroVideo, reduceMotion, slide, videoPaused]);
+
+  useEffect(() => {
+    if (
+      slide !== HERO_VIDEO_SLIDE ||
+      reduceMotion ||
+      videoPaused ||
+      videoFailed ||
+      autoplayBlocked ||
+      !videoPlaying
+    ) {
+      return;
     }
-  }, [reduceMotion, slide, videoPaused]);
+    const timer = window.setTimeout(() => goTo(0), heroVideoSafetyMs(videoDuration));
+    return () => window.clearTimeout(timer);
+  }, [autoplayBlocked, goTo, reduceMotion, slide, videoDuration, videoFailed, videoPaused, videoPlaying]);
 
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
       setVideoPaused(false);
-      video.play().then(() => setVideoPlaying(true)).catch(() => {
-        setVideoPaused(true);
-        setVideoPlaying(false);
-      });
+      setAutoplayBlocked(false);
+      playHeroVideo(video, false);
     } else {
       video.pause();
       setVideoPaused(true);
       setVideoPlaying(false);
+    }
+  };
+
+  const handleVideoEnded = () => {
+    setVideoPlaying(false);
+    setVideoProgress(1);
+    if (shouldAdvanceOnVideoEnded({ slide, reduceMotion })) {
+      goTo(0);
     }
   };
 
@@ -203,18 +268,28 @@ export function HomeHero() {
                 poster="/site/hero-video-2027-poster.webp"
                 autoPlay={!reduceMotion && !videoPaused}
                 muted
-                loop
                 playsInline
                 preload="metadata"
                 aria-label="JANKS Tailoring garments in motion"
                 onPlay={() => setVideoPlaying(true)}
                 onPause={() => setVideoPlaying(false)}
+                onTimeUpdate={(event) => {
+                  const video = event.currentTarget;
+                  setVideoProgress(heroVideoProgress(video.currentTime, video.duration));
+                }}
+                onLoadedMetadata={(event) => {
+                  const duration = event.currentTarget.duration;
+                  if (Number.isFinite(duration) && duration > 0) setVideoDuration(duration);
+                }}
+                onEnded={handleVideoEnded}
+                onError={() => {
+                  setVideoFailed(true);
+                  setVideoPlaying(false);
+                }}
                 onCanPlay={(event) => {
-                  if (reduceMotion || videoPaused) return;
-                  event.currentTarget.play().catch(() => {
-                    setVideoPaused(true);
-                    setVideoPlaying(false);
-                  });
+                  if (!shouldPlayHeroVideo({ slide, reduceMotion, videoPaused })) return;
+                  playHeroVideo(event.currentTarget, restartVideoRef.current);
+                  restartVideoRef.current = false;
                 }}
               >
                 <source src="/site/hero-video-2027.mp4" type="video/mp4" />
@@ -286,7 +361,16 @@ export function HomeHero() {
             <span className={`text-[10px] tracking-[0.18em] ${slide === index ? "text-[#C6A15B]" : "text-[#F7F1E4]/55"}`}>
               0{index + 1}
             </span>
-            <span className={`block h-px transition-all duration-500 ${slide === index ? "w-10 bg-[#C6A15B]" : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"}`} />
+            {slide === index && index === HERO_VIDEO_SLIDE ? (
+              <span className="relative block h-px w-10 overflow-hidden bg-[#C6A15B]/35">
+                <span
+                  className="absolute inset-y-0 left-0 bg-[#C6A15B]"
+                  style={{ width: `${videoProgress * 100}%` }}
+                />
+              </span>
+            ) : (
+              <span className={`block h-px transition-all duration-500 ${slide === index ? "w-10 bg-[#C6A15B]" : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"}`} />
+            )}
           </button>
         ))}
       </div>
