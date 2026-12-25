@@ -18,9 +18,12 @@ import {
 
 const SLIDE_LABELS = [
   "Show eveningwear look",
+  "Show weddings and black-tie look",
   "Show formal look",
   "Show tailoring in motion",
 ] as const;
+
+const WEDDING_SLIDE_BG = "#e7e9e8";
 
 export function HomeHero() {
   const [slide, setSlide] = useState(0);
@@ -155,9 +158,11 @@ export function HomeHero() {
     }
   };
 
+  const lightSlide = slide === 1;
+
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0B241A] pt-20 xl:pt-28"
+      className={`relative w-full overflow-hidden ${lightSlide ? "bg-[#e7e9e8] pt-16 sm:pt-20" : "bg-[#0B241A] pt-20 xl:pt-28"}`}
       aria-roledescription="carousel"
       aria-label="JANKS Tailoring hero"
       onMouseEnter={() => setPaused(true)}
@@ -204,6 +209,32 @@ export function HomeHero() {
             </Link>
           </motion.div>
         ) : slide === 1 ? (
+          <motion.div
+            key="weddings"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
+            className="relative w-full aspect-[1600/900] bg-[#e7e9e8]"
+          >
+            <h1 className="sr-only">JANKS Tailoring. Get ready for that big day. Weddings and black-tie dinners.</h1>
+            <Image
+              src="/site/hero-weddings-black-tie-2027.webp"
+              alt="Weddings and black-tie dinners: blue beaded Nehru jacket and rust velvet tuxedo on mannequins"
+              fill
+              sizes="100vw"
+              className="object-contain object-center"
+            />
+            {/* Sits in the open stone space under the baked-in subtitle, clear of the mannequins. */}
+            <Link
+              href="/book"
+              className="absolute left-[5.5%] top-[74%] z-10 hidden sm:inline-flex items-center gap-3 bg-[#0B241A] text-[#F7F1E4] text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 hover:bg-[#C6A15B] hover:text-[#0B241A] transition-colors duration-300"
+            >
+              Book a consultation
+              <ArrowRight size={13} />
+            </Link>
+          </motion.div>
+        ) : slide === 2 ? (
           <motion.div
             key="ivory"
             initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -348,6 +379,18 @@ export function HomeHero() {
         </div>
       )}
 
+      {slide === 1 && (
+        <div className="sm:hidden px-5 pt-4 pb-2" style={{ backgroundColor: WEDDING_SLIDE_BG }}>
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-3 bg-[#0B241A] text-[#F7F1E4] text-[11px] tracking-[0.22em] uppercase px-5 py-3 hover:bg-[#C6A15B] hover:text-[#0B241A] transition-colors duration-300"
+          >
+            Book a consultation
+            <ArrowRight size={13} />
+          </Link>
+        </div>
+      )}
+
       <div className="flex justify-center items-center gap-4 py-3 sm:absolute sm:left-1/2 sm:bottom-4 sm:z-20 sm:-translate-x-1/2 sm:py-0">
         {SLIDE_LABELS.map((label, index) => (
           <button
@@ -358,7 +401,13 @@ export function HomeHero() {
             aria-current={slide === index}
             className="group flex items-center gap-2"
           >
-            <span className={`text-[10px] tracking-[0.18em] ${slide === index ? "text-[#C6A15B]" : "text-[#F7F1E4]/55"}`}>
+            <span className={`text-[10px] tracking-[0.18em] ${
+              slide === index
+                ? "text-[#C6A15B]"
+                : lightSlide
+                  ? "text-[#0B241A]/55"
+                  : "text-[#F7F1E4]/55"
+            }`}>
               0{index + 1}
             </span>
             {slide === index && index === HERO_VIDEO_SLIDE ? (
@@ -369,7 +418,13 @@ export function HomeHero() {
                 />
               </span>
             ) : (
-              <span className={`block h-px transition-all duration-500 ${slide === index ? "w-10 bg-[#C6A15B]" : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"}`} />
+              <span className={`block h-px transition-all duration-500 ${
+                slide === index
+                  ? "w-10 bg-[#C6A15B]"
+                  : lightSlide
+                    ? "w-6 bg-[#0B241A]/35 group-hover:bg-[#0B241A]/70"
+                    : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"
+              }`} />
             )}
           </button>
         ))}
