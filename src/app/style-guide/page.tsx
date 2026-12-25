@@ -125,7 +125,7 @@ export default function StyleGuidePage() {
               Style Academy
             </span>
             <h1 className="font-cinzel text-5xl lg:text-7xl text-cream leading-[1.05] mb-6">
-              Dress Better.<br />Live Sharper.
+              Dress well.<br />Keep it simple.
             </h1>
             <p className="text-cream/50 text-sm leading-relaxed max-w-lg">
               Style essays and reference guides from JANKS Tailoring — what to look for
@@ -142,10 +142,10 @@ export default function StyleGuidePage() {
                 Subscribe on YouTube
               </a>
               <Link
-                href="/contact"
-                className="text-[11px] tracking-[0.2em] uppercase text-cream/50 hover:text-cream transition-colors inline-flex items-center gap-2"
+                href="/book"
+                className="text-[11px] tracking-[0.2em] uppercase text-cream/70 hover:text-cream transition-colors inline-flex items-center gap-2"
               >
-                Book a Consultation <ArrowRight size={12} />
+                Book a consultation <ArrowRight size={12} />
               </Link>
             </div>
           </motion.div>
@@ -233,7 +233,7 @@ export default function StyleGuidePage() {
                 <ul className="space-y-2.5">
                   {guide.points.map((point) => (
                     <li key={point} className="flex items-start gap-2">
-                      <span className="text-gold mt-1 text-[8px]">â—†</span>
+                      <span className="text-gold mt-1 text-[8px]" aria-hidden>◆</span>
                       <span className="text-cream/40 text-xs leading-relaxed">{point}</span>
                     </li>
                   ))}
@@ -254,10 +254,10 @@ export default function StyleGuidePage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="font-cinzel text-2xl lg:text-4xl text-cream mb-4">
-              Ready to Apply What You've Learned?
+              Ready to put this into practice?
             </h2>
             <p className="text-cream/40 text-sm leading-relaxed mb-10 max-w-md mx-auto">
-              Knowledge is the foundation. Now let our tailors craft something made entirely for you.
+              When you are ready, book a consultation and we will make something for you.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

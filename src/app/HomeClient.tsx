@@ -1,31 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
-import { ArrowRight, ChevronDown, Star, Check, Volume2, VolumeX } from "lucide-react";
-
-const heroSlides = [
-  {
-    src: "/hero-groomsmen-garden.jpg",
-    headline: "Bespoke\nTailoring",
-    sub: "Every garment begins with you.",
-  },
-  {
-    src: "/hero-groom-bar.jpg",
-    headline: "Made\nto Measure",
-    sub: "Precision fit. Singular style.",
-  },
-  {
-    src: "/hero-jacquard-lapel-bw.jpg",
-    headline: "Crafted\nfor You",
-    sub: "Modern craft. Precise silhouette.",
-  },
-];
+import { HomeHero } from "@/components/HomeHero";
+import { ArrowRight, Star, Check } from "lucide-react";
 
 const services = [
   {
@@ -58,7 +41,7 @@ const services = [
   },
 ];
 
-const process = [
+const makingSteps = [
   { step: "01", title: "Consult", body: "We start with a conversation — your lifestyle, occasions, and aesthetic goals." },
   { step: "02", title: "Measure", body: "Measurements, including posture and proportion. We travel to you or arrange a meeting point." },
   { step: "03", title: "Design", body: "Choose your cloth, lining, details, and silhouette from hundreds of options." },
@@ -84,11 +67,8 @@ const stats = [
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?q=JANKs+Tailoring+Ltd&stick=H4sIAAAAAAAA_-NgU1I1qDBKSjVJMjFPTE4xSLY0TLG0AgqZp5lYGhmkmVgkJhulJqUsYhX2cvTzLlYISczMyS_KzEtX8ClJAQA3caGpPwAAAA&hl=en&mat=CfjY04Q8A3VoElcBa0lj_2-1xkZaWdK2hWEBRfOhXnKMbKoxnvLfRYpcnV7okVUNwXUQtoe2Q0bV3y-0GiDWoL1r5uN23qyWBclJCLvMxWr5ygL-Y2bkOJ7Q52UEStMezJc&authuser=0";
 
-export default function HomeClient({ heroVideo = null }: { heroVideo?: string | null }) {
-  const [slide, setSlide] = useState(0);
+export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo?: string | null }) {
   const [tIndex, setTIndex] = useState(0);
-  const [muted, setMuted] = useState(true);
-  const [videoReady, setVideoReady] = useState(false);
   const [consultForm, setConsultForm] = useState({ firstName: "", lastName: "", email: "", phone: "", service: "", message: "" });
   const [consultSubmitted, setConsultSubmitted] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -117,13 +97,6 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
     } catch (_) {}
     setNewsletterSubmitted(true);
   };
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const t = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
-    return () => clearInterval(t);
-  }, []);
-
   useEffect(() => {
     const t = setInterval(() => setTIndex((i) => (i + 1) % testimonials.length), 4000);
     return () => clearInterval(t);
@@ -133,113 +106,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
     <main className="min-h-screen bg-cream">
       <Navigation />
 
-      {/* ── HERO: video background with image slideshow fallback ── */}
-      <section className="relative h-screen min-h-[600px] overflow-hidden">
-
-        {/* Video background — shown once loaded */}
-        {heroVideo && (
-          <video
-            ref={videoRef}
-            src={heroVideo}
-            autoPlay
-            loop
-            muted={muted}
-            playsInline
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoReady(false)}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"}`}
-          />
-        )}
-
-        {/* Image slideshow fallback — hidden behind video when ready */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={slide}
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: videoReady ? 0 : 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={heroSlides[slide].src}
-              alt={heroSlides[slide].headline}
-              fill
-              sizes="100vw"
-              className="object-cover"
-              priority
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/80 z-10" />
-
-        {/* Mute toggle — only shown when video is playing */}
-        {videoReady && (
-          <button
-            onClick={() => {
-              setMuted((m) => !m);
-              if (videoRef.current) videoRef.current.muted = !muted;
-            }}
-            className="absolute top-24 right-6 lg:right-16 z-20 w-10 h-10 bg-black/30 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-cream/60 hover:text-cream hover:bg-black/50 transition-all"
-            aria-label={muted ? "Unmute video" : "Mute video"}
-          >
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-          </button>
-        )}
-
-        {/* Hero text */}
-        <div className="relative z-20 h-full flex flex-col justify-end px-6 lg:px-16 pb-20 lg:pb-28 max-w-[1800px] mx-auto">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={videoReady ? "video" : slide}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-            >
-              <h1 className="font-cinzel text-[clamp(3.5rem,10vw,8rem)] text-cream leading-[1.0] tracking-[-0.02em] whitespace-pre-line">
-                {videoReady ? "Bespoke\nTailoring" : heroSlides[slide].headline}
-              </h1>
-              <p className="text-cream/60 text-sm mt-4 tracking-wide">
-                {videoReady ? "Every garment begins with you." : heroSlides[slide].sub}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="flex items-center justify-between mt-10">
-            {/* Slide dots — hidden when video plays */}
-            <div className="flex gap-2">
-              {!videoReady && heroSlides.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setSlide(i)}
-                  aria-label={`Show slide ${i + 1}`}
-                  aria-current={i === slide}
-                  className={`relative before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] h-px transition-all duration-500 ${i === slide ? "w-10 bg-cream" : "w-4 bg-cream/30"}`}
-                />
-              ))}
-            </div>
-            <Link
-              href="/book"
-              className="inline-flex items-center gap-3 bg-cream text-charcoal text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 hover:bg-gold transition-colors duration-300"
-            >
-              Book a Consultation
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-
-        {/* Scroll cue */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20"
-        >
-          <ChevronDown size={18} className="text-cream/30" />
-        </motion.div>
-      </section>
+      <HomeHero />
 
       {/* ── FEATURED PRODUCTS (live from Shopify) ── */}
       {/* ── SHOP: featured products, live from Shopify ── */}

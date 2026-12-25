@@ -13,11 +13,12 @@ const PROMO_CODE = "WELCOME15";
 export function PromoPopup() {
   const pathname = usePathname();
   const onAdmin = pathname?.startsWith("/admin") ?? false;
+  const onBooking = pathname === "/book";
   const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (onAdmin) {
+    if (onAdmin || onBooking) {
       setVisible(false);
       return;
     }
@@ -46,9 +47,9 @@ export function PromoPopup() {
     window.addEventListener("scroll", onScroll, { passive: true });
     timer = setTimeout(show, 20000);
     return cleanup;
-  }, [onAdmin]);
+  }, [onAdmin, onBooking]);
 
-  if (onAdmin) return null;
+  if (onAdmin || onBooking) return null;
 
   const dismiss = () => {
     setVisible(false);

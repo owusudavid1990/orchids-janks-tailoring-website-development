@@ -12,16 +12,16 @@ const services = [
 {
   id: "bespoke",
   title: "Bespoke Suit",
-  duration: "8-12 weeks",
-  heroImage: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_1536-resized-1768954631075.jpeg?width=8000&height=8000&resize=contain",
-  introduction: "A bespoke suit is more than a garment—it is a collaboration between artisan and client, resulting in a piece that exists nowhere else in the world.",
+  duration: "4-6 weeks",
+  heroImage: "/site/work-bespoke-hero.webp",
+  introduction: "A bespoke suit is made for one person. We cut the pattern from scratch, then fit it on you.",
   process: [
-  { step: 1, title: "Consultation", duration: "90 min", description: "Your journey begins with an intimate conversation about lifestyle, occasions, and personal aesthetic.", image: "/work-consultation.jpeg" },
-  { step: 2, title: "Measurements", duration: "45 min", description: "Individual measurements, including posture and proportion, form the blueprint of your pattern.", image: "/work-measurements.jpeg" },
-  { step: 3, title: "Pattern Cutting", duration: "2-3 days", description: "Your master pattern is drafted by hand, where science meets intuition.", image: "/work-pattern-cutting.jpeg" },
-  { step: 4, title: "First Fitting", duration: "60 min", description: "The basted garment arrives—adjustments are pinned and balance refined.", image: "/work-first-fitting.jpeg" },
-  { step: 5, title: "Construction", duration: "4-6 weeks", description: "Hand-padded lapels, pick stitching, and hand-worked buttonholes.", image: "/work-construction.jpeg" },
-  { step: 6, title: "Final Fitting", duration: "30 min", description: "Your finished suit is presented, pressed, and perfected.", image: "/work-final-fitting.webp" }]
+  { step: 1, title: "Consultation", duration: "90 min", description: "We talk through your work, events, and how you like to dress.", image: "/work-consultation.jpeg" },
+  { step: 2, title: "Measurements", duration: "45 min", description: "We take your measurements, including posture and proportion.", image: "/work-measurements.jpeg" },
+  { step: 3, title: "Pattern Cutting", duration: "2-3 days", description: "Your pattern is drafted by hand for your body.", image: "/work-pattern-cutting.jpeg" },
+  { step: 4, title: "First Fitting", duration: "60 min", description: "You try the basted garment. We pin and adjust the fit.", image: "/work-first-fitting.jpeg" },
+  { step: 5, title: "Construction", duration: "4-6 weeks", description: "The suit is made with padded lapels, pick stitching, and hand-worked buttonholes.", image: "/work-construction.jpeg" },
+  { step: 6, title: "Final Fitting", duration: "30 min", description: "You try the finished suit. We press it and make any last adjustments.", image: "/work-final-fitting.webp" }]
 
 },
 {
@@ -29,13 +29,13 @@ const services = [
   title: "Made-to-Measure",
   duration: "4-6 weeks",
   heroImage: "/work-mtm-hero.jpeg",
-  introduction: "Made-to-measure represents the perfect balance between accessibility and individuality, creating a fit that rivals bespoke.",
+  introduction: "Made-to-measure starts from an existing pattern, then adjusts it to your measurements.",
   process: [
-  { step: 1, title: "Style Selection", duration: "45 min", description: "Browse our curated collection of silhouettes from contemporary slim cuts to classic English drape.", image: "/work-style-selection.jpeg" },
-  { step: 2, title: "Fabric & Details", duration: "30 min", description: "Choose from hundreds of the world's finest fabrics and personalise every detail.", image: "/work-fabric-details.jpeg" },
-  { step: 3, title: "Measurement", duration: "30 min", description: "Key measurements taken and cross-referenced against master patterns.", image: "/work-mtm-measurement.jpeg" },
-  { step: 4, title: "Construction", duration: "3-4 weeks", description: "Cut and assembled by skilled tailors with hand-finished critical elements.", image: "/work-construction.jpeg" },
-  { step: 5, title: "Fitting", duration: "45 min", description: "Final fitting, with minor adjustments made to perfect the silhouette.", image: "/work-fitting-marking.jpeg" }]
+  { step: 1, title: "Style Selection", duration: "45 min", description: "Choose a shape, from a closer modern cut to a classic English line.", image: "/work-style-selection.jpeg" },
+  { step: 2, title: "Fabric & Details", duration: "30 min", description: "Choose the cloth and the details that matter to you.", image: "/work-fabric-details.jpeg" },
+  { step: 3, title: "Measurement", duration: "30 min", description: "We take the key measurements and match them to the pattern.", image: "/work-mtm-measurement.jpeg" },
+  { step: 4, title: "Construction", duration: "3-4 weeks", description: "The garment is cut, made, and finished by hand where it matters.", image: "/work-construction.jpeg" },
+  { step: 5, title: "Fitting", duration: "45 min", description: "You try the garment. We make any final adjustments.", image: "/work-fitting-marking.jpeg" }]
 
 }];
 
@@ -70,7 +70,7 @@ export default function WorkPage() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute inset-0 flex flex-col justify-end pb-12 lg:pb-20 px-6 lg:px-12 mx-auto !w-full lg:!h-[863px] !max-w-full">
+        <div className="absolute inset-0 flex flex-col justify-end pb-24 lg:pb-28 px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -133,11 +133,11 @@ export default function WorkPage() {
               <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal dark:text-white mb-4">
                 {currentService.title}
               </h2>
-              <p className="text-charcoal/50 dark:text-white/50 leading-relaxed text-sm">
+              <p className="text-charcoal/75 leading-relaxed text-sm">
                 {currentService.introduction}
               </p>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-charcoal/30 dark:text-white/30 mt-4 block">
-                Timeline: {currentService.duration}
+              <span className="text-[11px] tracking-[0.15em] uppercase text-charcoal/60 mt-4 block">
+                Allow {currentService.duration}
               </span>
             </motion.div>
 
@@ -151,22 +151,20 @@ export default function WorkPage() {
                   initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center ${
-                  index % 2 === 1 ? "lg:direction-rtl" : ""}`
-                  }>
+                  className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
                     <div className="absolute left-8 lg:left-1/2 top-1/2 -translate-y-1/2 lg:-translate-x-1/2 z-10">
                       <div className="w-4 h-4 rounded-full bg-charcoal dark:bg-white border-4 border-cream dark:border-black" />
                     </div>
 
                     <div className={`pl-20 lg:pl-0 ${index % 2 === 1 ? "lg:order-2 lg:pl-16" : "lg:pr-16 lg:text-right"}`}>
-                      <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/30 dark:text-white/30 block mb-2">
+                      <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-2">
                         Step 0{step.step} — {step.duration}
                       </span>
                       <h3 className="font-cinzel text-2xl lg:text-3xl text-charcoal dark:text-white mb-4">
                         {step.title}
                       </h3>
-                      <p className="text-charcoal/60 dark:text-white/60 leading-relaxed">
+                      <p className="text-charcoal/75 leading-relaxed">
                         {step.description}
                       </p>
                     </div>
@@ -199,17 +197,17 @@ export default function WorkPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}>
 
-            <h2 className="font-cinzel text-3xl lg:text-4xl text-charcoal dark:text-white mb-4">
+            <h2 className="font-cinzel text-3xl lg:text-4xl text-charcoal mb-4">
               Ready to begin?
             </h2>
-            <p className="text-charcoal/50 dark:text-white/50 max-w-md mx-auto mb-8 text-sm">
-              Book your consultation and experience the art of true tailoring.
+            <p className="text-charcoal/75 max-w-md mx-auto mb-8 text-sm">
+              Book a consultation. We travel to you or arrange a meeting point.
             </p>
             <Link
               href="/book"
               className="inline-flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase text-cream bg-charcoal dark:text-charcoal dark:bg-white px-8 py-4 hover:opacity-90 transition-opacity">
 
-              Book Consultation
+              Book a consultation
               <ArrowRight size={14} />
             </Link>
           </motion.div>

@@ -20,12 +20,12 @@ export default function GalleryPage() {
       {/* Hero */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-charcoal">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-cream/40 block mb-4">Portfolio</span>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-cream/70 block mb-4">Portfolio</span>
           <h1 className="font-cinzel text-4xl lg:text-6xl text-cream mb-6 leading-tight">
             Gallery
           </h1>
-          <p className="text-cream/50 text-sm leading-relaxed max-w-2xl">
-            A closer look at the garments we make — from cloth and construction to the moments they were made for.
+          <p className="text-cream/75 text-sm leading-relaxed max-w-2xl">
+            A closer look at the garments we make, from the cloth to the occasions they were made for.
           </p>
         </div>
       </section>

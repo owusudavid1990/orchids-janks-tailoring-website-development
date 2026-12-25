@@ -20,22 +20,33 @@ const socials = [
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-
-  const handleExternalLink = (url: string) => {
-    window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url } }, "*");
-  };
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setError("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...formData, type: "message" }),
       });
-      if (res.ok) trackContact();
-    } catch (_) {}
-    setSubmitted(true);
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || "We could not send your message. Please try again, or email jankstailoring@gmail.com.");
+        setSending(false);
+        return;
+      }
+      trackContact();
+      setSubmitted(true);
+    } catch {
+      setError("We could not send your message. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -45,7 +56,7 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="relative h-[45vh] flex items-end overflow-hidden">
         <Image
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_1542-1768955980067.jpeg?width=8000&height=8000&resize=contain"
+          src="/site/contact-hero.webp"
           alt="JANKS Tailoring"
           fill
           className="object-cover"
@@ -54,8 +65,8 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pb-12 w-full">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="text-[11px] tracking-[0.3em] uppercase text-white/50 block mb-3">Get in Touch</span>
-            <h1 className="font-cinzel text-4xl lg:text-6xl text-white">Contact Us</h1>
+            <span className="text-[11px] tracking-[0.3em] uppercase text-white/70 block mb-3">Get in touch</span>
+            <h1 className="font-cinzel text-4xl lg:text-6xl text-white">Contact us</h1>
           </motion.div>
         </div>
       </section>
@@ -76,7 +87,7 @@ export default function ContactPage() {
               <div className="flex items-center gap-4 pb-8 border-b border-charcoal/10 dark:border-white/10">
                 <div className="relative w-16 h-16 rounded-full overflow-hidden border border-charcoal/10 dark:border-white/10 shrink-0">
                   <Image
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_0366-1768955930563.png?width=8000&height=8000&resize=contain"
+                    src="/site/kwaku-acheampong-contact.webp"
                     alt="Kwaku Acheampong"
                     fill
                     className="object-cover"
@@ -95,7 +106,7 @@ export default function ContactPage() {
                     <Mail size={16} className="text-charcoal dark:text-white group-hover:text-cream dark:group-hover:text-charcoal transition-colors" />
                   </div>
                   <div>
-                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 block mb-1">Email</span>
+                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-1">Email</span>
                     <span className="text-charcoal dark:text-white group-hover:text-gold transition-colors">jankstailoring@gmail.com</span>
                   </div>
                 </a>
@@ -105,7 +116,7 @@ export default function ContactPage() {
                     <Phone size={16} className="text-charcoal dark:text-white group-hover:text-cream dark:group-hover:text-charcoal transition-colors" />
                   </div>
                   <div>
-                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 block mb-1">Phone</span>
+                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-1">Phone</span>
                     <span className="text-charcoal dark:text-white group-hover:text-gold transition-colors">+44 7565 533096</span>
                   </div>
                 </a>
@@ -115,7 +126,7 @@ export default function ContactPage() {
                     <MapPin size={16} className="text-charcoal dark:text-white" />
                   </div>
                   <div>
-                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 block mb-1">Registered Office</span>
+                    <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-1">Registered Office</span>
                     <address className="not-italic text-charcoal dark:text-white leading-relaxed">
                       JANKS TAILORING LTD · Company No. 16870658<br />
                       3rd Floor, 86-90 Paul Street<br />London EC2A 4NE
@@ -128,14 +139,14 @@ export default function ContactPage() {
                 <p className="text-sm text-charcoal/70 dark:text-white/70 leading-relaxed">
                   We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
                 </p>
-                <Link href="/book" className="inline-block mt-4 text-[11px] tracking-[0.2em] uppercase text-charcoal dark:text-white hover:text-gold transition-colors">
-                  Book a private consultation. We travel to you or arrange a meeting point.
+                <Link href="/book" className="inline-flex items-center mt-4 text-[11px] tracking-[0.2em] uppercase text-charcoal hover:text-gold transition-colors">
+                  Book a consultation
                 </Link>
               </div>
 
               {/* Socials */}
               <div>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 block mb-4">Follow Us</span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-4">Follow us</span>
                 <div className="flex flex-wrap gap-3">
                   {socials.map((s) => {
                     const Icon = s.icon;
@@ -162,8 +173,8 @@ export default function ContactPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal dark:text-white mb-2">Send a Message</h2>
-              <p className="text-charcoal/50 dark:text-white/50 text-sm mb-8">We typically respond within 24 hours.</p>
+              <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal mb-2">Send a message</h2>
+              <p className="text-charcoal/70 text-sm mb-8">We typically respond within 24 hours.</p>
 
               {submitted ? (
                 <motion.div
@@ -175,63 +186,75 @@ export default function ContactPage() {
                     <Send size={20} className="text-gold" />
                   </div>
                   <h3 className="font-cinzel text-xl text-charcoal dark:text-white mb-2">Message Sent</h3>
-                  <p className="text-charcoal/50 dark:text-white/50 text-sm">Thank you, {formData.name}. We'll be in touch shortly.</p>
+                  <p className="text-charcoal/70 text-sm">Thank you, {formData.name}. We will be in touch shortly.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 mb-2">Full Name</label>
+                      <label htmlFor="contact-name" className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mb-2">Full name</label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-transparent border border-charcoal/15 dark:border-white/15 px-4 py-3 text-charcoal dark:text-white placeholder:text-charcoal/25 dark:placeholder:text-white/25 focus:border-charcoal/40 dark:focus:border-white/40 focus:outline-none transition-colors text-sm"
+                        className="w-full bg-transparent border border-charcoal/15 px-4 py-3 text-charcoal placeholder:text-charcoal/40 focus:border-charcoal/40 focus:outline-none transition-colors text-sm"
                         placeholder="Your name"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 mb-2">Phone</label>
+                      <label htmlFor="contact-phone" className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mb-2">Phone (optional)</label>
                       <input
+                        id="contact-phone"
                         type="tel"
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-transparent border border-charcoal/15 dark:border-white/15 px-4 py-3 text-charcoal dark:text-white placeholder:text-charcoal/25 dark:placeholder:text-white/25 focus:border-charcoal/40 dark:focus:border-white/40 focus:outline-none transition-colors text-sm"
+                        className="w-full bg-transparent border border-charcoal/15 px-4 py-3 text-charcoal placeholder:text-charcoal/40 focus:border-charcoal/40 focus:outline-none transition-colors text-sm"
                         placeholder="+44 7000 000000"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 mb-2">Email</label>
+                    <label htmlFor="contact-email" className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mb-2">Email</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-transparent border border-charcoal/15 dark:border-white/15 px-4 py-3 text-charcoal dark:text-white placeholder:text-charcoal/25 dark:placeholder:text-white/25 focus:border-charcoal/40 dark:focus:border-white/40 focus:outline-none transition-colors text-sm"
+                      className="w-full bg-transparent border border-charcoal/15 px-4 py-3 text-charcoal placeholder:text-charcoal/40 focus:border-charcoal/40 focus:outline-none transition-colors text-sm"
                       placeholder="your@email.com"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/40 dark:text-white/40 mb-2">Message</label>
+                    <label htmlFor="contact-message" className="block text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mb-2">Message</label>
                     <textarea
+                      id="contact-message"
                       required
                       rows={6}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-transparent border border-charcoal/15 dark:border-white/15 px-4 py-3 text-charcoal dark:text-white placeholder:text-charcoal/25 dark:placeholder:text-white/25 focus:border-charcoal/40 dark:focus:border-white/40 focus:outline-none transition-colors resize-none text-sm"
-                      placeholder="Tell us about your requirements..."
+                      className="w-full bg-transparent border border-charcoal/15 px-4 py-3 text-charcoal placeholder:text-charcoal/40 focus:border-charcoal/40 focus:outline-none transition-colors resize-none text-sm"
+                      placeholder="Tell us what you need."
                     />
                   </div>
 
+                  {error && (
+                    <p role="alert" className="text-sm text-red-700 border border-red-200 bg-red-50 px-4 py-3">{error}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full group flex items-center justify-center gap-3 bg-charcoal dark:bg-white text-cream dark:text-charcoal py-4 text-[11px] tracking-[0.25em] uppercase hover:bg-gold hover:text-charcoal transition-all duration-300"
+                    disabled={sending}
+                    className="w-full group flex items-center justify-center gap-3 bg-charcoal text-cream py-4 text-[11px] tracking-[0.25em] uppercase hover:bg-gold hover:text-charcoal transition-all duration-300 disabled:opacity-60"
                   >
-                    Send Message
+                    {sending ? "Sending…" : "Send message"}
                     <Send size={13} className="group-hover:translate-x-1 transition-transform" />
                   </button>
                 </form>

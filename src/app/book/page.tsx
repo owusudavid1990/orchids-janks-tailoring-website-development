@@ -216,12 +216,12 @@ export default function BookPage() {
           <div className="absolute inset-0 flex items-center justify-center p-8">
             <div className="text-center">
               <span className="text-[11px] tracking-[0.3em] uppercase text-white/40 block mb-4">
-                Book Your Appointment
+                Book an appointment
               </span>
               <h1 className="font-cinzel text-4xl lg:text-6xl text-white leading-tight">
-                Begin Your
+                Book a
                 <br />
-                Journey
+                consultation
               </h1>
             </div>
           </div>
@@ -247,8 +247,8 @@ export default function BookPage() {
           {/* Step 1 — service */}
           {step === 1 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
-              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Select Service</h2>
-              <p className="text-white/40 text-sm mb-8">Choose the service you&apos;d like to book. New to this?{" "}<Link href="/fit-guide" className="underline underline-offset-4 hover:text-white transition-colors">Read how we measure and fit</Link>.</p>
+              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Choose a service</h2>
+              <p className="text-white/70 text-sm mb-8">Choose the service you would like to book. New to this?{" "}<Link href="/fit-guide" className="underline underline-offset-4 hover:text-white transition-colors">Read how we measure and fit</Link>.</p>
 
               <div className="space-y-3">
                 {SERVICES.map((s) => (
@@ -259,9 +259,9 @@ export default function BookPage() {
                       selectedService === s.id ? "border-white bg-white/5" : "border-white/10 hover:border-white/30"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                       <span className="font-cinzel text-lg">{s.name}</span>
-                      <span className="text-white/60 text-sm">{s.price}</span>
+                      <span className="text-white/70 text-sm sm:text-right">{s.price}</span>
                     </div>
                     <span className="text-white/30 text-xs mt-1 block">{s.durationMinutes} minutes</span>
                   </button>
@@ -273,8 +273,8 @@ export default function BookPage() {
           {/* Step 2 — date and time */}
           {step === 2 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
-              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Choose a Date</h2>
-              <p className="text-white/40 text-sm mb-8">
+              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Choose a date</h2>
+              <p className="text-white/70 text-sm mb-8">
                 {service?.name} — approximately {service?.durationMinutes} minutes
               </p>
 
@@ -308,8 +308,8 @@ export default function BookPage() {
           {/* Step 3 — details, generated from the config file */}
           {step === 3 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
-              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Your Details</h2>
-              <p className="text-white/40 text-sm mb-8">Please provide your contact information</p>
+              <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Your details</h2>
+              <p className="text-white/70 text-sm mb-8">Please add your contact details so we can confirm the appointment.</p>
 
               <form
                 onSubmit={(e) => {

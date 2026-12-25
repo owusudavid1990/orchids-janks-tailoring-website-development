@@ -2,16 +2,15 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const categories = [
   {
     title: "Suits",
-    description: "Impeccably tailored suits for every occasion",
+    description: "Bespoke and made-to-measure suits",
     image: "/suits-collection.webp",
     hoverImage: "/hero-suit-1.webp",
     shopifyLink: "/services",
@@ -60,22 +59,14 @@ const categories = [
 ];
 
 export default function CategoryPage() {
-  const router = useRouter();
-
-  const handleShopifyLink = (url: string, internal?: boolean) => {
-    if (internal) {
-      router.push(url);
-    } else {
-      window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url } }, "*");
-    }
-  };
-
   return (
     <main className="min-h-screen bg-cream dark:bg-black">
       <Navigation />
 
-      <section className="relative pt-32 pb-16 bg-charcoal" style={{ backgroundImage: 'url(https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/Untitled-10.5-x-15-in-15-x-10.5-in-381-x-266.7-mm-4-1768666086090.png?width=8000&height=8000&resize=contain)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="relative pt-32 pb-16 bg-charcoal overflow-hidden min-h-[280px]">
+        <Image src="/site/category-hero.webp" alt="" fill sizes="100vw" className="object-cover opacity-40" />
+        <div className="absolute inset-0 bg-charcoal/55" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,10 +76,10 @@ export default function CategoryPage() {
               The Collection
             </span>
             <h1 className="font-cinzel text-5xl lg:text-7xl text-white mt-4 leading-[1.05] drop-shadow-lg">
-              Categories
+              Accessories and made-to-order clothes
             </h1>
             <p className="text-white mt-6 max-w-lg leading-relaxed drop-shadow-md">
-              Ties, cufflinks and pocket squares are ready to ship from shop.jankstailoring.com. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Free UK delivery on orders of £50 and over.
+              Ties, cufflinks and pocket squares are ready to ship. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Free UK delivery on orders of £50 and over.
             </p>
           </motion.div>
         </div>
@@ -153,7 +144,7 @@ export default function CategoryPage() {
                               {category.description}
                             </p>
                           </div>
-                          <ExternalLink className="text-white/80 group-hover:text-gold transition-colors duration-300" size={20} />
+                          <ArrowRight className="text-white/80 group-hover:text-gold transition-colors duration-300" size={20} />
                         </div>
                       </div>
                     )}
