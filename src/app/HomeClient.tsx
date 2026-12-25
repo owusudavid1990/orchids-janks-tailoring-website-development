@@ -224,7 +224,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
         </AnimatePresence>
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/80 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/40 to-black/85 z-10" />
 
         {/* Mute toggle — only shown when video is playing */}
         {videoReady && (
@@ -253,7 +253,7 @@ export default function HomeClient({ heroVideo = null }: { heroVideo?: string | 
               <h1 className="font-cinzel text-[clamp(3.5rem,10vw,8rem)] text-cream leading-[1.0] tracking-[-0.02em] whitespace-pre-line">
                 {videoReady ? "New Year\n2027" : heroSlides[slide].headline}
               </h1>
-              <p className="text-cream/80 text-sm mt-4 tracking-wide">
+              <p className="text-cream/90 text-sm mt-4 tracking-wide">
                 {videoReady ? "Start the year in clothes made for you." : heroSlides[slide].sub}
               </p>
             </motion.div>

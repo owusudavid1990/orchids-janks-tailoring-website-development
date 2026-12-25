@@ -259,9 +259,9 @@ export default function BookPage() {
                       selectedService === s.id ? "border-white bg-white/5" : "border-white/10 hover:border-white/30"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                       <span className="font-cinzel text-lg">{s.name}</span>
-                      <span className="text-white/60 text-sm">{s.price}</span>
+                      <span className="text-white/70 text-sm sm:text-right">{s.price}</span>
                     </div>
                     <span className="text-white/30 text-xs mt-1 block">{s.durationMinutes} minutes</span>
                   </button>
