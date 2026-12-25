@@ -4,7 +4,7 @@ import { listOverview } from "@/lib/crm/repository";
 import { clientMatchesOverview, overviewKpis, type OverviewFilter } from "@/lib/crm/overview";
 import { londonToday } from "@/lib/crm/logic";
 
-const FILTERS: OverviewFilter[] = ["all", "upcoming", "balance", "paid"];
+const FILTERS: OverviewFilter[] = ["all", "upcoming", "balance", "partial", "paid"];
 
 export async function GET(req: NextRequest) {
   const auth = await requireAdmin(req);
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     clients,
-    kpis: overviewKpis(overview.clients, today),
+    kpis: overviewKpis(clients, today),
     error: overview.error,
     today,
   });

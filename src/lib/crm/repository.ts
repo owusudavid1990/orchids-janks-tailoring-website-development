@@ -74,6 +74,7 @@ export interface ClientSummary {
     price: number | null;
     deposit: number | null;
     paidStatus: Order["payment"]["paidStatus"];
+    invoiceAmountPaid: number | null;
   }[];
   nextBooking: { id: string; date: string; time: string; service: string } | null;
 }
@@ -204,6 +205,7 @@ function summarise(client: ClientRecord, doc: CrmDocument, thumbnailUrl: string 
       price: order.payment.price,
       deposit: order.payment.deposit,
       paidStatus: order.payment.paidStatus,
+      invoiceAmountPaid: order.invoice?.amountPaid ?? null,
     })),
     nextBooking: next ? { id: next.id, date: next.bookingDate, time: next.bookingTime, service: next.service } : null,
   };

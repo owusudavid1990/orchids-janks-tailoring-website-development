@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Plus, X, ZoomIn } from "lucide-react";
 import { catalogueImageUrl, isMonogramField, type CrmField, type CrmOption } from "@/lib/crm/catalogue";
-import { statusLabel, type OrderStatus } from "@/lib/crm/logic";
+import { paymentStatusLabel, statusLabel, type OrderStatus, type PaidStatus } from "@/lib/crm/logic";
 
 export const STATUS_TONE: Record<string, string> = {
   draft: "border-white/15 text-white/55 bg-white/[0.03]",
@@ -22,6 +22,20 @@ export function StatusChip({ status }: { status: string }) {
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] tracking-[0.14em] uppercase ${STATUS_TONE[status] ?? STATUS_TONE.draft}`}>
       {statusLabel(status as OrderStatus)}
+    </span>
+  );
+}
+
+export const PAYMENT_TONE: Record<PaidStatus, string> = {
+  paid: "border-emerald-300/40 text-emerald-100 bg-emerald-400/10",
+  deposit: "border-[#BDA055]/40 text-[#BDA055] bg-[#BDA055]/10",
+  unpaid: "border-white/15 text-white/55 bg-white/[0.03]",
+};
+
+export function PaymentChip({ status }: { status: PaidStatus }) {
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] tracking-[0.14em] uppercase ${PAYMENT_TONE[status] ?? PAYMENT_TONE.unpaid}`}>
+      {paymentStatusLabel(status)}
     </span>
   );
 }
