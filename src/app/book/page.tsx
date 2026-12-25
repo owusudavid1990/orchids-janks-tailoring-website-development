@@ -34,19 +34,35 @@ export default function BookPage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ reference: string; whenLabel: string } | null>(null);
 
-  // Restore draft on mount
+  // Restore draft on mount, then apply a homepage occasion if one was chosen
   useEffect(() => {
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) return;
-      const draft = JSON.parse(raw);
-      if (draft.step) setStep(draft.step);
-      if (draft.selectedService) setSelectedService(draft.selectedService);
-      if (draft.date) setDate(draft.date);
-      if (draft.time) setTime(draft.time);
-      if (draft.calendar) setCalendar(draft.calendar);
-      if (draft.values) setValues(draft.values);
+      if (raw) {
+        const draft = JSON.parse(raw);
+        if (draft.step) setStep(draft.step);
+        if (draft.selectedService) setSelectedService(draft.selectedService);
+        if (draft.date) setDate(draft.date);
+        if (draft.time) setTime(draft.time);
+        if (draft.calendar) setCalendar(draft.calendar);
+        if (draft.values) setValues(draft.values);
+      }
     } catch {}
+
+    const occasion = new URLSearchParams(window.location.search).get("occasion");
+    const notes: Record<string, string> = {
+      evening: "Evening and black tie for 2027.",
+      weddings: "A wedding in 2027.",
+      wardrobe: "A New Year 2027 wardrobe.",
+    };
+    if (occasion && notes[occasion]) {
+      setSelectedService((current) => current || "consultation");
+      setValues((current) => ({
+        ...current,
+        consultationTopic: current.consultationTopic || notes[occasion],
+        notes: current.notes || notes[occasion],
+      }));
+    }
   }, []);
 
   // Save draft whenever anything changes
