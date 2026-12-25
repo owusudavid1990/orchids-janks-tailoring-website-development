@@ -6,6 +6,9 @@ const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV === "development",
   register: true,
+  // Keep the admin worker and manifest off the storefront precache so updates
+  // are not served stale from the site-wide service worker.
+  publicExcludes: ["!noprecache/**/*", "!admin-sw.js", "!admin-manifest.webmanifest"],
   skipWaiting: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
@@ -16,6 +19,9 @@ const withPWA = withPWAInit({
   extendDefaultRuntimeCaching: true,
   workboxOptions: {
     disableDevLogs: true,
+    // Admin HTML must stay live. The storefront worker should not substitute a
+    // cached fallback document for CRM, invoice, or booking pages.
+    navigateFallbackDenylist: [/^\/admin(?:\/|$)/, /^\/api\/admin(?:\/|$)/],
     runtimeCaching: [
       {
         urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
@@ -25,6 +31,18 @@ const withPWA = withPWAInit({
         options: {
           cacheName: "admin-api",
         },
+      },
+      {
+        urlPattern: ({ sameOrigin, url }: { sameOrigin: boolean; url: URL }) =>
+          sameOrigin && (
+            url.pathname === "/admin" ||
+            url.pathname.startsWith("/admin/") ||
+            url.pathname === "/admin-sw.js" ||
+            url.pathname === "/admin-manifest.webmanifest" ||
+            url.pathname.startsWith("/admin-icons/")
+          ),
+        handler: "NetworkOnly",
+        method: "GET",
       },
     ],
   },
@@ -71,6 +89,21 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/admin-sw.js",
+        headers: [
+          { key: "Service-Worker-Allowed", value: "/admin" },
+          { key: "Cache-Control", value: "no-cache" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+      {
+        source: "/admin-manifest.webmanifest",
+        headers: [
+          { key: "Content-Type", value: "application/manifest+json" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      },
       {
         // Applies to every page on the site
         source: "/:path*",

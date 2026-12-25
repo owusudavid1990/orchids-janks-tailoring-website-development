@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, Download } from "lucide-react";
@@ -11,12 +12,16 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function PWAInstallBanner() {
+  const pathname = usePathname();
   const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [showIOSHint, setShowIOSHint] = useState(false);
+  const onAdmin = Boolean(pathname?.startsWith("/admin"));
 
   useEffect(() => {
+    // Admin has its own installable app; keep the storefront banner off those pages.
+    if (onAdmin) return;
     // Don't show if already installed (running in standalone)
     if (window.matchMedia("(display-mode: standalone)").matches) return;
     // Don't show if dismissed this session
@@ -39,7 +44,7 @@ export function PWAInstallBanner() {
     };
     window.addEventListener("beforeinstallprompt", handler);
     return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
+  }, [onAdmin]);
 
   const handleInstall = async () => {
     if (!prompt) return;
@@ -57,7 +62,7 @@ export function PWAInstallBanner() {
   };
 
   // Nothing to show
-  if (!visible) return null;
+  if (onAdmin || !visible) return null;
 
   return (
     <AnimatePresence>

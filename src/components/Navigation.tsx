@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useSearch } from "./SearchModal";
 import { LogOut } from "lucide-react";
 import { AdminThemeToggle } from "@/components/admin/AdminTheme";
+import { AdminInstallButton } from "@/components/admin/AdminPwa";
 import { isAdminPath } from "@/lib/admin-theme";
 
 // Six links, split evenly either side of the logo. Keep it at six — an odd
@@ -154,7 +155,12 @@ export function Navigation() {
               )}
                 <div className="ml-auto" />
                 <div className="h-5 w-px bg-charcoal/10 dark:bg-white/10 ml-3" />
-                {onAdmin ? <div className="mr-2"><AdminThemeToggle /></div> : null}
+                {onAdmin ? (
+                  <div className="mr-2 flex items-center gap-2">
+                    <AdminInstallButton />
+                    <AdminThemeToggle />
+                  </div>
+                ) : null}
                 <button
                 className="group relative w-10 h-10 flex items-center justify-center rounded-full bg-charcoal/5 dark:bg-white/5 hover:bg-charcoal dark:hover:bg-white transition-all duration-300 shrink-0"
                 aria-label="Cart"
@@ -234,7 +240,12 @@ export function Navigation() {
               </div>
 
               <div className="flex xl:hidden items-center justify-end gap-2 col-span-2">
-                {onAdmin ? <AdminThemeToggle compact /> : null}
+                {onAdmin ? (
+                  <>
+                    <AdminInstallButton compact />
+                    <AdminThemeToggle compact />
+                  </>
+                ) : null}
 <button
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-charcoal/5 dark:bg-white/5"
                   aria-label="Search"

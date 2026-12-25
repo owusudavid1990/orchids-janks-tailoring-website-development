@@ -283,6 +283,67 @@ html[data-janks-admin-theme="light"] [data-janks-admin-shell] [data-admin-keep-d
   color: #1c1c1c !important;
 }
 
+/* Install App sits in the admin header beside the Dark / Light toggle. */
+.admin-install-btn {
+  border: 1px solid rgba(189, 160, 85, 0.55);
+  background: #070707;
+  color: #bda055;
+  border-radius: 9999px;
+}
+
+.admin-install-btn:hover {
+  border-color: #bda055;
+  color: #d1bc85;
+}
+
+.admin-install-tip {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111111;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.admin-install-tip-compact {
+  position: fixed;
+  top: 5.25rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  width: auto;
+}
+
+.admin-install-tip-dismiss {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-install-tip-dismiss:hover {
+  color: #ffffff;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .admin-install-btn {
+  border-color: #8a7040;
+  background: #fffdf9;
+  color: #6f5420;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .admin-install-btn:hover {
+  border-color: #6f5420;
+  background: #f3ead6;
+  color: #5a4318;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .admin-install-tip {
+  border-color: #cfc3ab;
+  background: #fffdf9;
+  color: #1c1c1c;
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .admin-install-tip-dismiss {
+  color: rgba(28, 28, 28, 0.55);
+}
+
+html[data-janks-admin-theme="light"] [data-janks-admin-shell] .admin-install-tip-dismiss:hover {
+  color: #1c1c1c;
+}
+
 /* Print and PDF stay on light paper, whichever screen theme is on. */
 @media print {
   html[data-janks-admin-theme="light"] [data-janks-admin-shell],
