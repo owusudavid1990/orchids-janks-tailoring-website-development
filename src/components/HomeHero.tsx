@@ -4,68 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const LOOKS = [
-  {
-    id: "evening",
-    index: "01",
-    label: "New Year Eveningwear",
-    src: "/site/hero-emerald-2027.webp",
-    alt: "Burgundy velvet dinner jacket on a wooden mannequin against an emerald backdrop",
-  },
-  {
-    id: "formal",
-    index: "02",
-    label: "2027 Weddings & Formal",
-    src: "/site/hero-ivory-tuxedo-2027.webp",
-    alt: "Gentleman in an ivory tuxedo jacket and black bow tie on a white staircase",
-  },
-] as const;
-
-const OCCASIONS = [
-  {
-    id: "evening",
-    label: "Evening & Black Tie",
-    look: 0,
-    note: "Evening and black-tie commissions usually take 4–6 weeks, with a private fitting in London.",
-  },
-  {
-    id: "weddings",
-    label: "2027 Weddings",
-    look: 1,
-    note: "Wedding suits for 2027 are made to measure and delivered. Allow 4–6 weeks.",
-  },
-  {
-    id: "wardrobe",
-    label: "New Year Wardrobe",
-    look: 0,
-    note: "Start 2027 with a suit, shirt, or full wardrobe cut for you. We travel to you or arrange a meeting point.",
-  },
-] as const;
-
-const AUTO_MS = 8000;
+const AUTO_MS = 7000;
 
 export function HomeHero() {
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [lookIndex, setLookIndex] = useState(0);
-  const [occasionId, setOccasionId] = useState<(typeof OCCASIONS)[number]["id"]>("evening");
+  const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const look = LOOKS[lookIndex];
-  const occasion = OCCASIONS.find((item) => item.id === occasionId) ?? OCCASIONS[0];
 
-  const goToLook = useCallback((index: number, nextOccasion?: (typeof OCCASIONS)[number]["id"]) => {
-    const safe = (index + LOOKS.length) % LOOKS.length;
-    setLookIndex(safe);
-    setProgress(0);
-    if (nextOccasion) {
-      setOccasionId(nextOccasion);
-      return;
-    }
-    const matching = OCCASIONS.find((item) => item.look === safe);
-    if (matching) setOccasionId(matching.id);
+  const goTo = useCallback((index: number) => {
+    setSlide((index + 2) % 2);
   }, []);
 
   useEffect(() => {
@@ -78,172 +28,136 @@ export function HomeHero() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") goToLook(lookIndex + 1);
-      if (event.key === "ArrowLeft") goToLook(lookIndex - 1);
+      if (event.key === "ArrowRight") goTo(slide + 1);
+      if (event.key === "ArrowLeft") goTo(slide - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goToLook, lookIndex]);
+  }, [goTo, slide]);
 
   useEffect(() => {
     if (reduceMotion || paused) return;
-    const started = Date.now();
-    const timer = window.setInterval(() => {
-      const next = Math.min(1, (Date.now() - started) / AUTO_MS);
-      setProgress(next);
-      if (next >= 1) goToLook(lookIndex + 1);
-    }, 50);
-    return () => window.clearInterval(timer);
-  }, [goToLook, lookIndex, paused, reduceMotion]);
+    const timer = window.setTimeout(() => goTo(slide + 1), AUTO_MS);
+    return () => window.clearTimeout(timer);
+  }, [goTo, paused, reduceMotion, slide]);
 
   return (
     <section
-      className="relative bg-[#0b2a20] text-cream"
+      className="relative w-full overflow-hidden bg-[#0B241A] pt-20 xl:pt-28"
       aria-roledescription="carousel"
       aria-label="JANKS Tailoring hero"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
       onTouchStart={(event) => {
         touchStartX.current = event.changedTouches[0]?.clientX ?? null;
       }}
       onTouchEnd={(event) => {
         if (touchStartX.current == null) return;
         const delta = event.changedTouches[0].clientX - touchStartX.current;
-        if (delta > 40) goToLook(lookIndex - 1);
-        if (delta < -40) goToLook(lookIndex + 1);
+        if (delta > 40) goTo(slide - 1);
+        if (delta < -40) goTo(slide + 1);
         touchStartX.current = null;
       }}
     >
-      <div className="pt-20 xl:pt-28">
-        <div className="relative h-[58svh] min-h-[320px] sm:h-[62svh] lg:h-[68svh]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={look.id}
-              initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.65, ease: "easeInOut" }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={look.src}
-                alt={look.alt}
-                fill
-                priority
-                sizes="100vw"
-                className="object-contain object-center"
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {look.id === "evening" ? (
-            <h1 className="sr-only">JANKS Tailoring. New Year 2027 eveningwear.</h1>
-          ) : (
-            <div className="absolute inset-y-0 left-0 z-10 hidden lg:flex items-center px-12 pointer-events-none">
-              <div className="max-w-md bg-black/45 backdrop-blur-[2px] p-6 pointer-events-auto">
-                <p className="text-[11px] tracking-[0.3em] uppercase text-gold mb-3">New Year 2027</p>
-                <h1 className="font-cinzel text-5xl text-cream leading-[1.05]">
-                  Dress for the weddings and evenings ahead
-                </h1>
-                <p className="text-cream/90 text-sm mt-3 leading-relaxed">
-                  Ivory eveningwear, made for you. Book a private consultation and we will talk through cloth, fit, and timing.
-                </p>
-              </div>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => goToLook(lookIndex - 1)}
-            aria-label="Previous look"
-            className="absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 border border-cream/25 bg-black/30 text-cream hover:bg-black/55 transition-colors"
+      <AnimatePresence mode="wait" initial={false}>
+        {slide === 0 ? (
+          <motion.div
+            key="emerald"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
+            className="relative w-full aspect-[2880/1640]"
           >
-            <ChevronLeft size={18} className="mx-auto" />
-          </button>
-          <button
-            type="button"
-            onClick={() => goToLook(lookIndex + 1)}
-            aria-label="Next look"
-            className="absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 border border-cream/25 bg-black/30 text-cream hover:bg-black/55 transition-colors"
-          >
-            <ChevronRight size={18} className="mx-auto" />
-          </button>
-        </div>
-      </div>
-
-      {look.id === "formal" && (
-        <div className="lg:hidden px-4 sm:px-6 pt-4">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-gold mb-2">New Year 2027</p>
-          <h1 className="font-cinzel text-3xl text-cream leading-[1.05]">
-            Dress for the weddings and evenings ahead
-          </h1>
-          <p className="text-cream/90 text-sm mt-3 leading-relaxed">
-            Ivory eveningwear, made for you. Book a private consultation and we will talk through cloth, fit, and timing.
-          </p>
-        </div>
-      )}
-
-      <div className="border-t border-cream/10 bg-[#0b2a20]">
-        <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 py-4 lg:py-5 pb-20 sm:pb-5 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Hero looks">
-              {LOOKS.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === lookIndex}
-                  onClick={() => goToLook(index)}
-                  className={`px-3 py-2 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase border transition-colors ${
-                    index === lookIndex
-                      ? "border-gold text-gold"
-                      : "border-cream/20 text-cream/70 hover:border-cream/50 hover:text-cream"
-                  }`}
-                >
-                  {item.index} · {item.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-2" aria-label="2027 occasion quick selector">
-              {OCCASIONS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => goToLook(item.look, item.id)}
-                  className={`px-3 py-2 text-[10px] tracking-[0.14em] uppercase transition-colors ${
-                    occasionId === item.id ? "bg-gold text-charcoal" : "bg-cream/10 text-cream/80 hover:bg-cream/20"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
+            <h1 className="sr-only">JANKS Tailoring. Dress for the most wonderful day of the year.</h1>
+            <Image
+              src="/site/hero-emerald-2027.webp"
+              alt="The Christmas Edit: burgundy velvet dinner jacket on a wooden mannequin"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            {/* Sits under the baked-in subtitle, clear of the writings and the mannequin. */}
             <Link
-              href={`/book?occasion=${occasion.id}`}
-              className="inline-flex items-center justify-center gap-3 bg-cream text-charcoal text-[11px] tracking-[0.22em] uppercase px-6 py-3 hover:bg-gold transition-colors lg:ml-auto"
+              href="/book"
+              className="absolute left-[5.5%] bottom-[7%] z-10 hidden sm:inline-flex items-center gap-3 bg-[#F7F1E4] text-[#0B241A] text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 hover:bg-[#C6A15B] transition-colors duration-300"
             >
               Book a consultation
               <ArrowRight size={13} />
             </Link>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <p className="text-cream/80 text-sm leading-relaxed flex-1">{occasion.note}</p>
-            <div className="flex items-center gap-3 min-w-[160px]" aria-hidden>
-              <span className="text-[10px] tracking-[0.2em] uppercase text-cream/50">
-                {look.index} / 02
-              </span>
-              <div className="flex-1 h-px bg-cream/20 overflow-hidden">
-                <div
-                  className="h-full bg-gold transition-[width] duration-75"
-                  style={{ width: `${Math.round(progress * 100)}%` }}
-                />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="ivory"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
+            className="grid w-full lg:grid-cols-2 lg:min-h-[calc(100svh-7rem)]"
+          >
+              <div className="relative order-1 lg:order-2 aspect-[4/5] lg:aspect-auto lg:min-h-[calc(100svh-7rem)]">
+              <Image
+                src="/site/hero-ivory-tuxedo-2027.webp"
+                alt="Gentleman in an ivory tuxedo jacket and black bow tie on a white staircase"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="order-2 lg:order-1 flex items-center bg-[#0B241A] px-6 sm:px-10 lg:px-16 py-12 lg:py-20">
+              <div className="max-w-md">
+                <p className="text-[11px] tracking-[0.28em] uppercase text-[#C6A15B] mb-5">JANKS Tailoring</p>
+                <h1 className="font-cinzel text-4xl lg:text-5xl text-[#F7F1E4] leading-[1.08]">
+                  Made for the moments ahead.
+                </h1>
+                <p className="text-[#F7F1E4]/80 text-sm mt-5 leading-relaxed">
+                  Private made-to-measure tailoring in London.
+                </p>
+                <Link
+                  href="/book"
+                  className="mt-8 inline-flex items-center gap-3 bg-[#F7F1E4] text-[#0B241A] text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 hover:bg-[#C6A15B] transition-colors duration-300"
+                >
+                  Book a consultation
+                  <ArrowRight size={13} />
+                </Link>
               </div>
             </div>
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {slide === 0 && (
+        <div className="sm:hidden px-5 pt-4 pb-2">
+          <Link
+            href="/book"
+            className="inline-flex items-center gap-3 bg-[#F7F1E4] text-[#0B241A] text-[11px] tracking-[0.22em] uppercase px-5 py-3 hover:bg-[#C6A15B] transition-colors duration-300"
+          >
+            Book a consultation
+            <ArrowRight size={13} />
+          </Link>
         </div>
+      )}
+
+      <div className="flex justify-center items-center gap-4 py-3 sm:absolute sm:left-1/2 sm:bottom-4 sm:z-20 sm:-translate-x-1/2 sm:py-0">
+        {[0, 1].map((index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => goTo(index)}
+            aria-label={index === 0 ? "Show eveningwear look" : "Show formal look"}
+            aria-current={slide === index}
+            className="group flex items-center gap-2"
+          >
+            <span className={`text-[10px] tracking-[0.18em] ${slide === index ? "text-[#C6A15B]" : "text-[#F7F1E4]/55"}`}>
+              0{index + 1}
+            </span>
+            <span className={`block h-px transition-all duration-500 ${slide === index ? "w-10 bg-[#C6A15B]" : "w-6 bg-[#F7F1E4]/35 group-hover:bg-[#F7F1E4]/70"}`} />
+          </button>
+        ))}
       </div>
     </section>
   );

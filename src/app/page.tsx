@@ -7,16 +7,16 @@ import HomeClient from "./HomeClient";
 // server wrapper exists so the homepage can export its own metadata and an
 // explicit canonical URL, which a "use client" file cannot do.
 export const metadata: Metadata = {
-  title: { absolute: "JANKS Tailoring | Bespoke Menswear for 2027" },
+  title: { absolute: "JANKS Tailoring | Bespoke Menswear & Garment Construction" },
   description:
-    "Start 2027 with a tailored wardrobe. Bespoke and made-to-measure suits in London for weddings, work, and formal events. We travel to you or arrange a meeting point.",
+    "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
   alternates: { canonical: "https://jankstailoring.com" },
   openGraph: {
     type: "website",
     siteName: "JANKS Tailoring",
-    title: "JANKS Tailoring | Bespoke Menswear for 2027",
+    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
     description:
-      "Start 2027 with a tailored wardrobe. Bespoke and made-to-measure suits in London for weddings, work, and formal events. We travel to you or arrange a meeting point.",
+      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
     url: "https://jankstailoring.com",
     images: [
       {
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JANKS Tailoring | Bespoke Menswear for 2027",
+    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
     description:
-      "Start 2027 with a tailored wardrobe. Bespoke and made-to-measure suits in London for weddings, work, and formal events. We travel to you or arrange a meeting point.",
+      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
     images: ["/og-image.jpg"],
   },
 };

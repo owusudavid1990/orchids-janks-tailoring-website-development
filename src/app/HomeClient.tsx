@@ -7,34 +7,13 @@ import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
-import { ArrowRight, Star, Check } from "lucide-react";
 import { HomeHero } from "@/components/HomeHero";
-
-const newYearPaths = [
-  {
-    title: "A wardrobe for 2027",
-    body: "Begin the year with a suit, shirt, or full commission cut for your body and the way you live.",
-    href: "/services",
-    cta: "See services",
-  },
-  {
-    title: "Weddings in 2027",
-    body: "Suits for the groom and groomsmen, made to measure and delivered. Allow four to six weeks.",
-    href: "/wedding-suits",
-    cta: "Wedding suits",
-  },
-  {
-    title: "Work and formal events",
-    body: "Quiet cloth, a clean line, and a fit taken from you — for the rooms and evenings that matter.",
-    href: "/corporate-tailoring",
-    cta: "Corporate tailoring",
-  },
-];
+import { ArrowRight, Star, Check } from "lucide-react";
 
 const services = [
   {
     label: "Bespoke Suit",
-    desc: "Cut from scratch to your measurements and the way you like to dress.",
+    desc: "Fully cut and crafted from scratch to your unique measurements and style.",
     image: "/suits-collection.webp",
     href: "/services",
     price: "From consultation",
@@ -48,14 +27,14 @@ const services = [
   },
   {
     label: "Made-to-Measure",
-    desc: "A proven pattern adjusted to your measurements, with a clear fit.",
+    desc: "Premium patterns adapted precisely to every dimension of your body.",
     image: "/work-mtm-hero.jpeg",
     href: "/services",
     price: "From £650",
   },
   {
     label: "Consultation",
-    desc: "A first conversation. Nothing is measured or ordered unless you want it.",
+    desc: "A conversation before any commitment. Nothing is measured or ordered unless you want it to be.",
     image: "/work-consultation.jpeg",
     href: "/book",
     price: "By appointment",
@@ -63,10 +42,10 @@ const services = [
 ];
 
 const makingSteps = [
-  { step: "01", title: "Consult", body: "We start with a conversation about your work, events, and how you like to dress." },
-  { step: "02", title: "Measure", body: "We take your measurements, including posture and proportion. We travel to you or arrange a meeting point." },
-  { step: "03", title: "Design", body: "You choose the cloth, lining, details, and shape." },
-  { step: "04", title: "Craft", body: "Your garment is made by hand and fitted until it is right." },
+  { step: "01", title: "Consult", body: "We start with a conversation — your lifestyle, occasions, and aesthetic goals." },
+  { step: "02", title: "Measure", body: "Measurements, including posture and proportion. We travel to you or arrange a meeting point." },
+  { step: "03", title: "Design", body: "Choose your cloth, lining, details, and silhouette from hundreds of options." },
+  { step: "04", title: "Craft", body: "Your garment is built by hand and fitted until it is exactly right." },
 ];
 
 const testimonials = [
@@ -82,6 +61,9 @@ const stats = [
   { value: "London", label: "By appointment" },
 ];
 
+// The hero video is optional. page.tsx passes its URL only when public/hero-video.mp4
+// exists, so a missing file no longer causes a 404 request on every visit.
+
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?q=JANKs+Tailoring+Ltd&stick=H4sIAAAAAAAA_-NgU1I1qDBKSjVJMjFPTE4xSLY0TLG0AgqZp5lYGhmkmVgkJhulJqUsYhX2cvTzLlYISczMyS_KzEtX8ClJAQA3caGpPwAAAA&hl=en&mat=CfjY04Q8A3VoElcBa0lj_2-1xkZaWdK2hWEBRfOhXnKMbKoxnvLfRYpcnV7okVUNwXUQtoe2Q0bV3y-0GiDWoL1r5uN23qyWBclJCLvMxWr5ygL-Y2bkOJ7Q52UEStMezJc&authuser=0";
 
@@ -89,61 +71,31 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
   const [tIndex, setTIndex] = useState(0);
   const [consultForm, setConsultForm] = useState({ firstName: "", lastName: "", email: "", phone: "", service: "", message: "" });
   const [consultSubmitted, setConsultSubmitted] = useState(false);
-  const [consultSending, setConsultSending] = useState(false);
-  const [consultError, setConsultError] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
-  const [newsletterSending, setNewsletterSending] = useState(false);
-  const [newsletterError, setNewsletterError] = useState("");
 
   const handleConsultSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (consultSending) return;
-    setConsultSending(true);
-    setConsultError("");
     try {
-      const res = await fetch("/api/contact", {
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: `${consultForm.firstName} ${consultForm.lastName}`.trim(), email: consultForm.email, phone: consultForm.phone, service: consultForm.service, message: consultForm.message, type: "consultation" }),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setConsultError(data.error || "We could not send your request. Please try again, or email jankstailoring@gmail.com.");
-        setConsultSending(false);
-        return;
-      }
-      setConsultSubmitted(true);
-    } catch {
-      setConsultError("We could not send your request. Please check your connection and try again.");
-    } finally {
-      setConsultSending(false);
-    }
+    } catch (_) {}
+    setConsultSubmitted(true);
   };
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterSending) return;
-    setNewsletterSending(true);
-    setNewsletterError("");
     try {
-      const res = await fetch("/api/contact", {
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: newsletterEmail, email: newsletterEmail, message: "Newsletter subscription request.", type: "newsletter" }),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setNewsletterError(data.error || "We could not add you to the list. Please try again.");
-        setNewsletterSending(false);
-        return;
-      }
-      setNewsletterSubmitted(true);
-    } catch {
-      setNewsletterError("We could not add you to the list. Please check your connection and try again.");
-    } finally {
-      setNewsletterSending(false);
-    }
+    } catch (_) {}
+    setNewsletterSubmitted(true);
   };
   useEffect(() => {
     const t = setInterval(() => setTIndex((i) => (i + 1) % testimonials.length), 4000);
@@ -156,47 +108,6 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
 
       <HomeHero />
 
-      {/* ── NEW YEAR 2027 ── */}
-      <section className="py-16 lg:py-24 bg-charcoal text-cream">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-3">New Year 2027</span>
-            <h2 className="font-cinzel text-3xl lg:text-5xl leading-tight mb-4">
-              Start 2027 with clothes made for you
-            </h2>
-            <p className="text-cream/70 text-sm leading-relaxed">
-              Whether you are planning a wedding, a full work wardrobe, or a first consultation, we will talk it through clearly. We travel to you or arrange a meeting point.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {newYearPaths.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group border border-cream/15 p-7 hover:border-gold transition-colors duration-300"
-              >
-                <h3 className="font-cinzel text-2xl text-cream group-hover:text-gold transition-colors mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-cream/65 text-sm leading-relaxed mb-6">{item.body}</p>
-                <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-gold">
-                  {item.cta} <ArrowRight size={12} />
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-10">
-            <Link
-              href="/book"
-              className="inline-flex items-center gap-3 bg-gold text-charcoal text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 hover:bg-cream transition-colors duration-300"
-            >
-              Book a private consultation
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ── FEATURED PRODUCTS (live from Shopify) ── */}
       {/* ── SHOP: featured products, live from Shopify ── */}
       <section className="py-16 lg:py-24 bg-cream">
@@ -205,7 +116,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             <div>
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Featured Pieces</h2>
-              <p className="text-charcoal/70 text-sm mt-3 max-w-md">
+              <p className="text-charcoal/50 text-sm mt-3 max-w-md">
                 Ties, ready to ship.
               </p>
             </div>
@@ -345,11 +256,11 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             <h2 className="font-cinzel text-3xl lg:text-4xl text-cream leading-tight mb-6">
               Measured to you.<br />Built on fit.
             </h2>
-            <p className="text-cream/75 text-sm leading-relaxed mb-4">
-              Kwaku Acheampong leads JANKS Tailoring. He combines British cutting with a modern eye for shape.
+            <p className="text-cream/50 text-sm leading-relaxed mb-4">
+              Kwaku Acheampong leads JANKS Tailoring, bringing together traditional British cutting technique and a contemporary eye for silhouette.
             </p>
-            <p className="text-cream/75 text-sm leading-relaxed mb-8">
-              Every garment starts with listening: who you are, how you move, and how you want to look. We travel to you or arrange a meeting point.
+            <p className="text-cream/50 text-sm leading-relaxed mb-8">
+              Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you or arrange a meeting point.
             </p>
             <Link
               href="/about"
@@ -369,7 +280,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             <div>
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Browse the Collection</h2>
-              <p className="text-charcoal/70 text-sm mt-3 tracking-wide max-w-sm">Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks and pocket squares are ready to ship.</p>
+              <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks and pocket squares are ready to ship.</p>
             </div>
             <Link
               href="/category"
@@ -494,12 +405,12 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
 
             <div className="w-10 h-px bg-gold mb-8" />
 
-            <p className="text-charcoal/70 text-base leading-relaxed mb-6">
-              We make clothes for work, weddings, and formal events. The fit comes first, then the cloth and the details.
+            <p className="text-charcoal/60 text-base leading-relaxed mb-6">
+              Every garment we make is a testament to the belief that clothing is not merely worn — it is experienced. We tailor for executives, dignitaries, and discerning individuals who understand that true style begins with fit.
             </p>
 
-            <p className="text-charcoal/65 text-sm leading-relaxed mb-10">
-              From the first consultation to the final fitting, each piece is made by hand in British and Italian cloth. We only put our name to work we are proud of.
+            <p className="text-charcoal/40 text-sm leading-relaxed mb-10">
+              From the first consultation to the final fitting, each piece is constructed by hand using the finest British and Italian cloth. No shortcuts. No compromises. Only work we are proud to put our name to.
             </p>
 
             <Link
@@ -534,7 +445,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
                 "{testimonials[tIndex].quote}"
               </p>
               <p className="text-[11px] tracking-[0.2em] uppercase text-charcoal">{testimonials[tIndex].author}</p>
-              <p className="text-[10px] tracking-[0.1em] uppercase text-charcoal/60 mt-1">{testimonials[tIndex].role}</p>
+              <p className="text-[10px] tracking-[0.1em] uppercase text-charcoal/40 mt-1">{testimonials[tIndex].role}</p>
             </motion.div>
           </AnimatePresence>
           <div className="flex justify-center gap-4 mt-8">
@@ -584,16 +495,16 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             </h2>
             <ul className="space-y-5">
               {[
-                "Bespoke patterns are cut for you, not taken from a template",
-                "Measurements include posture and proportion",
-                "Cloth comes from British and Italian mills",
-                "We fit the garment until it is right",
-                "Your pattern stays on file, so later orders are quicker",
-                "We travel to you or arrange a meeting point",
+                "Every pattern cut from scratch — never from a template",
+                "Measurements including posture and proportion",
+                "Cloths sourced from leading British and Italian mills",
+                "Multiple fittings until the garment is exactly right",
+                "Lifetime pattern on file — every future garment fits faster",
+                "London. We travel to you or arrange a meeting point.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Check size={14} className="text-gold shrink-0 mt-0.5" />
-                  <span className="text-charcoal/75 text-sm leading-relaxed">{point}</span>
+                  <span className="text-charcoal/60 text-sm leading-relaxed">{point}</span>
                 </li>
               ))}
             </ul>
@@ -614,7 +525,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             <div>
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Style Academy</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">
-                Simple guides<br className="hidden lg:block" /> to dressing well.
+                Learn to Dress<br className="hidden lg:block" /> with Intention.
               </h2>
             </div>
             <Link href="/style-guide" className="hidden lg:inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors">
@@ -681,7 +592,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
                   <h3 className="font-cinzel text-[15px] text-charcoal group-hover:text-gold transition-colors duration-300 leading-snug mb-2">
                     {essay.title}
                   </h3>
-                  <p className="text-charcoal/70 text-xs leading-relaxed">{essay.excerpt}</p>
+                  <p className="text-charcoal/50 text-xs leading-relaxed">{essay.excerpt}</p>
                 </Link>
               </motion.div>
             ))}
@@ -709,18 +620,18 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <span className="text-[11px] tracking-[0.3em] uppercase text-cream/60 block mb-5">Contact</span>
+            <span className="text-[11px] tracking-[0.3em] uppercase text-cream/40 block mb-5">05 — Contact</span>
             <h2 className="font-cinzel text-4xl lg:text-5xl text-cream leading-[1.1] mb-4">
-              Book a <span className="text-gold">consultation</span>
+              Begin your <span className="text-gold">bespoke</span><br />journey
             </h2>
-            <p className="text-cream/75 text-sm mb-8">
-              Tell us what you need. We travel to you or arrange a meeting point.
+            <p className="text-cream/50 text-sm mb-8">
+              We travel to you or arrange a meeting point.
             </p>
             <div className="flex items-center justify-center gap-8 mb-10">
               {[{ n: "01", l: "Consult" }, { n: "02", l: "Measure" }, { n: "03", l: "Create" }].map((s) => (
                 <div key={s.n} className="flex items-center gap-2">
                   <span className="text-gold text-[11px] font-cinzel">{s.n}</span>
-                  <span className="text-cream/80 text-[11px] tracking-[0.1em]">{s.l}</span>
+                  <span className="text-cream/60 text-[11px] tracking-[0.1em]">{s.l}</span>
                 </div>
               ))}
             </div>
@@ -733,66 +644,45 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
                     <Check size={20} className="text-gold" />
                   </div>
                   <p className="font-cinzel text-cream text-lg mb-2">Request Received</p>
-                  <p className="text-cream/70 text-sm">Thank you, {consultForm.firstName}. We will be in touch within 24 hours.</p>
+                  <p className="text-cream/50 text-sm">Thank you, {consultForm.firstName}. We'll be in touch within 24 hours.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleConsultSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="home-first-name" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">First name</label>
-                      <input id="home-first-name" type="text" autoComplete="given-name" placeholder="First name" required value={consultForm.firstName}
-                        onChange={(e) => setConsultForm({ ...consultForm, firstName: e.target.value })}
-                        className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm placeholder:text-cream/40 focus:outline-none focus:border-gold transition-colors" />
-                    </div>
-                    <div>
-                      <label htmlFor="home-last-name" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">Last name</label>
-                      <input id="home-last-name" type="text" autoComplete="family-name" placeholder="Last name" required value={consultForm.lastName}
-                        onChange={(e) => setConsultForm({ ...consultForm, lastName: e.target.value })}
-                        className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm placeholder:text-cream/40 focus:outline-none focus:border-gold transition-colors" />
-                    </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="First name" required value={consultForm.firstName}
+                      onChange={(e) => setConsultForm({ ...consultForm, firstName: e.target.value })}
+                      className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-gold transition-colors" />
+                    <input type="text" placeholder="Last name" required value={consultForm.lastName}
+                      onChange={(e) => setConsultForm({ ...consultForm, lastName: e.target.value })}
+                      className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-gold transition-colors" />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="home-email" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">Email</label>
-                      <input id="home-email" type="email" autoComplete="email" placeholder="Email address" required value={consultForm.email}
-                        onChange={(e) => setConsultForm({ ...consultForm, email: e.target.value })}
-                        className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm placeholder:text-cream/40 focus:outline-none focus:border-gold transition-colors" />
-                    </div>
-                    <div>
-                      <label htmlFor="home-phone" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">Phone (optional)</label>
-                      <input id="home-phone" type="tel" autoComplete="tel" placeholder="Phone number" value={consultForm.phone}
-                        onChange={(e) => setConsultForm({ ...consultForm, phone: e.target.value })}
-                        className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm placeholder:text-cream/40 focus:outline-none focus:border-gold transition-colors" />
-                    </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <input type="email" placeholder="Email address" required value={consultForm.email}
+                      onChange={(e) => setConsultForm({ ...consultForm, email: e.target.value })}
+                      className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-gold transition-colors" />
+                    <input type="tel" placeholder="Phone number" value={consultForm.phone}
+                      onChange={(e) => setConsultForm({ ...consultForm, phone: e.target.value })}
+                      className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-gold transition-colors" />
                   </div>
-                  <div>
-                    <label htmlFor="home-service" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">Service</label>
-                    <select id="home-service" value={consultForm.service} onChange={(e) => setConsultForm({ ...consultForm, service: e.target.value })}
-                      className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer">
-                      <option value="" className="bg-charcoal">Select a service</option>
-                      <option value="Bespoke Suit" className="bg-charcoal text-cream">Bespoke Suit</option>
-                      <option value="Custom Shirt" className="bg-charcoal text-cream">Custom Shirt — £85, as an add-on to your suit</option>
-                      <option value="Made-to-Measure" className="bg-charcoal text-cream">Made-to-Measure</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label htmlFor="home-message" className="block text-[10px] tracking-[0.15em] uppercase text-cream/60 mb-2">Message (optional)</label>
-                    <textarea id="home-message" rows={2} placeholder="Tell us about the occasion or what you need." value={consultForm.message}
-                      onChange={(e) => setConsultForm({ ...consultForm, message: e.target.value })}
-                      className="w-full bg-transparent border-b border-cream/30 pb-2 text-cream text-sm placeholder:text-cream/40 focus:outline-none focus:border-gold transition-colors resize-none" />
-                  </div>
-                  {consultError && (
-                    <p role="alert" className="text-sm text-red-300 border border-red-300/30 bg-red-300/5 px-4 py-3">{consultError}</p>
-                  )}
-                  <button type="submit" disabled={consultSending}
-                    className="w-full bg-gold text-charcoal py-4 text-[11px] tracking-[0.25em] uppercase font-medium hover:bg-cream transition-colors duration-300 flex items-center justify-center gap-3 disabled:opacity-60">
-                    {consultSending ? "Sending…" : "Request consultation"}
+                  <select aria-label="Select service" value={consultForm.service} onChange={(e) => setConsultForm({ ...consultForm, service: e.target.value })}
+                    className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream/40 text-sm focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer">
+                    <option value="" className="bg-charcoal">Select service</option>
+                    <option value="Bespoke Suit" className="bg-charcoal text-cream">Bespoke Suit</option>
+                    <option value="Custom Shirt" className="bg-charcoal text-cream">Custom Shirt — £85, as an add-on to your suit</option>
+                    <option value="Made-to-Measure" className="bg-charcoal text-cream">Made-to-Measure</option>
+                  </select>
+                  <textarea rows={2} placeholder="Tell us about your vision..." value={consultForm.message}
+                    onChange={(e) => setConsultForm({ ...consultForm, message: e.target.value })}
+                    className="w-full bg-transparent border-b border-cream/20 pb-2 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-gold transition-colors resize-none" />
+                  <button type="submit"
+                    className="w-full bg-gold text-charcoal py-4 text-[11px] tracking-[0.25em] uppercase font-medium hover:bg-cream transition-colors duration-300 flex items-center justify-center gap-3">
+                    Request Consultation
                     <ArrowRight size={13} />
                   </button>
                 </form>
               )}
             </div>
-            <p className="text-cream/60 text-[10px] tracking-wide mt-4">We typically respond within 24 hours</p>
+            <p className="text-cream/20 text-[10px] tracking-wide mt-4">We typically respond within 24 hours</p>
           </motion.div>
         </div>
       </section>
@@ -804,11 +694,11 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
 
             {/* Copy */}
             <div className="lg:max-w-md">
-              <span className="text-[11px] tracking-[0.3em] uppercase text-charcoal/70 block mb-2">Stay Informed</span>
+              <span className="text-[11px] tracking-[0.3em] uppercase text-charcoal/60 block mb-2">Stay Informed</span>
               <h2 className="font-cinzel text-2xl lg:text-3xl text-charcoal leading-tight">
                 Join the JANKS Family
               </h2>
-              <p className="text-charcoal/75 text-sm mt-3 leading-relaxed">
+              <p className="text-charcoal/60 text-sm mt-3 leading-relaxed">
                 Style notes, fabric stories, and early access to new commissions — delivered once a month, never more.
               </p>
             </div>
@@ -821,34 +711,26 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               </motion.div>
             ) : (
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 lg:min-w-[440px]">
-                <label htmlFor="home-newsletter-email" className="sr-only">Email address</label>
                 <input
-                  id="home-newsletter-email"
                   type="email"
                   required
-                  autoComplete="email"
                   placeholder="Your email address"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="flex-1 bg-white/30 placeholder:text-charcoal/60 text-charcoal font-cinzel text-sm px-5 py-3.5 border border-charcoal/20 focus:border-charcoal focus:outline-none transition-colors"
+                  className="flex-1 bg-white/30 placeholder:text-charcoal/50 text-charcoal font-cinzel text-sm px-5 py-3.5 border border-charcoal/20 focus:border-charcoal focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  disabled={newsletterSending}
-                  className="inline-flex items-center justify-center gap-2 bg-charcoal text-cream text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 hover:bg-black transition-colors duration-300 whitespace-nowrap disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 bg-charcoal text-cream text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 hover:bg-black transition-colors duration-300 whitespace-nowrap"
                 >
-                  {newsletterSending ? "Sending…" : "Subscribe"} <ArrowRight size={12} />
+                  Subscribe <ArrowRight size={12} />
                 </button>
               </form>
             )}
 
           </div>
 
-          {newsletterError && (
-            <p role="alert" className="text-sm text-charcoal mt-4">{newsletterError}</p>
-          )}
-
-          <p className="text-[10px] tracking-wide text-charcoal/70 mt-6">
+          <p className="text-[10px] tracking-wide text-charcoal/40 mt-6">
             No spam. Unsubscribe at any time. We respect your privacy.
           </p>
         </div>
