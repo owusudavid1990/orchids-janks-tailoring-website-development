@@ -214,12 +214,45 @@ export function roundMoney(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-/** Balance still owed. A fully paid order is zero. Null when no price has been agreed. */
-export function orderBalance(payment: Payment): number | null {
+function finiteMoney(value: number | null | undefined): number | null {
+  return value == null || Number.isNaN(value) || !Number.isFinite(value) ? null : value;
+}
+
+/**
+ * Money already taken for an order: the higher of the recorded deposit and
+ * any later invoice payment. A later invoice figure includes the deposit, so
+ * the two amounts are never added together.
+ */
+export function totalPaidAmount(payment: Payment, invoiceAmountPaid?: number | null): number {
+  const deposit = finiteMoney(payment.deposit) ?? 0;
+  const invoice = finiteMoney(invoiceAmountPaid) ?? 0;
+  return roundMoney(Math.max(deposit, invoice));
+}
+
+/**
+ * Balance still owed. A fully paid order is zero. Null when no price has been agreed.
+ * Invoice payments count when they are higher than the recorded deposit.
+ */
+export function orderBalance(payment: Payment, invoiceAmountPaid?: number | null): number | null {
   if (payment.paidStatus === "paid") return 0;
   if (payment.price == null || Number.isNaN(payment.price)) return null;
-  const deposit = payment.deposit == null || Number.isNaN(payment.deposit) ? 0 : payment.deposit;
-  return roundMoney(Math.max(0, payment.price - deposit));
+  return roundMoney(Math.max(0, payment.price - totalPaidAmount(payment, invoiceAmountPaid)));
+}
+
+/** Paid, deposit, or unpaid, using invoice payments as well as the order record. */
+export function resolvedPaidStatus(payment: Payment, invoiceAmountPaid?: number | null): PaidStatus {
+  if (payment.paidStatus === "paid") return "paid";
+  const paid = totalPaidAmount(payment, invoiceAmountPaid);
+  const balance = orderBalance(payment, invoiceAmountPaid);
+  if (payment.price != null && balance === 0 && paid > 0) return "paid";
+  if (paid > 0 || payment.paidStatus === "deposit") return "deposit";
+  return "unpaid";
+}
+
+export function paymentStatusLabel(status: PaidStatus): string {
+  if (status === "paid") return "Paid";
+  if (status === "deposit") return "Deposit";
+  return "Unpaid";
 }
 
 export function formatMoney(amount: number | null): string {
@@ -586,7 +619,7 @@ export function buildReminders(input: {
         }, acks);
       }
 
-      const balance = orderBalance(order.payment);
+      const balance = orderBalance(order.payment, order.invoice?.amountPaid);
       if (balance != null && balance > 0 && order.status !== "draft") {
         push({
           key: `balance:${order.id}:${balance}`,

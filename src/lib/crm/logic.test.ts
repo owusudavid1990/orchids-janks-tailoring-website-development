@@ -9,6 +9,8 @@ import {
   orderBalance,
   parsePhotoMeta,
   phoneKey,
+  resolvedPaidStatus,
+  totalPaidAmount,
   withStatus,
   type Order,
 } from "./logic.ts";
@@ -18,6 +20,17 @@ describe("payments", () => {
     assert.equal(orderBalance({ currency: "GBP", price: 2400, deposit: 800, paidStatus: "deposit" }), 1600);
     assert.equal(orderBalance({ currency: "GBP", price: 2400, deposit: 800, paidStatus: "paid" }), 0);
     assert.equal(orderBalance({ currency: "GBP", price: null, deposit: 100, paidStatus: "unpaid" }), null);
+  });
+
+  it("counts a later invoice payment without adding the deposit twice", () => {
+    const payment = { currency: "GBP" as const, price: 2450.5, deposit: 800.25, paidStatus: "deposit" as const };
+    assert.equal(totalPaidAmount(payment, 2450.5), 2450.5);
+    assert.equal(orderBalance(payment, 2450.5), 0);
+    assert.equal(orderBalance(payment, 900.5), 1550);
+    assert.equal(orderBalance(payment, 100), 1650.25);
+    assert.equal(resolvedPaidStatus(payment, 2450.5), "paid");
+    assert.equal(resolvedPaidStatus(payment, 900.5), "deposit");
+    assert.equal(orderBalance({ currency: "GBP", price: null, deposit: null, paidStatus: "paid" }), 0);
   });
 });
 

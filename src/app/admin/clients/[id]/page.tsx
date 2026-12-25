@@ -161,7 +161,7 @@ export default function ClientProfilePage() {
 
   const name = `${client.first_name ?? ""} ${client.last_name ?? ""}`.trim();
   const front = photos.find((photo) => photo.meta.kind === "front");
-  const owed = doc.orders.reduce((sum, order) => sum + (orderBalance(order.payment) ?? 0), 0);
+  const owed = doc.orders.reduce((sum, order) => order.status === "cancelled" ? sum : sum + (orderBalance(order.payment, order.invoice?.amountPaid) ?? 0), 0);
 
   return (
     <main className="min-h-screen bg-[#070707] text-white">
@@ -269,7 +269,7 @@ function Orders({ doc, clientId, onCreate, onDelete }: { doc: CrmDocument; clien
                 <p className="mt-1 text-xs text-[#BDA055]">Agreement available</p>
               </Link>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment))}</span>
+                <span className="text-sm text-[#BDA055]">{formatMoney(orderBalance(order.payment, order.invoice?.amountPaid))}</span>
                 <StatusChip status={order.status} />
                 <Link
                   href={`/admin/clients/${clientId}/orders/${order.id}/invoice`}

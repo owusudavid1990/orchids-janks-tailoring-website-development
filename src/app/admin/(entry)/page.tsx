@@ -4,14 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { AdminTabs } from "@/components/admin/AdminTabs";
-import { EmptyState, ExampleMark, inputClass, StatusChip } from "@/components/admin/crm/pieces";
+import { EmptyState, ExampleMark, inputClass, PaymentChip, StatusChip } from "@/components/admin/crm/pieces";
 import { adminFetch } from "@/lib/admin-fetch";
-import { formatMoney, orderLabel } from "@/lib/crm/logic";
+import { formatMoney, londonToday, orderLabel } from "@/lib/crm/logic";
 import {
   clientMatchesOverview,
+  overviewKpis,
   type OverviewClient,
   type OverviewFilter,
-  type OverviewKpis,
 } from "@/lib/crm/overview";
 import { Search } from "lucide-react";
 
@@ -19,12 +19,18 @@ const FILTERS: { id: OverviewFilter; label: string }[] = [
   { id: "all", label: "All records" },
   { id: "upcoming", label: "Upcoming dates" },
   { id: "balance", label: "Balance due" },
+  { id: "partial", label: "Deposit / Partial" },
   { id: "paid", label: "Paid" },
 ];
 
+function clientMoney(client: OverviewClient, amount: number): string {
+  const live = client.orders.filter((order) => order.status !== "cancelled");
+  if (live.length > 0 && live.every((order) => order.price == null) && amount === 0) return "—";
+  return formatMoney(amount);
+}
+
 export default function AdminOverviewPage() {
   const [clients, setClients] = useState<OverviewClient[]>([]);
-  const [kpis, setKpis] = useState<OverviewKpis | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
@@ -41,7 +47,6 @@ export default function AdminOverviewPage() {
         else if (res.status === 503) setMessage("Admin access isn't configured yet — ADMIN_EMAILS needs setting in Vercel.");
         else setMessage(json.error || "");
         setClients(json.clients ?? []);
-        setKpis(json.kpis ?? null);
       } catch (err) {
         setMessage(String(err).includes("NOT_SIGNED_IN") ? "Please sign in with your JANKS account to view client records." : "Couldn't load the client records.");
       }
@@ -54,6 +59,8 @@ export default function AdminOverviewPage() {
     () => clients.filter((client) => clientMatchesOverview(client, query, filter)),
     [clients, query, filter],
   );
+  const kpis = useMemo(() => overviewKpis(filtered, londonToday()), [filtered]);
+  const viewLabel = FILTERS.find((item) => item.id === filter)?.label ?? "All records";
 
   return (
     <main className="min-h-screen bg-[#070707] text-white">
@@ -66,17 +73,21 @@ export default function AdminOverviewPage() {
         </p>
         <AdminTabs />
 
+        <p className="mb-3 text-sm text-white/50">
+          Totals below are for <span className="text-white/80">{viewLabel}</span>
+          {query.trim() ? " matching this search" : ""}.
+        </p>
         <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">
-          <Stat label="Clients" value={kpis ? String(kpis.clients) : "—"} />
-          <Stat label="Active orders" value={kpis ? String(kpis.activeOrders) : "—"} />
-          <Stat label="Total billed" value={kpis ? formatMoney(kpis.billed) : "—"} />
-          <Stat label="Deposits" value={kpis ? formatMoney(kpis.deposits) : "—"} />
-          <Stat label="Payments" value={kpis ? formatMoney(kpis.payments) : "—"} />
-          <Stat label="Outstanding" value={kpis ? formatMoney(kpis.outstanding) : "—"} />
-          <Stat label="Upcoming dates" value={kpis ? String(kpis.upcomingDates) : "—"} />
+          <Stat label="Clients" value={loading ? "—" : String(kpis.clients)} />
+          <Stat label="Active orders" value={loading ? "—" : String(kpis.activeOrders)} />
+          <Stat label="Total to pay" value={loading ? "—" : formatMoney(kpis.billed)} />
+          <Stat label="Deposit" value={loading ? "—" : formatMoney(kpis.deposits)} />
+          <Stat label="Total paid (incl. deposit)" value={loading ? "—" : formatMoney(kpis.payments)} />
+          <Stat label="Balance due" value={loading ? "—" : formatMoney(kpis.outstanding)} />
+          <Stat label="Upcoming dates" value={loading ? "—" : String(kpis.upcomingDates)} />
         </div>
 
-        <div className="mb-4 grid gap-3 lg:grid-cols-[1.6fr_repeat(4,minmax(0,0.55fr))]">
+        <div className="mb-4 grid gap-3 lg:grid-cols-[1.4fr_repeat(5,minmax(0,0.55fr))]">
           <div className="relative">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
             <input className={`${inputClass} pl-9`} placeholder="Search name, code, phone, order or invoice" value={query} onChange={(event) => setQuery(event.target.value)} />
@@ -97,7 +108,7 @@ export default function AdminOverviewPage() {
         {loading ? <p className="text-sm text-white/40">Loading every client record…</p> : filtered.length === 0 ? (
           <EmptyState
             title={clients.length === 0 ? "No client records yet" : "Nothing matches"}
-            body={clients.length === 0 ? "Add a client from the Clients tab. Their dates, deposits and payments will appear here." : "Try another name, order number or filter."}
+            body={clients.length === 0 ? "Add a client from the Clients tab. Their dates, deposits and payments will appear here." : filter === "paid" ? "No client has paid every open order in full yet." : "Try another name, order number or filter."}
           />
         ) : (
           <>
@@ -108,10 +119,10 @@ export default function AdminOverviewPage() {
                     <th className="px-4 py-3 font-normal">Client</th>
                     <th className="px-4 py-3 font-normal">Orders</th>
                     <th className="px-4 py-3 font-normal">Dates and appointments</th>
-                    <th className="px-4 py-3 font-normal">Total</th>
+                    <th className="px-4 py-3 font-normal">Total to pay</th>
                     <th className="px-4 py-3 font-normal">Deposit</th>
-                    <th className="px-4 py-3 font-normal">Payments</th>
-                    <th className="px-4 py-3 font-normal">Balance</th>
+                    <th className="px-4 py-3 font-normal">Total paid (incl. deposit)</th>
+                    <th className="px-4 py-3 font-normal">Balance due</th>
                     <th className="px-4 py-3 font-normal">Open</th>
                   </tr>
                 </thead>
@@ -126,11 +137,14 @@ export default function AdminOverviewPage() {
                         <p className="mt-1 text-xs text-white/45">{[client.customerCode, client.email, client.phone].filter(Boolean).join(" · ") || "No contact yet"}</p>
                       </td>
                       <td className="px-4 py-4">
-                        <div className="space-y-2">
+                        <div className="space-y-3">
                           {client.orders.length === 0 ? <span className="text-white/35">No orders</span> : client.orders.map((order) => (
                             <div key={order.id}>
                               <Link href={`/admin/clients/${client.id}/orders/${order.id}`} className="hover:text-[#BDA055]">{orderLabel(order)}</Link>
-                              <div className="mt-1"><StatusChip status={order.status} /></div>
+                              <div className="mt-1 flex flex-wrap gap-1.5">
+                                <StatusChip status={order.status} />
+                                <PaymentChip status={order.paymentStatus} />
+                              </div>
                             </div>
                           ))}
                         </div>
@@ -149,15 +163,23 @@ export default function AdminOverviewPage() {
                         ))}
                         {client.orders.length === 0 && client.bookings.length === 0 ? "—" : null}
                       </td>
-                      <td className="px-4 py-4">{formatMoney(client.billed)}</td>
-                      <td className="px-4 py-4">{formatMoney(client.deposits)}</td>
-                      <td className="px-4 py-4">{formatMoney(client.payments)}</td>
-                      <td className="px-4 py-4 text-[#BDA055]">{formatMoney(client.outstanding)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">{clientMoney(client, client.billed)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">{clientMoney(client, client.deposits)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">{clientMoney(client, client.payments)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap text-[#BDA055]">{clientMoney(client, client.outstanding)}</td>
                       <td className="px-4 py-4">
-                        <div className="flex flex-col gap-2 text-[10px] tracking-[0.14em] uppercase">
+                        <div className="flex min-w-[8.5rem] flex-col gap-3 text-[10px] tracking-[0.14em] uppercase">
                           <Link href={`/admin/clients/${client.id}`} className="text-[#BDA055] hover:underline">Client</Link>
-                          {client.orders[0] ? <Link href={`/admin/clients/${client.id}/orders/${client.orders[0].id}`} className="text-white/60 hover:text-[#BDA055]">Order</Link> : null}
-                          {client.orders[0] ? <Link href={`/admin/clients/${client.id}/orders/${client.orders[0].id}/invoice`} className="text-white/60 hover:text-[#BDA055]">Invoice</Link> : null}
+                          {client.orders.map((order) => (
+                            <div key={order.id} className="flex flex-col gap-1">
+                              <Link href={`/admin/clients/${client.id}/orders/${order.id}`} className="whitespace-nowrap text-white/60 hover:text-[#BDA055]">
+                                {orderLabel(order)}
+                              </Link>
+                              <Link href={`/admin/clients/${client.id}/orders/${order.id}/invoice`} className="whitespace-nowrap text-white/60 hover:text-[#BDA055]">
+                                Invoice{order.invoiceNo ? ` ${order.invoiceNo}` : ""}
+                              </Link>
+                            </div>
+                          ))}
                         </div>
                       </td>
                     </tr>
@@ -177,16 +199,19 @@ export default function AdminOverviewPage() {
                   </div>
                   <p className="mt-1 text-sm text-white/45">{[client.customerCode, client.email, client.phone].filter(Boolean).join(" · ") || "No contact yet"}</p>
                   <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Total</dt><dd>{formatMoney(client.billed)}</dd></div>
-                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Deposit</dt><dd>{formatMoney(client.deposits)}</dd></div>
-                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Payments</dt><dd>{formatMoney(client.payments)}</dd></div>
-                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Balance</dt><dd className="text-[#BDA055]">{formatMoney(client.outstanding)}</dd></div>
+                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Total to pay</dt><dd>{clientMoney(client, client.billed)}</dd></div>
+                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Deposit</dt><dd>{clientMoney(client, client.deposits)}</dd></div>
+                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Total paid (incl. deposit)</dt><dd>{clientMoney(client, client.payments)}</dd></div>
+                    <div><dt className="text-[10px] tracking-[0.14em] uppercase text-white/35">Balance due</dt><dd className="text-[#BDA055]">{clientMoney(client, client.outstanding)}</dd></div>
                   </dl>
                   <div className="mt-4 space-y-2 text-sm text-white/70">
                     {client.orders.map((order) => (
                       <div key={order.id} className="border border-white/10 p-3">
                         <Link href={`/admin/clients/${client.id}/orders/${order.id}`} className="hover:text-[#BDA055]">{orderLabel(order)}</Link>
-                        <div className="mt-2"><StatusChip status={order.status} /></div>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          <StatusChip status={order.status} />
+                          <PaymentChip status={order.paymentStatus} />
+                        </div>
                         <p className="mt-2 text-xs text-white/50">
                           {[
                             order.consultationDate ? `Consult ${order.consultationDate}` : "",
@@ -196,7 +221,7 @@ export default function AdminOverviewPage() {
                           ].filter(Boolean).join(" · ") || "No dates yet"}
                         </p>
                         <p className="mt-1 text-xs text-white/50">
-                          {formatMoney(order.price)} · deposit {formatMoney(order.deposit)} · paid {formatMoney(order.paymentsReceived)} · {order.paidStatus}
+                          {formatMoney(order.price)} to pay · deposit {formatMoney(order.deposit)} · paid {formatMoney(order.paymentsReceived)} · balance {formatMoney(order.balance)}
                         </p>
                         <Link href={`/admin/clients/${client.id}/orders/${order.id}/invoice`} className="mt-2 inline-block text-[10px] tracking-[0.14em] uppercase text-[#BDA055]">Invoice {order.invoiceNo || ""}</Link>
                       </div>
@@ -218,7 +243,7 @@ export default function AdminOverviewPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border border-white/10 bg-white/[0.03] px-4 py-4">
-      <p className="text-[10px] tracking-[0.16em] uppercase text-white/40">{label}</p>
+      <p className="min-h-[2.4em] text-[10px] leading-snug tracking-[0.16em] uppercase text-white/40">{label}</p>
       <p className="mt-1 font-cinzel text-xl text-[#BDA055] sm:text-2xl">{value}</p>
     </div>
   );

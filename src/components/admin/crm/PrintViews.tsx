@@ -83,7 +83,7 @@ export function OrderCard({ clientId, orderId }: { clientId: string; orderId: st
       </section>
       {order.monogram.content ? <p className="mt-6 text-sm">Monogram: {order.monogram.content} · {order.monogram.font} · {order.monogram.color} · {order.monogram.position}</p> : null}
       {order.specialRequirements ? <p className="mt-4 text-sm"><strong>Special requirements. </strong>{order.specialRequirements}</p> : null}
-      <p className="mt-6 text-sm">Price {formatMoney(order.payment.price)} · Deposit {formatMoney(order.payment.deposit)} · Balance {formatMoney(orderBalance(order.payment))}</p>
+      <p className="mt-6 text-sm">Price {formatMoney(order.payment.price)} · Deposit {formatMoney(order.payment.deposit)} · Balance {formatMoney(orderBalance(order.payment, order.invoice?.amountPaid))}</p>
       <style>{`@media print { .no-print, nav, header { display: none !important } body { background: white } }`}</style>
     </article>
   );

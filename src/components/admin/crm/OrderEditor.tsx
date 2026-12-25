@@ -78,7 +78,7 @@ export function OrderEditor({
   const [actionError, setActionError] = useState("");
   const active = sections.find((item) => item.id === section) ?? sections[0];
   const missing = missingRequirements(order, clientName);
-  const balance = orderBalance(order.payment);
+  const balance = orderBalance(order.payment, order.invoice?.amountPaid);
   const agreement = agreementReadiness(order);
 
   const setHeader = (key: string, value: string) => onChange({ ...order, header: { ...order.header, [key]: value } });

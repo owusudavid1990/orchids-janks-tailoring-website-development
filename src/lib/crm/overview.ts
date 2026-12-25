@@ -9,14 +9,16 @@ import {
   londonToday,
   orderBalance,
   orderLabel,
+  resolvedPaidStatus,
   roundMoney,
+  totalPaidAmount,
   type BookingMatchInput,
   type CrmDocument,
   type Order,
   type PaidStatus,
 } from "./logic.ts";
 
-export type OverviewFilter = "all" | "upcoming" | "balance" | "paid";
+export type OverviewFilter = "all" | "upcoming" | "balance" | "partial" | "paid";
 
 export interface OverviewOrder {
   id: string;
@@ -32,6 +34,7 @@ export interface OverviewOrder {
   paymentsReceived: number | null;
   balance: number | null;
   paidStatus: PaidStatus;
+  paymentStatus: PaidStatus;
   invoiceNo: string;
 }
 
@@ -59,6 +62,7 @@ export interface OverviewClient {
   outstanding: number;
   hasUpcoming: boolean;
   hasBalance: boolean;
+  hasPartial: boolean;
   fullyPaid: boolean;
 }
 
@@ -98,19 +102,40 @@ function fittingDates(order: Order): string[] {
     .sort();
 }
 
-/** Money already taken: a saved invoice amount, otherwise the recorded deposit. */
+function liveOrders(orders: OverviewOrder[]): OverviewOrder[] {
+  return orders.filter((order) => order.status !== "cancelled");
+}
+
+function orderSettled(order: OverviewOrder): boolean {
+  return order.paymentStatus === "paid" || order.paidStatus === "paid" || (order.price != null && order.balance === 0);
+}
+
+/**
+ * Money already taken for this order.
+ * A paid order counts the full price. Otherwise the higher of the invoice
+ * amount paid and the recorded deposit is used, so a later invoice payment
+ * is included without adding the deposit twice.
+ */
 export function paymentsReceived(order: Order): number | null {
-  if (order.payment.paidStatus === "paid" && order.payment.price != null) return roundMoney(order.payment.price);
-  if (order.invoice?.amountPaid != null && Number.isFinite(order.invoice.amountPaid)) {
-    return roundMoney(order.invoice.amountPaid);
+  if (order.payment.paidStatus === "paid") {
+    if (order.payment.price != null && Number.isFinite(order.payment.price)) return roundMoney(order.payment.price);
+    const invoicePaid = order.invoice?.amountPaid;
+    const deposit = order.payment.deposit;
+    const hasInvoice = invoicePaid != null && Number.isFinite(invoicePaid);
+    const hasDeposit = deposit != null && Number.isFinite(deposit);
+    if (!hasInvoice && !hasDeposit) return 0;
+    return totalPaidAmount(order.payment, invoicePaid);
   }
-  if (order.payment.deposit != null && Number.isFinite(order.payment.deposit)) {
-    return roundMoney(order.payment.deposit);
-  }
-  return null;
+  const invoicePaid = order.invoice?.amountPaid;
+  const deposit = order.payment.deposit;
+  const hasInvoice = invoicePaid != null && Number.isFinite(invoicePaid);
+  const hasDeposit = deposit != null && Number.isFinite(deposit);
+  if (!hasInvoice && !hasDeposit) return null;
+  return totalPaidAmount(order.payment, invoicePaid);
 }
 
 export function summariseOverviewOrder(order: Order): OverviewOrder {
+  const invoicePaid = order.invoice?.amountPaid;
   return {
     id: order.id,
     type: order.type,
@@ -123,8 +148,9 @@ export function summariseOverviewOrder(order: Order): OverviewOrder {
     price: order.payment.price,
     deposit: order.payment.deposit,
     paymentsReceived: paymentsReceived(order),
-    balance: orderBalance(order.payment),
+    balance: orderBalance(order.payment, invoicePaid),
     paidStatus: order.payment.paidStatus,
+    paymentStatus: resolvedPaidStatus(order.payment, invoicePaid),
     invoiceNo: order.invoice?.invoiceNumber || order.invoiceNo || "",
   };
 }
@@ -161,10 +187,12 @@ export function buildOverviewClient(source: OverviewSourceClient, today = london
     }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 
-  const billed = roundMoney(orders.reduce((sum, order) => sum + (order.price ?? 0), 0));
-  const deposits = roundMoney(orders.reduce((sum, order) => sum + (order.deposit ?? 0), 0));
-  const payments = roundMoney(orders.reduce((sum, order) => sum + (order.paymentsReceived ?? 0), 0));
-  const outstanding = roundMoney(orders.reduce((sum, order) => sum + (order.balance ?? 0), 0));
+  const counted = liveOrders(orders);
+  const billed = roundMoney(counted.reduce((sum, order) => sum + (order.price ?? 0), 0));
+  const deposits = roundMoney(counted.reduce((sum, order) => sum + (order.deposit ?? 0), 0));
+  const payments = roundMoney(counted.reduce((sum, order) => sum + (order.paymentsReceived ?? 0), 0));
+  const outstanding = roundMoney(counted.reduce((sum, order) => sum + (order.balance ?? 0), 0));
+  const fullyPaid = counted.length > 0 && outstanding === 0 && counted.every(orderSettled);
   const client: OverviewClient = {
     id: source.id,
     firstName: source.firstName,
@@ -182,7 +210,8 @@ export function buildOverviewClient(source: OverviewSourceClient, today = london
     outstanding,
     hasUpcoming: false,
     hasBalance: outstanding > 0,
-    fullyPaid: billed > 0 && outstanding === 0 && orders.every((order) => order.status === "cancelled" || order.paidStatus === "paid" || (order.price != null && order.balance === 0)),
+    hasPartial: !fullyPaid && counted.some((order) => order.paymentStatus === "deposit" || (order.paymentsReceived ?? 0) > 0),
+    fullyPaid,
   };
   const until = addDays(today, 30);
   const dates = upcomingDates(client, today, until).sort();
@@ -207,6 +236,7 @@ export function overviewKpis(clients: OverviewClient[], today = londonToday()): 
 export function clientMatchesOverview(client: OverviewClient, query: string, filter: OverviewFilter): boolean {
   if (filter === "upcoming" && !client.hasUpcoming) return false;
   if (filter === "balance" && !client.hasBalance) return false;
+  if (filter === "partial" && !client.hasPartial) return false;
   if (filter === "paid" && !client.fullyPaid) return false;
   const needle = query.trim().toLowerCase();
   if (!needle) return true;

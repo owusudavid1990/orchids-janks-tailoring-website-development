@@ -155,7 +155,7 @@ export function buildTicket(order: Order, clientName: string): TicketModel {
       };
     });
 
-  const balance = orderBalance(order.payment);
+  const balance = orderBalance(order.payment, order.invoice?.amountPaid);
   if (order.payment.price != null) {
     rows.push({
       section: "Atelier",

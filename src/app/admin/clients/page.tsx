@@ -20,6 +20,7 @@ interface SummaryOrder {
   price: number | null;
   deposit: number | null;
   paidStatus: PaidStatus;
+  invoiceAmountPaid?: number | null;
 }
 interface ClientSummary {
   id: string;
@@ -93,7 +94,7 @@ export default function AdminClientsPage() {
 
   const summary = useMemo(() => {
     const orders = clients.flatMap((client) => client.orders);
-    const balance = orders.reduce((sum, order) => sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }) ?? 0), 0);
+    const balance = orders.reduce((sum, order) => order.status === "cancelled" ? sum : sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }, order.invoiceAmountPaid) ?? 0), 0);
     return {
       production: orders.filter((order) => order.status === "in_production").length,
       fittings: reminders.filter((reminder) => reminder.kind === "fitting" || reminder.kind === "booking").length,
@@ -230,7 +231,7 @@ export default function AdminClientsPage() {
           <div className="grid gap-3">
             {filtered.map((client) => {
               const open = client.orders.filter((order) => order.status !== "delivered" && order.status !== "cancelled");
-              const owed = client.orders.reduce((sum, order) => sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }) ?? 0), 0);
+              const owed = client.orders.reduce((sum, order) => order.status === "cancelled" ? sum : sum + (orderBalance({ currency: "GBP", price: order.price, deposit: order.deposit, paidStatus: order.paidStatus }, order.invoiceAmountPaid) ?? 0), 0);
               return (
                 <div key={client.id} className="flex flex-wrap items-start gap-4 border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-4">
                   <Link href={`/admin/clients/${client.id}`} className="flex min-w-0 flex-1 gap-4 transition hover:text-[#BDA055]">
