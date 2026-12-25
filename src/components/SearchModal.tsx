@@ -12,7 +12,7 @@ const pages = [
   { title: "Wedding Suits", href: "/wedding-suits", description: "Groom and groomsmen" },
   { title: "Corporate Tailoring", href: "/corporate-tailoring", description: "Tailoring for work" },
   { title: "Accessories", href: "/category", description: "Browse the collection" },
-  { title: "Work", href: "/work", description: "Our portfolio" },
+  { title: "Work", href: "/work", description: "How a garment is made" },
   { title: "Gallery", href: "/gallery", description: "Bespoke garments and client work" },
   { title: "Contact", href: "/contact", description: "Get in touch" },
   { title: "Book", href: "/book", description: "Schedule a fitting" },

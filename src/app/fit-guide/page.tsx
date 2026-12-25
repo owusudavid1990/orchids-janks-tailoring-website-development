@@ -308,7 +308,7 @@ export default function FitGuidePage() {
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden bg-charcoal">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_1541-1768955593954.jpeg?width=8000&height=8000&resize=contain"
+            src="/site/fit-guide-hero.webp"
             alt="Tailoring fabrics"
             className="w-full h-full object-cover opacity-40"
           />
@@ -375,6 +375,9 @@ export default function FitGuidePage() {
                     height={700}
                     className="w-full h-auto object-contain"
                   />
+                  <p className="text-center text-charcoal/60 text-xs mt-6">
+                    Tap or hover a measurement to see where it sits
+                  </p>
                 </div>
               </div>
 
@@ -391,6 +394,7 @@ export default function FitGuidePage() {
                       transition={{ delay: index * 0.05 }}
                       onMouseEnter={() => setHighlightShirt(m.id)}
                       onMouseLeave={() => setHighlightShirt(null)}
+                      onClick={() => setHighlightShirt(m.id)}
                       className={`p-4 border border-charcoal/10 dark:border-white/10 cursor-pointer transition-all ${
                         highlightShirt === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                       }`}
@@ -423,12 +427,12 @@ export default function FitGuidePage() {
                 <div className="lg:sticky lg:top-32 lg:self-start">
                   <div className="bg-secondary dark:bg-charcoal/20 p-8 lg:p-12">
                     <img 
-                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_1524-1768769948838.jpeg?width=8000&height=8000&resize=contain" 
+                      src="/site/fit-guide-trousers.webp"
                       alt="Trouser measurement guide showing waist, hip, thigh, knee, outseam, front rise, back rise, and hem measurements"
                       className="w-full max-w-[400px] mx-auto"
                     />
                     <p className="text-center text-charcoal/40 dark:text-white/40 text-xs mt-6">
-                      Hover over measurements to see where to measure
+                      Tap or hover a measurement to see where it sits
                     </p>
                   </div>
                 </div>
@@ -446,6 +450,7 @@ export default function FitGuidePage() {
                         transition={{ delay: index * 0.05 }}
                         onMouseEnter={() => setHighlightTrouser(m.id)}
                         onMouseLeave={() => setHighlightTrouser(null)}
+                        onClick={() => setHighlightTrouser(m.id)}
                         className={`p-4 border border-charcoal/10 dark:border-white/10 cursor-pointer transition-all ${
                           highlightTrouser === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                         }`}
@@ -478,12 +483,12 @@ export default function FitGuidePage() {
                 <div className="lg:sticky lg:top-32 lg:self-start">
                   <div className="bg-secondary dark:bg-charcoal/20 p-8 lg:p-12">
                     <img 
-                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/66a35657-54dd-40fc-bc1c-b2be802f78da/IMG_1526-1768769650418.jpeg?width=8000&height=8000&resize=contain" 
+                      src="/site/fit-guide-suit.webp"
                       alt="Suit measurement guide showing chest, waist, sleeve length, shoulder width, and other key measurements"
                       className="w-full max-w-[400px] mx-auto"
                     />
                     <p className="text-center text-charcoal/40 dark:text-white/40 text-xs mt-6">
-                      Hover over measurements to see where to measure
+                      Tap or hover a measurement to see where it sits
                     </p>
                   </div>
                 </div>
@@ -501,6 +506,7 @@ export default function FitGuidePage() {
                         transition={{ delay: index * 0.05 }}
                         onMouseEnter={() => setHighlightSuit(m.id)}
                         onMouseLeave={() => setHighlightSuit(null)}
+                        onClick={() => setHighlightSuit(m.id)}
                         className={`p-4 border border-charcoal/10 dark:border-white/10 cursor-pointer transition-all ${
                           highlightSuit === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                         }`}
@@ -628,17 +634,16 @@ export default function FitGuidePage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="font-cinzel text-2xl lg:text-3xl text-cream mb-4">
-              Need Help Measuring?
+              Need help measuring?
             </h2>
             <p className="text-cream/50 text-sm mb-8 max-w-md mx-auto">
-              Book a consultation and our expert tailors will take all measurements for you, 
-              ensuring the perfect fit every time.
+              Book a consultation and we will take the measurements for you.
             </p>
             <Link
               href="/book"
               className="inline-flex items-center gap-3 text-cream text-[11px] tracking-[0.2em] uppercase border border-cream/20 px-8 py-4 hover:bg-cream hover:text-charcoal transition-all duration-300"
             >
-              Book Consultation
+              Book a consultation
               <ArrowRight size={14} />
             </Link>
           </motion.div>

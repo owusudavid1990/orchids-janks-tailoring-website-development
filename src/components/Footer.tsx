@@ -29,8 +29,8 @@ export function Footer() {
                 className="h-16 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="text-sm leading-relaxed text-cream/50 mb-6">
-              Bespoke tailoring for the modern gentleman. Precision and craft.
+            <p className="text-sm leading-relaxed text-cream/70 mb-6">
+              Bespoke and made-to-measure tailoring in London. We travel to you or arrange a meeting point.
             </p>
             <div className="flex items-center gap-4 mt-auto">
               <a href="https://www.instagram.com/official_janks.tailoring?igsh=azNjdnkzYXU0Mm1h&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Instagram" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
@@ -70,7 +70,7 @@ export function Footer() {
                 { label: "Book", href: "/book" },
               ].map(({ label, href }) => (
                 <li key={label}>
-                  <Link href={href} className="text-[11px] tracking-[0.15em] uppercase text-cream/50 hover:text-cream transition-colors duration-300">
+                  <Link href={href} className="text-[11px] tracking-[0.15em] uppercase text-cream/70 hover:text-cream transition-colors duration-300">
                     {label}
                   </Link>
                 </li>
@@ -83,17 +83,17 @@ export function Footer() {
             <span className="text-[10px] tracking-[0.25em] uppercase text-cream/30 block mb-5">Contact</span>
             <ul className="space-y-3">
               <li>
-                <a href="mailto:jankstailoring@gmail.com" className="text-[11px] tracking-[0.15em] uppercase text-cream/50 hover:text-cream transition-colors duration-300">
+                <a href="mailto:jankstailoring@gmail.com" className="text-[11px] tracking-[0.15em] uppercase text-cream/70 hover:text-cream transition-colors duration-300">
                   Email Us
                 </a>
               </li>
               <li>
-                <a href="tel:+447565533096" className="text-[11px] tracking-[0.15em] uppercase text-cream/50 hover:text-cream transition-colors duration-300">
+                <a href="tel:+447565533096" className="text-[11px] tracking-[0.15em] uppercase text-cream/70 hover:text-cream transition-colors duration-300">
                   +44 7565 533096
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="text-[11px] tracking-[0.15em] uppercase text-cream/50 hover:text-cream transition-colors duration-300">
+                <Link href="/contact" className="text-[11px] tracking-[0.15em] uppercase text-cream/70 hover:text-cream transition-colors duration-300">
                   Send a Message
                 </Link>
               </li>
@@ -103,12 +103,12 @@ export function Footer() {
           {/* Col 4 — Registered office. Not a shop, and there are no opening hours. */}
           <div>
             <span className="text-[10px] tracking-[0.25em] uppercase text-cream/30 block mb-5">Registered Office</span>
-            <address className="not-italic text-[11px] leading-relaxed text-cream/50">
+            <address className="not-italic text-[11px] leading-relaxed text-cream/70">
               JANKS TAILORING LTD<br />
               3rd Floor, 86–90 Paul Street<br />
               London EC2A 4NE
             </address>
-            <p className="text-[11px] text-cream/30 mt-4 leading-relaxed">
+            <p className="text-[11px] text-cream/60 mt-4 leading-relaxed">
               This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
             </p>
           </div>
@@ -135,7 +135,7 @@ export function Footer() {
           {/* Registered details on every page — Google Merchant Center looks
               for clear identification of who is behind the store, and it was
               previously only on the policy pages */}
-          <p className="text-[10px] tracking-[0.1em] uppercase text-cream/30 leading-relaxed">
+          <p className="text-[10px] tracking-[0.1em] uppercase text-cream/60 leading-relaxed">
             &copy; {new Date().getFullYear()} JANKS TAILORING LTD · London
             <br />
             <span className="normal-case tracking-normal">
@@ -152,7 +152,7 @@ export function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="text-[10px] tracking-[0.1em] uppercase text-cream/30 hover:text-cream/60 transition-colors duration-300"
+                className="text-[10px] tracking-[0.1em] uppercase text-cream/60 hover:text-cream transition-colors duration-300"
               >
                 {label}
               </Link>

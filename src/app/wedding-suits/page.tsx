@@ -92,7 +92,7 @@ export default function WeddingSuitsPage() {
               href="/book"
               className="inline-flex items-center justify-center gap-3 bg-gold text-charcoal text-xs leading-snug px-8 py-4 hover:bg-cream transition-colors"
             >
-              Book a private consultation. We travel to you or arrange a meeting point.
+              Book a consultation
               <ArrowRight size={14} />
             </Link>
             <Link

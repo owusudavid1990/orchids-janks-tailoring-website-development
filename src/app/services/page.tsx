@@ -215,8 +215,7 @@ export default function ServicesPage() {
               Bespoke & Made-to-Measure Tailoring in London
             </h1>
             <p className="text-cream/70 max-w-xl leading-relaxed text-lg">
-              Three approaches to the same intention — a garment that fits you,
-              by people who will tell you the truth about what suits you.
+              Three ways to get a garment that fits you. We will tell you clearly what suits you.
             </p>
           </motion.div>
         </div>
@@ -353,7 +352,7 @@ export default function ServicesPage() {
               What We Make
             </span>
             <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal dark:text-white leading-[1.1] max-w-xl">
-              Book Appointment
+              What we make
             </h2>
             <p className="text-charcoal/60 dark:text-white/50 text-sm mt-6 max-w-xl leading-relaxed">
               For a wedding, see{" "}

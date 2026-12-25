@@ -266,7 +266,9 @@ export function Navigation() {
                 <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-charcoal/5 dark:bg-white/5"
-                aria-label="Toggle menu">
+                aria-label="Toggle menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu">
 
                   {isOpen ? <X size={18} className="text-charcoal dark:text-white" /> : <Menu size={18} className="text-charcoal dark:text-white" />}
                 </button>
@@ -292,6 +294,7 @@ export function Navigation() {
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", damping: 28, stiffness: 220 }}
+                id="mobile-menu"
                 className="xl:hidden fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-black z-50 flex flex-col"
               >
                 {/* Header */}
