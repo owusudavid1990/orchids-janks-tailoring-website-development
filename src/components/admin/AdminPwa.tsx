@@ -1,12 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Download, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
+
+interface AdminPwaContextValue {
+  standalone: boolean;
+  ready: boolean;
+  showTip: boolean;
+  setShowTip: (value: boolean) => void;
+  install: () => Promise<void>;
+}
+
+const AdminPwaContext = createContext<AdminPwaContextValue | null>(null);
 
 function isStandaloneDisplay() {
   if (typeof window === "undefined") return false;
@@ -30,7 +41,11 @@ function installTip() {
   return "In Edge or Chrome, use the install icon in the address bar, or open the browser menu and choose Install JANKS Tailoring Admin. Then pin it to the taskbar.";
 }
 
-export function AdminPwa() {
+function pageHasAdminTabs(pathname: string | null) {
+  return pathname === "/admin" || pathname === "/admin/clients" || pathname === "/admin/bookings";
+}
+
+export function AdminPwaProvider({ children }: { children: React.ReactNode }) {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [standalone, setStandalone] = useState(false);
   const [showTip, setShowTip] = useState(false);
@@ -68,34 +83,47 @@ export function AdminPwa() {
     };
   }, []);
 
-  if (!ready || standalone) return null;
+  const value = useMemo<AdminPwaContextValue>(() => ({
+    standalone,
+    ready,
+    showTip,
+    setShowTip,
+    install: async () => {
+      if (!deferredPrompt) {
+        setShowTip(true);
+        return;
+      }
+      await deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      setDeferredPrompt(null);
+      if (outcome === "accepted") {
+        setStandalone(true);
+        setShowTip(false);
+      }
+    },
+  }), [deferredPrompt, ready, showTip, standalone]);
 
-  const handleInstall = async () => {
-    if (!deferredPrompt) {
-      setShowTip(true);
-      return;
-    }
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    setDeferredPrompt(null);
-    if (outcome === "accepted") {
-      setStandalone(true);
-      setShowTip(false);
-    }
-  };
+  return <AdminPwaContext.Provider value={value}>{children}</AdminPwaContext.Provider>;
+}
+
+export function AdminInstallButton({ tipPlacement = "below" }: { tipPlacement?: "above" | "below" }) {
+  const ctx = useContext(AdminPwaContext);
+  if (!ctx?.ready || ctx.standalone) return null;
 
   return (
-    <header className="no-print pointer-events-none fixed right-3 top-[5.5rem] z-40 flex max-w-[min(calc(100%-1.5rem),20rem)] flex-col items-end gap-2 xl:top-[7.5rem]">
-      {showTip ? (
+    <div className="no-print relative flex flex-col items-end gap-2">
+      {ctx.showTip ? (
         <div
           role="status"
-          className="pointer-events-auto border border-white/10 bg-[#111111] px-3 py-2.5 text-[11px] leading-relaxed text-white/70 shadow-xl"
+          className={`absolute right-0 z-50 w-[min(18rem,calc(100vw-2rem))] border border-white/10 bg-[#111111] px-3 py-2.5 text-[11px] leading-relaxed text-white/70 shadow-xl ${
+            tipPlacement === "above" ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
         >
           <div className="flex items-start gap-2">
             <p>{installTip()}</p>
             <button
               type="button"
-              onClick={() => setShowTip(false)}
+              onClick={() => ctx.setShowTip(false)}
               className="mt-0.5 shrink-0 text-white/40 transition-colors hover:text-white"
               aria-label="Dismiss install tip"
             >
@@ -106,12 +134,25 @@ export function AdminPwa() {
       ) : null}
       <button
         type="button"
-        onClick={handleInstall}
-        className="pointer-events-auto inline-flex items-center gap-1.5 border border-[#BDA055]/45 bg-[#070707]/92 px-3 py-2 text-[10px] tracking-[0.16em] uppercase text-[#BDA055] shadow-lg backdrop-blur-sm transition-colors hover:border-[#BDA055] hover:text-[#D1BC85]"
+        onClick={() => { void ctx.install(); }}
+        className="inline-flex items-center gap-1.5 border border-[#BDA055]/45 bg-[#070707]/92 px-3 py-2 text-[10px] tracking-[0.16em] uppercase text-[#BDA055] transition-colors hover:border-[#BDA055] hover:text-[#D1BC85]"
       >
         <Download size={12} aria-hidden="true" />
         Install App
       </button>
+    </div>
+  );
+}
+
+export function AdminPwa() {
+  const pathname = usePathname();
+  if (pageHasAdminTabs(pathname)) return null;
+
+  return (
+    <header className="no-print pointer-events-none fixed bottom-4 left-3 z-40">
+      <div className="pointer-events-auto">
+        <AdminInstallButton tipPlacement="above" />
+      </div>
     </header>
   );
 }

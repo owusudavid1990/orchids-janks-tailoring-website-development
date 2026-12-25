@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { AdminPwa } from "@/components/admin/AdminPwa";
+import { AdminPwa, AdminPwaProvider } from "@/components/admin/AdminPwa";
 
 export const viewport: Viewport = {
   themeColor: "#070707",
@@ -39,8 +39,12 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
-      <AdminPwa />
+      {/* Chrome requires the manifest link in <head>. Next can stream metadata into the body in some renders. */}
+      <link rel="manifest" href="/admin-manifest.webmanifest" />
+      <AdminPwaProvider>
+        {children}
+        <AdminPwa />
+      </AdminPwaProvider>
     </>
   );
 }

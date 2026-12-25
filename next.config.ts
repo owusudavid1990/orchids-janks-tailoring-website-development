@@ -6,6 +6,9 @@ const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV === "development",
   register: true,
+  // Keep the admin worker and manifest off the storefront precache so updates
+  // are not served stale from the site-wide service worker.
+  publicExcludes: ["!noprecache/**/*", "!admin-sw.js", "!admin-manifest.webmanifest"],
   skipWaiting: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
