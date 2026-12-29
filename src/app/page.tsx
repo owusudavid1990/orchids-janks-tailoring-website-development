@@ -2,39 +2,17 @@ import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import HomeClient from "./HomeClient";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
 
 // The interactive homepage lives in HomeClient (a client component). This thin
 // server wrapper exists so the homepage can export its own metadata and an
 // explicit canonical URL, which a "use client" file cannot do.
-export const metadata: Metadata = {
-  title: { absolute: "JANKS Tailoring | Bespoke Menswear & Garment Construction" },
-  description:
-    "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
-  alternates: { canonical: "https://jankstailoring.com" },
-  openGraph: {
-    type: "website",
-    siteName: "JANKS Tailoring",
-    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
-    description:
-      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
-    url: "https://jankstailoring.com",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "JANKS Tailoring — bespoke menswear, London",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
-    description:
-      "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
-    images: ["/og-image.jpg"],
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 // Checked at build time: the hero video only renders if the file actually exists,
 // so dropping public/hero-video.mp4 in and redeploying activates it without a 404 in between.

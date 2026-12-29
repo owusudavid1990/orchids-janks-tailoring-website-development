@@ -6,9 +6,7 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 import { FaGoogle } from "react-icons/fa";
 import { FaPinterest, FaTiktok } from "react-icons/fa6";
 import { PaymentBadge } from "./PaymentBadge";
-
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=JANKs+Tailoring+Ltd&stick=H4sIAAAAAAAA_-NgU1I1qDBKSjVJMjFPTE4xSLY0TLG0AgqZp5lYGhmkmVgkJhulJqUsYhX2cvTzLlYISczMyS_KzEtX8ClJAQA3caGpPwAAAA&hl=en&mat=CfjY04Q8A3VoElcBa0lj_2-1xkZaWdK2hWEBRfOhXnKMbKoxnvLfRYpcnV7okVUNwXUQtoe2Q0bV3y-0GiDWoL1r5uN23qyWBclJCLvMxWr5ygL-Y2bkOJ7Q52UEStMezJc&authuser=0";
+import { GOOGLE_REVIEWS_URL, SHOP_URL } from "@/lib/seo";
 
 export function Footer() {
   return (
@@ -33,10 +31,10 @@ export function Footer() {
               Bespoke and made-to-measure tailoring in London. We travel to you or arrange a meeting point.
             </p>
             <div className="flex items-center gap-4 mt-auto">
-              <a href="https://www.instagram.com/official_janks.tailoring?igsh=azNjdnkzYXU0Mm1h&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Instagram" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
+              <a href="https://www.instagram.com/official_janks.tailoring" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Instagram" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
                 <Instagram size={17} />
               </a>
-              <a href="https://youtube.com/@jankstailoring?si=FEwqqKDFy-IdMElm" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on YouTube" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
+              <a href="https://www.youtube.com/@jankstailoring" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on YouTube" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
                 <Youtube size={17} />
               </a>
               <a href="https://www.facebook.com/profile.php?id=100054995383463" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Facebook" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
@@ -64,6 +62,7 @@ export function Footer() {
                 { label: "Corporate", href: "/corporate-tailoring" },
                 { label: "Work", href: "/work" },
                 { label: "Fit Guide", href: "/fit-guide" },
+                { label: "Style Academy", href: "/style-guide" },
                 { label: "Gallery", href: "/gallery" },
                 { label: "About", href: "/about" },
                 { label: "Accessories", href: "/category" },
@@ -126,7 +125,7 @@ export function Footer() {
         <div className="mt-16 pt-8 border-t border-cream/10">
           <p className="text-[11px] leading-relaxed text-cream/40 max-w-3xl mb-6">
             jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at{" "}
-            <a href="https://shop.jankstailoring.com" className="underline underline-offset-2 hover:text-cream transition-colors">
+            <a href={SHOP_URL} className="underline underline-offset-2 hover:text-cream transition-colors">
               shop.jankstailoring.com
             </a>
             .

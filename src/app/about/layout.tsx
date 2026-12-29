@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About JANKS Tailoring | Bespoke Menswear",
-  description: "Meet Kwaku Acheampong and JANKS Tailoring, a private appointment-only tailor in London. We travel to you or arrange a meeting point.",
-  alternates: { canonical: "https://jankstailoring.com/about" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About JANKS Tailoring | Bespoke Menswear London",
+  description:
+    "Meet Kwaku Acheampong and JANKS Tailoring, a private appointment-only tailor in London. We travel to you or arrange a meeting point.",
+  path: "/about",
+});
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
+      {children}
+    </>
+  );
 }

@@ -11,6 +11,15 @@ import { ShopifyCartProvider } from "@/lib/shopify-cart-context";
 import { PWAInstallBanner } from "@/components/PWAInstallBanner";
 import { MetaPixel } from "@/components/MetaPixel";
 import { ADMIN_THEME_BOOTSTRAP } from "@/lib/admin-theme";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  BRAND,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_URL,
+  sitewideJsonLd,
+} from "@/lib/seo";
 
 // Self-hosted (no request to fonts.googleapis.com, so nothing blocks first paint and
 // no visitor IPs are sent to Google). Same two typefaces the site already used;
@@ -42,25 +51,22 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-const SITE_DESCRIPTION = "Bespoke suits and made-to-measure tailoring in London. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.";
-const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "JANKS Tailoring — bespoke menswear, London" };
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jankstailoring.com"),
-  title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
-  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "JANKS Tailoring",
-    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
-    description: SITE_DESCRIPTION,
-    url: "https://jankstailoring.com",
+    siteName: BRAND,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "JANKS Tailoring | Bespoke Menswear & Garment Construction",
-    description: SITE_DESCRIPTION,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [OG_IMAGE.url],
   },
   manifest: "/manifest.json",
@@ -98,56 +104,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Business identity for crawlers. ProfessionalService, not a storefront.
-// The PostalAddress node below is left unchanged on CEO instruction.
-// There are no opening hours and no geo coordinates for a premises.
-const BUSINESS_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "JANKS Tailoring",
-  "legalName": "JANKS TAILORING LTD",
-  "identifier": {
-    "@type": "PropertyValue",
-    "name": "Companies House number",
-    "value": "16870658",
-  },
-  "url": "https://jankstailoring.com",
-  "logo": "https://jankstailoring.com/janks-logo.webp",
-  "image": "https://jankstailoring.com/og-image.jpg",
-  "telephone": "+447565533096",
-  "email": "jankstailoring@gmail.com",
-  "description": "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments and kaftans. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Every order is delivered.",
-  "address": {
-    "@type": "PostalAddress",
-    "name": "Registered office",
-    "streetAddress": "3rd Floor, 86-90 Paul Street",
-    "addressLocality": "London",
-    "postalCode": "EC2A 4NE",
-    "addressCountry": "GB",
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "United Kingdom",
-  },
-  "publicAccess": false,
-  "sameAs": [
-    "https://www.instagram.com/official_janks.tailoring",
-    "https://youtube.com/@jankstailoring",
-    "https://www.facebook.com/profile.php?id=100054995383463",
-    "https://www.tiktok.com/@janks.tailoring",
-    "https://www.pinterest.com/JanksTailoring/",
-  ],
-};
-
-const WEBSITE_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "JANKS Tailoring",
-  "url": "https://jankstailoring.com",
-  "inLanguage": "en-GB",
-  "publisher": { "@type": "Organization", "name": "JANKS Tailoring" },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -163,14 +119,7 @@ export default function RootLayout({
         {/* Business identity structured data */}
         {/* Plain <script> tags (not next/script) so the structured data is present in the
             server-rendered HTML that crawlers and validators read, not injected after load. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS_JSON_LD) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
-        />
+        <JsonLd data={sitewideJsonLd()} />
         {/* Google tag (gtag.js). GT-T5JXSJML is the connected tag shared with
             the Shopify shop; it sends hits to GA4 G-HFWSNXJXKH and Ads
             AW-18336841812. Configure only this ID so page views are not counted twice. */}

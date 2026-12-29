@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book a Bespoke Tailoring Consultation in London | JANKS",
-  description: "Book a bespoke or made-to-measure consultation with JANKS Tailoring in London. We travel to you or arrange a meeting point.",
-  alternates: { canonical: "https://jankstailoring.com/book" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Book a Made-to-Measure Consultation in London | JANKS Tailoring",
+  description:
+    "Book a bespoke or made-to-measure consultation with JANKS Tailoring in London. We travel to you or arrange a meeting point.",
+  path: "/book",
+});
 
 export default function BookLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Book", path: "/book" }])} />
+      {children}
+    </>
+  );
 }

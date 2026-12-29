@@ -3,14 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { ArrowRight } from "lucide-react";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Corporate Tailoring in London | JANKS Tailoring",
   description:
-    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Every order is delivered.",
-  alternates: { canonical: "https://jankstailoring.com/corporate-tailoring" },
-};
+    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
+  path: "/corporate-tailoring",
+});
 
 const offerings = [
   {
@@ -33,6 +36,21 @@ const offerings = [
 export default function CorporateTailoringPage() {
   return (
     <main className="min-h-screen bg-cream dark:bg-black">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Corporate tailoring", path: "/corporate-tailoring" },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Corporate tailoring in London",
+          description:
+            "Corporate tailoring from JANKS Tailoring. Bespoke and made-to-measure suits for work, by appointment in London.",
+          path: "/corporate-tailoring",
+          serviceType: "Corporate tailoring",
+        })}
+      />
       <Navigation />
 
       <section className="relative min-h-[70vh] flex items-end overflow-hidden">
@@ -99,10 +117,18 @@ export default function CorporateTailoringPage() {
               All services
               <ArrowRight size={14} />
             </Link>
+            <Link
+              href="/wedding-suits"
+              className="inline-flex items-center justify-center gap-3 border border-cream/20 text-cream text-xs leading-snug px-8 py-4 hover:border-gold hover:text-gold transition-colors"
+            >
+              Wedding suits
+              <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       </section>
 
+      <RelatedLinks current="/corporate-tailoring" />
       <Footer />
     </main>
   );

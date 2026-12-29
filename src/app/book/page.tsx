@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { Check, CalendarDays } from "lucide-react";
 import { trackLead } from "@/lib/meta-events";
@@ -248,7 +249,7 @@ export default function BookPage() {
           {step === 1 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
               <h2 className="font-cinzel text-2xl lg:text-3xl mb-2">Choose a service</h2>
-              <p className="text-white/70 text-sm mb-8">Choose the service you would like to book. New to this?{" "}<Link href="/fit-guide" className="underline underline-offset-4 hover:text-white transition-colors">Read how we measure and fit</Link>.</p>
+              <p className="text-white/70 text-sm mb-8">Choose the service you would like to book. New to this?{" "}<Link href="/fit-guide" className="underline underline-offset-4 hover:text-white transition-colors">Read how we measure and fit</Link>. For a wedding, see{" "}<Link href="/wedding-suits" className="underline underline-offset-4 hover:text-white transition-colors">wedding suits</Link>. For work, see{" "}<Link href="/corporate-tailoring" className="underline underline-offset-4 hover:text-white transition-colors">corporate tailoring</Link>.</p>
 
               <div className="space-y-3">
                 {SERVICES.map((s) => (
@@ -430,6 +431,7 @@ export default function BookPage() {
         </div>
       </section>
 
+      <RelatedLinks current="/book" dark />
       <Footer />
     </main>
   );

@@ -11,12 +11,9 @@ import { escapeHtml } from "@/lib/validation";
 import { buildIcs, calendarLinkFor, formatBookingWhen, type CalendarEvent } from "@/lib/calendar";
 import { BUSINESS, SERVICES, FIELDS, type CalendarChoice } from "@/config/booking-form";
 import { customerFooterHtml, customerFooterText } from "@/lib/email-footer";
+import { GOOGLE_REVIEWS_URL } from "@/lib/seo";
 
 const GOLD = "#BDA055";
-
-// Same listing used on the site's own footer/homepage "Read Our Reviews on Google" links
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=JANKs+Tailoring+Ltd&stick=H4sIAAAAAAAA_-NgU1I1qDBKSjVJMjFPTE4xSLY0TLG0AgqZp5lYGhmkmVgkJhulJqUsYhX2cvTzLlYISczMyS_KzEtX8ClJAQA3caGpPwAAAA&hl=en&mat=CfjY04Q8A3VoElcBa0lj_2-1xkZaWdK2hWEBRfOhXnKMbKoxnvLfRYpcnV7okVUNwXUQtoe2Q0bV3y-0GiDWoL1r5uN23qyWBclJCLvMxWr5ygL-Y2bkOJ7Q52UEStMezJc&authuser=0";
 
 export interface BookingEmailData {
   reference: string;

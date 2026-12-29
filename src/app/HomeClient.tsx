@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
 import { HomeHero } from "@/components/HomeHero";
 import { ArrowRight, Star, Check } from "lucide-react";
+import { GOOGLE_REVIEWS_URL } from "@/lib/seo";
 
 const services = [
   {
@@ -63,9 +64,6 @@ const stats = [
 
 // The hero video is optional. page.tsx passes its URL only when public/hero-video.mp4
 // exists, so a missing file no longer causes a 404 request on every visit.
-
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=JANKs+Tailoring+Ltd&stick=H4sIAAAAAAAA_-NgU1I1qDBKSjVJMjFPTE4xSLY0TLG0AgqZp5lYGhmkmVgkJhulJqUsYhX2cvTzLlYISczMyS_KzEtX8ClJAQA3caGpPwAAAA&hl=en&mat=CfjY04Q8A3VoElcBa0lj_2-1xkZaWdK2hWEBRfOhXnKMbKoxnvLfRYpcnV7okVUNwXUQtoe2Q0bV3y-0GiDWoL1r5uN23qyWBclJCLvMxWr5ygL-Y2bkOJ7Q52UEStMezJc&authuser=0";
 
 export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo?: string | null }) {
   const [tIndex, setTIndex] = useState(0);
@@ -125,9 +123,12 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             </Link>
           </div>
           <ShopifyProductGrid collectionId="687019229529" />
-          <div className="mt-10 lg:hidden">
+          <div className="mt-10 lg:hidden flex flex-wrap gap-4">
             <Link href="/category" className="inline-flex items-center gap-3 border border-charcoal/20 hover:border-gold hover:text-gold text-charcoal text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300">
               View all <ArrowRight size={12} />
+            </Link>
+            <Link href="/wedding-suits" className="inline-flex items-center gap-3 border border-charcoal/20 hover:border-gold hover:text-gold text-charcoal text-[11px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300">
+              Wedding suits <ArrowRight size={12} />
             </Link>
           </div>
         </div>
@@ -142,9 +143,14 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Services</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">What We Create</h2>
             </div>
-            <Link href="/services" className="hidden lg:inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors duration-300">
-              All Services <ArrowRight size={12} />
-            </Link>
+            <div className="hidden lg:flex items-center gap-6">
+              <Link href="/wedding-suits" className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors duration-300">
+                Wedding suits <ArrowRight size={12} />
+              </Link>
+              <Link href="/services" className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/40 hover:text-charcoal transition-colors duration-300">
+                All Services <ArrowRight size={12} />
+              </Link>
+            </div>
           </div>
         </div>
 

@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductAddToCart } from "@/components/ProductAddToCart";
 import { fetchProductByHandle } from "@/lib/shopify-storefront";
+import { BRAND, OG_IMAGE, shopProductUrl } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ handle: string }>;
@@ -22,22 +23,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? product.descriptionHtml.replace(/<[^>]*>/g, "").slice(0, 160)
     : `${product.title} by JANKS Tailoring. Ready-to-wear accessories, delivered to you.`;
 
+  // These pages reuse the Shopify catalogue already sold at shop.jankstailoring.com.
+  // Canonical to the shop URL so Google does not treat the two as competing copies.
+  const canonical = shopProductUrl(product.handle);
+
   return {
     title: `${product.title} | JANKS Tailoring`,
     description: plainDescription,
-    alternates: { canonical: `https://jankstailoring.com/products/${product.handle}` },
+    alternates: { canonical },
     openGraph: {
       title: product.title,
       description: plainDescription,
-      url: `https://jankstailoring.com/products/${product.handle}`,
-      siteName: "JANKS Tailoring",
-      images: product.images[0]?.url ? [{ url: product.images[0].url }] : undefined,
+      url: canonical,
+      siteName: BRAND,
+      images: product.images[0]?.url ? [{ url: product.images[0].url }] : [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: product.title,
       description: plainDescription,
-      images: product.images[0]?.url ? [product.images[0].url] : undefined,
+      images: product.images[0]?.url ? [product.images[0].url] : [OG_IMAGE.url],
     },
   };
 }
@@ -64,7 +69,7 @@ export default async function ProductPage({ params }: Props) {
     brand: { "@type": "Brand", name: "JANKS Tailoring" },
     offers: {
       "@type": "Offer",
-      url: `https://jankstailoring.com/products/${product.handle}`,
+      url: shopProductUrl(product.handle),
       priceCurrency: lowestVariant.price.currencyCode,
       price: lowestVariant.price.amount,
       availability: inStock

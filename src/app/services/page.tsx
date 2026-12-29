@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { ArrowRight, Plus, Minus } from "lucide-react";
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -359,6 +360,10 @@ export default function ServicesPage() {
               <Link href="/wedding-suits" className="underline hover:text-gold">wedding suits</Link>.
               For work, see{" "}
               <Link href="/corporate-tailoring" className="underline hover:text-gold">corporate tailoring</Link>.
+              {" "}
+              <Link href="/fit-guide" className="underline hover:text-gold">Fit guide</Link>
+              {" · "}
+              <Link href="/style-guide" className="underline hover:text-gold">Style Academy</Link>.
             </p>
           </motion.div>
 
@@ -547,6 +552,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <RelatedLinks current="/services" />
       <Footer />
     </main>
   );

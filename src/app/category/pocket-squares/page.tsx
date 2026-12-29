@@ -5,14 +5,15 @@ import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
 import Link from "next/link";
 import { FadeIn } from "@/components/FadeIn";
 import { fetchCollection, toCollectionGid } from "@/lib/shopify-storefront";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600; // refresh product data hourly
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pocket Square Collection | JANKS Tailoring",
   description: "Pocket squares, ready to ship, from JANKS Tailoring.",
-  alternates: { canonical: "https://jankstailoring.com/category/pocket-squares" },
-};
+  path: "/category/pocket-squares",
+});
 
 export default async function PocketSquaresCollectionPage() {
   const products = await fetchCollection(toCollectionGid("698171883865")).catch(() => []);
