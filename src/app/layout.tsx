@@ -171,9 +171,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
         />
-        {/* Google tag (gtag.js) */}
+        {/* Google tag (gtag.js). GT-T5JXSJML is the connected tag shared with
+            the Shopify shop; it sends hits to GA4 G-HFWSNXJXKH and Ads
+            AW-18336841812. Configure only this ID so page views are not counted twice. */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-HFWSNXJXKH"
+          src="https://www.googletagmanager.com/gtag/js?id=GT-T5JXSJML"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -181,7 +183,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-HFWSNXJXKH');
+            gtag('config', 'GT-T5JXSJML');
           `}
         </Script>
         {/* Meta Pixel (Facebook & Instagram ads) */}
