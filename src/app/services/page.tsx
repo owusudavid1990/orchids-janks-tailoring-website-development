@@ -117,25 +117,21 @@ const offerings = [
 /* ── How a commission runs ────────────────────────────────────────────────── */
 const process = [
   {
-    step: "01",
     title: "Consultation",
     body: "We talk through the occasion, your wardrobe and what you want the garment to do. We travel to you or arrange a meeting point. You're under no obligation to proceed.",
     image: "/work-consultation.jpeg",
   },
   {
-    step: "02",
     title: "Measure & Cloth",
     body: "Measurements are taken and the cloth, lining and details are chosen together. A 70% deposit is taken before work begins.",
     image: "/work-measurements.jpeg",
   },
   {
-    step: "03",
     title: "Fittings",
     body: "The garment is fitted on you and adjusted — on your body, not a mannequin. Private fittings can be arranged at your home or office.",
     image: "/work-first-fitting.jpeg",
   },
   {
-    step: "04",
     title: "Delivery",
     body: "Every order is delivered. Free UK delivery on orders of £50 and over. Allow four to six weeks from the first measurement.",
     image: "/work-final-fitting.webp",
@@ -229,13 +225,12 @@ export default function ServicesPage() {
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <ul className="flex items-center gap-6 sm:gap-10 overflow-x-auto py-4">
-            {collections.map((c, i) => (
+            {collections.map((c) => (
               <li key={c.id} className="shrink-0">
                 <a
                   href={`#${c.id}`}
-                  className="group flex items-baseline gap-2 text-[11px] tracking-[0.22em] uppercase text-charcoal/50 dark:text-white/50 hover:text-charcoal dark:hover:text-white transition-colors"
+                  className="group flex items-baseline text-[11px] tracking-[0.22em] uppercase text-charcoal/50 dark:text-white/50 hover:text-charcoal dark:hover:text-white transition-colors"
                 >
-                  <span className="text-gold">0{i + 1}</span>
                   {c.title}
                 </a>
               </li>
@@ -260,16 +255,6 @@ export default function ServicesPage() {
                 index !== collections.length - 1 ? "mb-24 lg:mb-36" : ""
               }`}
             >
-              {/* Oversized numeral, sitting behind everything as a watermark */}
-              <span
-                aria-hidden
-                className={`pointer-events-none absolute -top-8 lg:-top-16 hidden sm:block font-cinzel text-[120px] lg:text-[220px] leading-none text-charcoal/[0.05] dark:text-white/[0.05] select-none ${
-                  flipped ? "right-6 lg:right-16" : "left-6 lg:left-16"
-                }`}
-              >
-                0{index + 1}
-              </span>
-
               <div className="relative max-w-[1500px] mx-auto lg:grid lg:grid-cols-12 lg:items-center">
                 {/* Image — runs wide, to the edge of the page on its own side */}
                 {/* Both cells are pinned to row 1 — without that, grid
@@ -436,7 +421,7 @@ export default function ServicesPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {process.map((p, i) => (
               <motion.div
-                key={p.step}
+                key={p.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -450,9 +435,6 @@ export default function ServicesPage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-4 left-4 font-cinzel text-2xl text-cream drop-shadow-lg">
-                    {p.step}
-                  </span>
                 </div>
                 <h3 className="font-cinzel text-xl text-charcoal dark:text-white mb-3">
                   {p.title}

@@ -229,19 +229,15 @@ export default function BookPage() {
         </div>
 
         <div className="bg-black text-white px-6 lg:px-16 py-20 lg:py-32">
-          {/* Step indicators */}
-          <div className="flex items-center gap-4 mb-12">
+          {/* Progress through the booking, shown as unnumbered bars */}
+          <div className="flex items-center gap-3 mb-12" aria-label={`Booking progress, step ${step} of ${TOTAL_STEPS}`}>
             {Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).map((s) => (
-              <div key={s} className="flex items-center gap-4">
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all ${
-                    step >= s ? "bg-white text-black" : "bg-white/10 text-white/40"
-                  }`}
-                >
-                  {step > s ? <Check size={14} /> : s}
-                </div>
-                {s < TOTAL_STEPS && <div className={`w-12 h-px ${step > s ? "bg-white" : "bg-white/10"}`} />}
-              </div>
+              <div
+                key={s}
+                className={`h-px flex-1 transition-all ${
+                  step >= s ? "bg-gold" : "bg-white/15"
+                }`}
+              />
             ))}
           </div>
 

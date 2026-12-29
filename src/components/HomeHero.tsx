@@ -399,17 +399,8 @@ export function HomeHero() {
             onClick={() => goTo(index)}
             aria-label={label}
             aria-current={slide === index}
-            className="group flex items-center gap-2"
+            className="group flex items-center"
           >
-            <span className={`text-[10px] tracking-[0.18em] ${
-              slide === index
-                ? "text-[#C6A15B]"
-                : lightSlide
-                  ? "text-[#0B241A]/55"
-                  : "text-[#F7F1E4]/55"
-            }`}>
-              0{index + 1}
-            </span>
             {slide === index && index === HERO_VIDEO_SLIDE ? (
               <span className="relative block h-px w-10 overflow-hidden bg-[#C6A15B]/35">
                 <span

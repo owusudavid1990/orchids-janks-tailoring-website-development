@@ -176,7 +176,6 @@ export default function TermsOfServicePage() {
                   className="scroll-mt-32"
                 >
                   <div className="flex items-center gap-4 mb-6">
-                    <span className="text-charcoal/20 text-xs font-cinzel w-6 shrink-0">{String(index + 1).padStart(2, "0")}</span>
                     <div className="w-10 h-10 bg-charcoal flex items-center justify-center shrink-0">
                       <Icon size={18} className="text-cream" />
                     </div>

@@ -97,10 +97,10 @@ export default function WeddingSuitsPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-8">How a wedding commission runs</h2>
           <ol className="space-y-6 text-sm leading-relaxed text-cream/70">
-            <li><span className="text-gold font-cinzel mr-3">01</span>Book a private consultation. We travel to you or arrange a meeting point. Nothing is measured or ordered unless you want it to be.</li>
-            <li><span className="text-gold font-cinzel mr-3">02</span>We take measurements, including posture and proportion, and choose the cloth together.</li>
-            <li><span className="text-gold font-cinzel mr-3">03</span>The garment is fitted on the person who will wear it. Private fittings are at your home, your office, or a meeting point.</li>
-            <li><span className="text-gold font-cinzel mr-3">04</span>Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
+            <li className="border-l border-gold/50 pl-5">Book a private consultation. We travel to you or arrange a meeting point. Nothing is measured or ordered unless you want it to be.</li>
+            <li className="border-l border-gold/50 pl-5">We take measurements, including posture and proportion, and choose the cloth together.</li>
+            <li className="border-l border-gold/50 pl-5">The garment is fitted on the person who will wear it. Private fittings are at your home, your office, or a meeting point.</li>
+            <li className="border-l border-gold/50 pl-5">Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
           </ol>
           <p className="text-cream/50 text-sm leading-relaxed mt-10">
             Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
