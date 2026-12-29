@@ -321,7 +321,6 @@ export function Navigation() {
                           className="group flex items-center justify-between py-4 border-b border-white/8 hover:border-white/20 transition-colors"
                         >
                           <span className="font-cinzel text-lg text-white group-hover:text-gold transition-colors duration-300">{link.label}</span>
-                          <span className="text-[10px] tracking-[0.2em] text-white/20 group-hover:text-gold transition-colors">0{index + 1}</span>
                         </Link>
                       </motion.div>
                     ))}

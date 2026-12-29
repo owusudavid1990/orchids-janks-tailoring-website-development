@@ -159,7 +159,7 @@ export default function WorkPage() {
 
                     <div className={`pl-20 lg:pl-0 ${index % 2 === 1 ? "lg:order-2 lg:pl-16" : "lg:pr-16 lg:text-right"}`}>
                       <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-2">
-                        Step 0{step.step} — {step.duration}
+                        {step.duration}
                       </span>
                       <h3 className="font-cinzel text-2xl lg:text-3xl text-charcoal dark:text-white mb-4">
                         {step.title}

@@ -400,12 +400,9 @@ export default function FitGuidePage() {
                         highlightShirt === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                       }`}
                     >
-                      <div className="flex items-start gap-4">
-                        <span className="text-charcoal/20 dark:text-white/20 text-sm">0{index + 1}</span>
-                        <div>
-                          <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
-                          <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
-                        </div>
+                      <div>
+                        <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
+                        <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -456,12 +453,9 @@ export default function FitGuidePage() {
                           highlightTrouser === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                         }`}
                       >
-                        <div className="flex items-start gap-4">
-                          <span className="text-charcoal/20 dark:text-white/20 text-sm">0{index + 1}</span>
-                          <div>
-                            <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
-                            <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
-                          </div>
+                        <div>
+                          <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
+                          <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
                         </div>
                       </motion.div>
                     ))}
@@ -512,12 +506,9 @@ export default function FitGuidePage() {
                           highlightSuit === m.id ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700" : "hover:bg-secondary dark:hover:bg-charcoal/10"
                         }`}
                       >
-                        <div className="flex items-start gap-4">
-                          <span className="text-charcoal/20 dark:text-white/20 text-sm">0{index + 1}</span>
-                          <div>
-                            <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
-                            <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
-                          </div>
+                        <div>
+                          <h3 className="font-cinzel text-base text-charcoal dark:text-white mb-1">{m.label}</h3>
+                          <p className="text-charcoal/50 dark:text-white/50 text-sm leading-relaxed">{m.instruction}</p>
                         </div>
                       </motion.div>
                     ))}

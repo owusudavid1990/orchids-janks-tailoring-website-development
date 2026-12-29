@@ -201,11 +201,6 @@ export function GalleryGrid({ photos, categories }: GalleryGridProps) {
             {/* Caption */}
             <div className="shrink-0 text-center pb-6 sm:pb-8 px-6">
               <p className="text-cream text-sm tracking-wide">{activePhoto.alt}</p>
-              {lightboxIndex !== null && (
-                <p className="text-white/30 text-[10px] tracking-[0.2em] uppercase mt-1">
-                  {lightboxIndex + 1} / {filteredPhotos.length}
-                </p>
-              )}
             </div>
           </motion.div>
         )}

@@ -42,13 +42,6 @@ const services = [
   },
 ];
 
-const makingSteps = [
-  { step: "01", title: "Consult", body: "We start with a conversation — your lifestyle, occasions, and aesthetic goals." },
-  { step: "02", title: "Measure", body: "Measurements, including posture and proportion. We travel to you or arrange a meeting point." },
-  { step: "03", title: "Design", body: "Choose your cloth, lining, details, and silhouette from hundreds of options." },
-  { step: "04", title: "Craft", body: "Your garment is built by hand and fitted until it is exactly right." },
-];
-
 const testimonials = [
   { quote: "The quality of their work was outstanding, and the attention to detail really impressed me. Everything was tailored perfectly, and the service was professional, friendly, and efficient.", author: "Jessica Amanfo", role: "Google Review" },
   { quote: "I wore one of their suits to a wedding and the quality was outstanding: the fit was spot on, the tailoring was clean and precise, and the fabric felt premium the moment I put it on. A cut that actually flatters.", author: "Theo Dwumah", role: "Wedding Client · Google Review" },
@@ -177,11 +170,6 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-r from-charcoal/20 to-transparent" />
 
-              {/* Number badge */}
-              <div className="absolute top-6 left-6 w-9 h-9 border border-gold/60 flex items-center justify-center">
-                <span className="font-cinzel text-gold text-[11px]">01</span>
-              </div>
-
               {/* Content */}
               <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
                 <span className="text-[10px] tracking-[0.25em] uppercase text-gold block mb-2">{services[0].price}</span>
@@ -218,11 +206,6 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
                     className="object-cover transition-transform duration-700 group-hover:scale-105 brightness-90 group-hover:brightness-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/30 to-transparent" />
-
-                  {/* Number badge */}
-                  <div className="absolute top-4 left-4 w-7 h-7 border border-gold/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="font-cinzel text-gold text-[10px]">0{i + 2}</span>
-                  </div>
 
                   {/* Label */}
                   <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-5 flex items-end justify-between">
@@ -626,7 +609,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <span className="text-[11px] tracking-[0.3em] uppercase text-cream/40 block mb-5">05 — Contact</span>
+            <span className="text-[11px] tracking-[0.3em] uppercase text-cream/40 block mb-5">Contact</span>
             <h2 className="font-cinzel text-4xl lg:text-5xl text-cream leading-[1.1] mb-4">
               Begin your <span className="text-gold">bespoke</span><br />journey
             </h2>
@@ -634,11 +617,8 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               We travel to you or arrange a meeting point.
             </p>
             <div className="flex items-center justify-center gap-8 mb-10">
-              {[{ n: "01", l: "Consult" }, { n: "02", l: "Measure" }, { n: "03", l: "Create" }].map((s) => (
-                <div key={s.n} className="flex items-center gap-2">
-                  <span className="text-gold text-[11px] font-cinzel">{s.n}</span>
-                  <span className="text-cream/60 text-[11px] tracking-[0.1em]">{s.l}</span>
-                </div>
+              {["Consult", "Measure", "Create"].map((label) => (
+                <span key={label} className="text-cream/60 text-[11px] tracking-[0.18em] uppercase">{label}</span>
               ))}
             </div>
 

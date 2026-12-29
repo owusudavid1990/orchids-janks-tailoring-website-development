@@ -132,13 +132,10 @@ export default function AboutPage() {
             What guides us
           </h2>
           <div className="space-y-6">
-            {values.map((value, index) => (
-              <div key={value.title} className="flex gap-4">
-                <span className="text-charcoal/40 text-sm">0{index + 1}</span>
-                <div>
-                  <h3 className="font-cinzel text-base text-charcoal mb-1">{value.title}</h3>
-                  <p className="text-charcoal/75 text-sm leading-relaxed">{value.desc}</p>
-                </div>
+            {values.map((value) => (
+              <div key={value.title} className="border-l border-gold/40 pl-5">
+                <h3 className="font-cinzel text-base text-charcoal mb-1">{value.title}</h3>
+                <p className="text-charcoal/75 text-sm leading-relaxed">{value.desc}</p>
               </div>
             ))}
           </div>

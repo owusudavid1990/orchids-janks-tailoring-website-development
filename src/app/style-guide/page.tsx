@@ -65,7 +65,6 @@ const essays = [
 
 const styleGuides = [
   {
-    icon: "01",
     title: "The Anatomy of a Bespoke Suit",
     points: [
       "Canvassed vs fused construction",
@@ -75,7 +74,6 @@ const styleGuides = [
     ],
   },
   {
-    icon: "02",
     title: "Reading Fabric & Cloth",
     points: [
       "Super numbers: what they actually mean",
@@ -85,7 +83,6 @@ const styleGuides = [
     ],
   },
   {
-    icon: "03",
     title: "The Fit Hierarchy",
     points: [
       "Shoulder — the most important dimension",
@@ -95,7 +92,6 @@ const styleGuides = [
     ],
   },
   {
-    icon: "04",
     title: "Accessorising with Intention",
     points: [
       "Pocket square folds: TV, puff, three-point",
@@ -233,9 +229,7 @@ export default function StyleGuidePage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="border border-cream/10 p-6 hover:border-gold/30 transition-colors duration-300 group"
               >
-                <span className="font-cinzel text-4xl text-cream/10 group-hover:text-gold/20 transition-colors duration-300 block mb-4">
-                  {guide.icon}
-                </span>
+                <span className="block w-8 h-px bg-gold mb-5" aria-hidden />
                 <h3 className="font-cinzel text-sm text-cream mb-5 leading-snug">
                   {guide.title}
                 </h3>
