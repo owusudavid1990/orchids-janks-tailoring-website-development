@@ -6,6 +6,8 @@ import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { Play, ArrowRight, Video, ChevronRight } from "lucide-react";
 
 /*
@@ -107,6 +109,12 @@ const styleGuides = [
 export default function StyleGuidePage() {
   return (
     <main className="min-h-screen bg-cream">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Style Academy", path: "/style-guide" },
+        ])}
+      />
       <Navigation />
 
       {/* Hero */}

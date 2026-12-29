@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Men's Tailoring Style Guide | JANKS Tailoring",
@@ -10,15 +9,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function StyleGuideLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Style Academy", path: "/style-guide" },
-        ])}
-      />
-      {children}
-    </>
-  );
+  return children;
 }

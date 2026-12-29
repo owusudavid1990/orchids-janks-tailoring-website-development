@@ -17,7 +17,7 @@ export function RelatedLinks({
   dark?: boolean;
 }) {
   const items = LINKS.filter((link) => link.href !== current);
-  const muted = dark ? "text-cream/45" : "text-charcoal/45 dark:text-white/45";
+  const muted = dark ? "text-cream/70" : "text-charcoal/70 dark:text-white/70";
   const hover = dark ? "hover:text-cream" : "hover:text-charcoal dark:hover:text-white";
 
   return (
@@ -25,7 +25,7 @@ export function RelatedLinks({
       aria-label="Related pages"
       className={`max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] tracking-[0.18em] uppercase ${muted}`}
     >
-      <span className={dark ? "text-cream/30" : "text-charcoal/30 dark:text-white/30"}>Also see</span>
+      <span className={dark ? "text-cream/50" : "text-charcoal/50 dark:text-white/50"}>Also see</span>
       {items.map((link) => (
         <Link key={link.href} href={link.href} className={`${hover} transition-colors`}>
           {link.label}
