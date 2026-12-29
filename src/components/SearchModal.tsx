@@ -13,9 +13,12 @@ const pages = [
   { title: "Corporate Tailoring", href: "/corporate-tailoring", description: "Tailoring for work" },
   { title: "Accessories", href: "/category", description: "Browse the collection" },
   { title: "Work", href: "/work", description: "How a garment is made" },
+  { title: "Fit Guide", href: "/fit-guide", description: "How we measure and fit" },
+  { title: "Style Academy", href: "/style-guide", description: "Men's tailoring essays" },
   { title: "Gallery", href: "/gallery", description: "Bespoke garments and client work" },
   { title: "Contact", href: "/contact", description: "Get in touch" },
   { title: "Book", href: "/book", description: "Schedule a fitting" },
+  { title: "Shop", href: "https://shop.jankstailoring.com", description: "Accessories at shop.jankstailoring.com" },
 ];
 
 const products = [

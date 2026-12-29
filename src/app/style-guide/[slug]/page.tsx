@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { articles } from "@/lib/style-guide-articles";
@@ -191,16 +192,25 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
             <ArrowLeft size={13} />
             Back to Style Academy
           </Link>
-          <Link
-            href="/book"
-            className="inline-flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase text-cream border border-cream/20 px-6 py-3 hover:bg-cream hover:text-charcoal transition-all duration-300"
-          >
-            Book a Consultation
-            <ArrowRight size={12} />
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/wedding-suits"
+              className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-cream/50 hover:text-cream transition-colors"
+            >
+              Wedding suits
+            </Link>
+            <Link
+              href="/book"
+              className="inline-flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase text-cream border border-cream/20 px-6 py-3 hover:bg-cream hover:text-charcoal transition-all duration-300"
+            >
+              Book a Consultation
+              <ArrowRight size={12} />
+            </Link>
+          </div>
         </div>
       </section>
 
+      <RelatedLinks current="/style-guide" />
       <Footer />
     </main>
   );

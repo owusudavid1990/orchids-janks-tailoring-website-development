@@ -20,8 +20,8 @@ import { isAdminPath } from "@/lib/admin-theme";
 const navLinks = [
 { href: "/about", label: "About" },
 { href: "/services", label: "Services" },
+{ href: "/wedding-suits", label: "Wedding" },
 { href: "/category", label: "Accessories" },
-{ href: "/gallery", label: "Gallery" },
 { href: "/style-guide", label: "Academy" },
 { href: "/contact", label: "Contact" }];
 

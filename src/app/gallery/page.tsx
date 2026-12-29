@@ -3,18 +3,21 @@ import { Footer } from "@/components/Footer";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { getGalleryPhotos } from "@/lib/gallery";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Gallery of Bespoke Suits & Client Work | JANKS Tailoring",
   description: "A gallery of JANKS Tailoring's bespoke garments and client moments.",
-  alternates: { canonical: "https://jankstailoring.com/gallery" },
-};
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   const { photos, categories } = getGalleryPhotos();
 
   return (
     <main className="min-h-screen bg-cream dark:bg-black">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Gallery", path: "/gallery" }])} />
       <Navigation />
 
       {/* Hero */}

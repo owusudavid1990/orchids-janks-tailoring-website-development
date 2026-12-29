@@ -11,8 +11,8 @@ import { FaTiktok, FaPinterest } from "react-icons/fa6";
 import { trackContact } from "@/lib/meta-events";
 
 const socials = [
-  { name: "Instagram", handle: "@official_janks.tailoring", url: "https://www.instagram.com/official_janks.tailoring?igsh=azNjdnkzYXU0Mm1h&utm_source=qr", icon: Instagram },
-  { name: "YouTube", handle: "JANKS Tailoring", url: "https://youtube.com/@jankstailoring?si=FEwqqKDFy-IdMElm", icon: Youtube },
+  { name: "Instagram", handle: "@official_janks.tailoring", url: "https://www.instagram.com/official_janks.tailoring", icon: Instagram },
+  { name: "YouTube", handle: "JANKS Tailoring", url: "https://www.youtube.com/@jankstailoring", icon: Youtube },
   { name: "TikTok", handle: "@janks.tailoring", url: "https://www.tiktok.com/@janks.tailoring", icon: FaTiktok },
   { name: "Pinterest", handle: "JanksTailoring", url: "https://www.pinterest.com/JanksTailoring/", icon: FaPinterest },
 ];

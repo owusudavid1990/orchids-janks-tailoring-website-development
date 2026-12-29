@@ -3,14 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { ArrowRight } from "lucide-react";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Wedding Suits for the Groom and Groomsmen | JANKS Tailoring",
+export const metadata: Metadata = pageMetadata({
+  title: "Wedding Suits & Groom Suits London | JANKS Tailoring",
   description:
-    "Wedding suits for the groom and groomsmen. Bespoke from £1,200, made-to-measure from £650. We travel to you or arrange a meeting point. Every order is delivered.",
-  alternates: { canonical: "https://jankstailoring.com/wedding-suits" },
-};
+    "Wedding suits and groom suits from JANKS Tailoring in London. Bespoke from £1,200, made-to-measure from £650. We travel to you or arrange a meeting point.",
+  path: "/wedding-suits",
+});
 
 const approaches = [
   {
@@ -33,6 +36,21 @@ const approaches = [
 export default function WeddingSuitsPage() {
   return (
     <main className="min-h-screen bg-cream dark:bg-black">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Wedding suits", path: "/wedding-suits" },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Wedding suits for the groom and groomsmen",
+          description:
+            "Wedding suits and groom suits from JANKS Tailoring. Bespoke and made-to-measure, by appointment in London.",
+          path: "/wedding-suits",
+          serviceType: "Wedding suits",
+        })}
+      />
       <Navigation />
 
       <section className="relative min-h-[70vh] flex items-end overflow-hidden">
@@ -106,6 +124,7 @@ export default function WeddingSuitsPage() {
         </div>
       </section>
 
+      <RelatedLinks current="/wedding-suits" />
       <Footer />
     </main>
   );

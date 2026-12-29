@@ -5,6 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { Play, ArrowRight, Video, ChevronRight } from "lucide-react";
 
 /*
@@ -106,6 +109,12 @@ const styleGuides = [
 export default function StyleGuidePage() {
   return (
     <main className="min-h-screen bg-cream">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Style Academy", path: "/style-guide" },
+        ])}
+      />
       <Navigation />
 
       {/* Hero */}
@@ -133,7 +142,7 @@ export default function StyleGuidePage() {
             </p>
             <div className="flex items-center gap-6 mt-10">
               <a
-                href="https://youtube.com/@jankstailoring?si=FEwqqKDFy-IdMElm"
+                href="https://www.youtube.com/@jankstailoring"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-6 py-3.5 bg-cream text-charcoal text-[11px] tracking-[0.2em] uppercase hover:bg-gold transition-colors duration-300"
@@ -267,8 +276,15 @@ export default function StyleGuidePage() {
                 Book a Consultation
                 <ArrowRight size={13} />
               </Link>
+              <Link
+                href="/wedding-suits"
+                className="inline-flex items-center gap-3 px-8 py-4 border border-cream/20 text-cream text-[11px] tracking-[0.2em] uppercase hover:border-cream/60 transition-colors duration-300"
+              >
+                Wedding suits
+                <ArrowRight size={13} />
+              </Link>
               <a
-                href="https://youtube.com/@jankstailoring?si=FEwqqKDFy-IdMElm"
+                href="https://www.youtube.com/@jankstailoring"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 border border-cream/20 text-cream text-[11px] tracking-[0.2em] uppercase hover:border-cream/60 transition-colors duration-300"
@@ -281,6 +297,7 @@ export default function StyleGuidePage() {
         </div>
       </section>
 
+      <RelatedLinks current="/style-guide" />
       <Footer />
     </main>
   );

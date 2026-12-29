@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { ArrowRight } from "lucide-react";
 
 const shirtMeasurements = [
@@ -650,6 +651,7 @@ export default function FitGuidePage() {
         </div>
       </section>
 
+      <RelatedLinks current="/fit-guide" />
       <Footer />
     </main>
   );

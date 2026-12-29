@@ -5,14 +5,15 @@ import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
 import Link from "next/link";
 import { FadeIn } from "@/components/FadeIn";
 import { fetchCollection, toCollectionGid } from "@/lib/shopify-storefront";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600; // refresh product data hourly
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tie Collection | JANKS Tailoring",
   description: "Ties, ready to ship, from JANKS Tailoring.",
-  alternates: { canonical: "https://jankstailoring.com/category/ties" },
-};
+  path: "/category/ties",
+});
 
 export default async function TieCollectionPage() {
   const products = await fetchCollection(toCollectionGid("687019229529")).catch(() => []);
