@@ -123,7 +123,7 @@ export function organizationJsonLd() {
     },
     areaServed: [
       { "@type": "City", name: "London" },
-      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "AdministrativeArea", name: "London and surrounding areas" },
     ],
     publicAccess: false,
     contactPoint: {
@@ -190,7 +190,7 @@ export function serviceJsonLd({
     provider: { "@id": ORGANIZATION_ID },
     areaServed: [
       { "@type": "City", name: "London" },
-      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "AdministrativeArea", name: "London and surrounding areas" },
     ],
     brand: { "@type": "Brand", name: BRAND },
   };

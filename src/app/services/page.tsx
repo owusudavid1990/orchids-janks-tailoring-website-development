@@ -83,7 +83,7 @@ const offerings = [
   {
     name: "Bespoke Suit",
     price: "From £1,200",
-    meta: "Allow 4–6 weeks",
+    meta: "Allow 8–12 weeks",
     description:
       "A pattern drafted for you alone, cut and constructed from scratch. Multiple fittings, and every detail — cloth, lining, buttons, pockets — decided by you.",
     href: "/book",
@@ -133,7 +133,7 @@ const process = [
   },
   {
     title: "Delivery",
-    body: "Every order is delivered. Free UK delivery on orders of £50 and over. Allow four to six weeks from the first measurement.",
+    body: "Every order is delivered. Free UK delivery on orders of £50 and over. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.",
     image: "/work-final-fitting.webp",
   },
 ];
@@ -142,7 +142,7 @@ const process = [
 const faqs = [
   {
     q: "How long does a commission take?",
-    a: "Allow four to six weeks from your first measurement. If you have a date to work to — a wedding, an event — tell us at the consultation and we'll be straight with you about whether it's achievable.",
+    a: "Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks. If you have a date to work to — a wedding, an event — tell us at the consultation and we'll be straight with you about whether it's achievable.",
   },
   {
     q: "What is your payment structure?",
@@ -154,7 +154,7 @@ const faqs = [
   },
   {
     q: "Where do fittings take place?",
-    a: "We travel to you or arrange a meeting point. Consultations and fittings are by appointment, at your home, your office, or a meeting point. We serve the United Kingdom.",
+    a: "We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.",
   },
   {
     q: "Do you deliver outside London?",

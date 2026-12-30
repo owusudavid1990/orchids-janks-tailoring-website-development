@@ -19,7 +19,7 @@ const approaches = [
   {
     title: "The groom",
     price: "Bespoke from £1,200",
-    body: "A pattern drafted for you alone, cut and constructed from scratch. Cloth, lining, buttons and pockets are decided with you. Multiple fittings. Allow four to six weeks from the first measurement.",
+    body: "A pattern drafted for you alone, cut and constructed from scratch. Cloth, lining, buttons and pockets are decided with you. Multiple fittings. Allow 8–12 weeks from the first measurement.",
   },
   {
     title: "The groomsmen",
@@ -90,6 +90,9 @@ export default function WeddingSuitsPage() {
           <p className="text-charcoal/50 dark:text-white/40 text-sm leading-relaxed mt-8 max-w-2xl">
             Prices are starting points. The cloth you choose is the largest variable. You are given a firm figure at the consultation, before anything is committed to. A 70% deposit is taken before work begins, with the balance due before the garment is delivered.
           </p>
+          <p className="text-charcoal/70 dark:text-white/60 text-sm leading-relaxed mt-4 max-w-2xl">
+            20% off wedding and corporate tailoring on your first purchase only. This discount does not combine with other offers.
+          </p>
         </div>
       </section>
 
@@ -102,6 +105,9 @@ export default function WeddingSuitsPage() {
             <li className="border-l border-gold/50 pl-5">The garment is fitted on the person who will wear it. Private fittings are at your home, your office, or a meeting point.</li>
             <li className="border-l border-gold/50 pl-5">Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
           </ol>
+          <p className="text-cream/70 text-sm leading-relaxed mt-8">
+            Start early enough for the commission. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
+          </p>
           <p className="text-cream/50 text-sm leading-relaxed mt-10">
             Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
           </p>

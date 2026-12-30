@@ -19,7 +19,7 @@ const offerings = [
   {
     title: "Bespoke suit",
     price: "From £1,200",
-    body: "A pattern drafted for you alone. A structured shoulder and a clean line through the chest, cut close enough to look deliberate and generous enough to work a full day in. Multiple fittings. Allow four to six weeks.",
+    body: "A pattern drafted for you alone. A structured shoulder and a clean line through the chest, cut close enough to look deliberate and generous enough to work a full day in. Multiple fittings. Allow 8–12 weeks.",
   },
   {
     title: "Made-to-measure",
@@ -90,6 +90,9 @@ export default function CorporateTailoringPage() {
           <p className="text-charcoal/50 dark:text-white/40 text-sm leading-relaxed mt-8 max-w-2xl">
             A 70% deposit is taken before work begins, with the balance due before the garment is delivered. Measurements include posture and proportion. Every order is delivered. Free UK delivery on orders of £50 and over.
           </p>
+          <p className="text-charcoal/70 dark:text-white/60 text-sm leading-relaxed mt-4 max-w-2xl">
+            20% off wedding and corporate tailoring on your first purchase only. This discount does not combine with other offers.
+          </p>
         </div>
       </section>
 
@@ -97,7 +100,7 @@ export default function CorporateTailoringPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-6">Appointment only</h2>
           <p className="text-cream/70 text-sm leading-relaxed mb-6">
-            Book a private consultation. We travel to you or arrange a meeting point. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether four to six weeks is enough.
+            Book a private consultation. We travel to you or arrange a meeting point. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether the timing is enough. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
           </p>
           <p className="text-cream/50 text-sm leading-relaxed">
             Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point. Phone +44 7565 533096. Email jankstailoring@gmail.com.
