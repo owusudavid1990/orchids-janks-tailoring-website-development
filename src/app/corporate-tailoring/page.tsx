@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Corporate Tailoring in London | JANKS Tailoring",
   description:
-    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point.",
+    "Corporate tailoring in London. Bespoke suits from £1,200, made-to-measure from £650. Custom Shirt — £85, as an add-on to your suit. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.",
   path: "/corporate-tailoring",
 });
 
@@ -69,7 +69,7 @@ export default function CorporateTailoringPage() {
             Corporate Tailoring in London
           </h1>
           <p className="text-cream/70 max-w-xl leading-relaxed text-lg">
-            For the rooms where you are read before you speak. Quiet cloth, considered proportion, and a fit taken from you — not from a size chart. We travel to you or arrange a meeting point.
+            For the rooms where you are read before you speak. Quiet cloth, considered proportion, and a fit taken from you — not from a size chart. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
           </p>
         </div>
       </section>
@@ -100,10 +100,10 @@ export default function CorporateTailoringPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-6">Appointment only</h2>
           <p className="text-cream/70 text-sm leading-relaxed mb-6">
-            Book a private consultation. We travel to you or arrange a meeting point. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether the timing is enough. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
+            Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK. Nothing is committed at the conversation. If you have a date to work to, tell us then and we will be straight about whether the timing is enough. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
           </p>
           <p className="text-cream/50 text-sm leading-relaxed">
-            Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point. Phone +44 7565 533096. Email jankstailoring@gmail.com.
+            Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you within London and surrounding areas, or arrange a meeting point. Phone +44 7565 533096. Email jankstailoring@gmail.com.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link

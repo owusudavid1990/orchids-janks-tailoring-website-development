@@ -105,7 +105,7 @@
         "eyebrow": "Our Story",
         "heading": "Measured to you.\nBuilt on fit.",
         "paragraph_1": "Kwaku Acheampong leads JANKS Tailoring, bringing together traditional British cutting technique and a contemporary eye for silhouette.",
-        "paragraph_2": "Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you or arrange a meeting point.",
+        "paragraph_2": "Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.",
         "button_label": "Meet Kwaku",
         "button_url": "/pages/about-us"
       }
@@ -265,7 +265,7 @@
         "point_6": {
           "type": "point",
           "settings": {
-            "text": "London. We travel to you or arrange a meeting point."
+            "text": "London. We travel to you within London and surrounding areas, or arrange a meeting point."
           }
         }
       },
@@ -372,7 +372,7 @@
         "heading_before": "Begin your",
         "heading_accent": "bespoke",
         "heading_after": "journey",
-        "subheading": "We travel to you or arrange a meeting point.",
+        "subheading": "We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.",
         "button_label": "Request Consultation"
       }
     },

@@ -30,20 +30,20 @@ Registered office:
 London EC2A 4NE
 United Kingdom
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
 
 jankstailoring.com is the JANKS Tailoring brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.
 
-Call to action: Book a private consultation. We travel to you or arrange a meeting point.
+Call to action: Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point.
 
 ---
 
 ## Contact
 
-JANKS Tailoring is a private, appointment-only tailor in London. There are no opening hours. We travel to you or arrange a meeting point.
+JANKS Tailoring is a private, appointment-only tailor in London. There are no opening hours. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
 
 Kwaku Acheampong
 Master Tailor & Founder
@@ -56,9 +56,9 @@ JANKS TAILORING LTD · Company No. 16870658
 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
-Book a private consultation. We travel to you or arrange a meeting point: https://jankstailoring.com/book
+Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point: https://jankstailoring.com/book
 
 Send a message through the contact form. We typically respond within 24 hours.
 
@@ -113,7 +113,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -128,7 +128,7 @@ Shipping is delivery only. We do not offer collection in person.
 
 Construction typically takes 4–6 weeks. Once your garment is complete, it is delivered to you. We do not offer collection in person.
 
-Private fittings are by appointment only. We travel to you or arrange a meeting point.
+Private fittings are by appointment only. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
 
 ### Ready-to-wear accessories
 
@@ -173,7 +173,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only. We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+This is our registered business address, not a shop. Consultations are by appointment only. We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -283,7 +283,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096
@@ -311,7 +311,7 @@ This website is operated by JANKS TAILORING LTD (Company No. 16870658), incorpor
 
 Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE.
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 jankstailoring.com is the brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.
 
@@ -325,7 +325,7 @@ Prices for ready-to-wear accessories are as shown at checkout in GBP (£). All i
 
 A consultation is a conversation, with nothing committed. You may cancel or reschedule an appointment at any time.
 
-Book a private consultation. We travel to you or arrange a meeting point.
+Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point.
 
 ### Made-to-measure services
 
@@ -376,7 +376,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86-90 Paul Street
 London EC2A 4NE
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096

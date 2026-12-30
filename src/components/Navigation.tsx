@@ -339,7 +339,7 @@ export function Navigation() {
                     onClick={() => setIsOpen(false)}
                     className="block w-full text-center bg-gold text-charcoal text-[11px] tracking-[0.25em] uppercase py-4 hover:bg-cream transition-colors duration-300"
                   >
-                    Book a private consultation — we travel to you.
+                    Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point.
                   </Link>
                   {user ? (
                     <>

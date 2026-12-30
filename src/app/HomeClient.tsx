@@ -257,7 +257,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               Kwaku Acheampong leads JANKS Tailoring, bringing together traditional British cutting technique and a contemporary eye for silhouette.
             </p>
             <p className="text-cream/50 text-sm leading-relaxed mb-8">
-              Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you or arrange a meeting point.
+              Every garment we create begins with listening — to who you are, how you move, and how you want to be seen. London. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
             </p>
             <Link
               href="/about"
@@ -507,7 +507,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
                 "Cloths sourced from leading British and Italian mills",
                 "Multiple fittings until the garment is exactly right",
                 "Lifetime pattern on file — every future garment fits faster",
-                "London. We travel to you or arrange a meeting point.",
+                "London. We travel to you within London and surrounding areas, or arrange a meeting point.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Check size={14} className="text-gold shrink-0 mt-0.5" />
@@ -632,7 +632,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               Begin your <span className="text-gold">bespoke</span><br />journey
             </h2>
             <p className="text-cream/50 text-sm mb-8">
-              We travel to you or arrange a meeting point.
+              We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
             </p>
             <div className="flex items-center justify-center gap-8 mb-10">
               {["Consult", "Measure", "Create"].map((label) => (

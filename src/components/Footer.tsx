@@ -28,7 +28,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-cream/70 mb-6">
-              Bespoke and made-to-measure tailoring in London. We travel to you or arrange a meeting point.
+              Bespoke and made-to-measure tailoring in London. We travel to you within London and surrounding areas, or arrange a meeting point.
             </p>
             <div className="flex items-center gap-4 mt-auto">
               <a href="https://www.instagram.com/official_janks.tailoring" target="_blank" rel="noopener noreferrer" aria-label="JANKS Tailoring on Instagram" className="relative before:absolute before:-inset-1.5 before:content-[''] text-cream/40 hover:text-cream transition-colors duration-300">
@@ -108,7 +108,7 @@ export function Footer() {
               London EC2A 4NE
             </address>
             <p className="text-[11px] text-cream/60 mt-4 leading-relaxed">
-              This is our registered business address, not a shop. Consultations are by appointment only. We travel to you or arrange a meeting point. Every order is delivered.
+              This is our registered business address, not a shop. Consultations are by appointment only. We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered.
             </p>
           </div>
 

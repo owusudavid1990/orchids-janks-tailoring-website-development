@@ -201,7 +201,7 @@ export default function WorkPage() {
               Ready to begin?
             </h2>
             <p className="text-charcoal/75 max-w-md mx-auto mb-8 text-sm">
-              Book a consultation. We travel to you or arrange a meeting point.
+              Book a consultation. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
             </p>
             <Link
               href="/book"

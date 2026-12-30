@@ -118,7 +118,7 @@ const offerings = [
 const process = [
   {
     title: "Consultation",
-    body: "We talk through the occasion, your wardrobe and what you want the garment to do. We travel to you or arrange a meeting point. You're under no obligation to proceed.",
+    body: "We talk through the occasion, your wardrobe and what you want the garment to do. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK. You're under no obligation to proceed.",
     image: "/work-consultation.jpeg",
   },
   {
@@ -521,7 +521,7 @@ export default function ServicesPage() {
               Start with a conversation
             </h2>
             <p className="text-cream/60 max-w-md mx-auto mb-11 leading-relaxed">
-              A conversation first, with nothing committed. We travel to you or arrange a meeting point.
+              A conversation first, with nothing committed. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
             </p>
             <Link
               href="/book"

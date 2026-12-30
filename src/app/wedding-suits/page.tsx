@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Wedding Suits & Groom Suits London | JANKS Tailoring",
   description:
-    "Wedding suits and groom suits from JANKS Tailoring in London. Bespoke from £1,200, made-to-measure from £650. We travel to you or arrange a meeting point.",
+    "Wedding suits and groom suits from JANKS Tailoring in London. Bespoke from £1,200, made-to-measure from £650. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.",
   path: "/wedding-suits",
 });
 
@@ -69,7 +69,7 @@ export default function WeddingSuitsPage() {
             Wedding Suits for the Groom and Groomsmen
           </h1>
           <p className="text-cream/70 max-w-xl leading-relaxed text-lg">
-            A wedding suit is a commission, not a hire. We cut it for the person who will wear it, then deliver it. We travel to you or arrange a meeting point.
+            A wedding suit is a commission, not a hire. We cut it for the person who will wear it, then deliver it. We travel to you within London and surrounding areas, or arrange a meeting point.
           </p>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function WeddingSuitsPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-cinzel text-3xl lg:text-5xl leading-[1.1] mb-8">How a wedding commission runs</h2>
           <ol className="space-y-6 text-sm leading-relaxed text-cream/70">
-            <li className="border-l border-gold/50 pl-5">Book a private consultation. We travel to you or arrange a meeting point. Nothing is measured or ordered unless you want it to be.</li>
+            <li className="border-l border-gold/50 pl-5">Book a private consultation. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK. Nothing is measured or ordered unless you want it to be.</li>
             <li className="border-l border-gold/50 pl-5">We take measurements, including posture and proportion, and choose the cloth together.</li>
             <li className="border-l border-gold/50 pl-5">The garment is fitted on the person who will wear it. Private fittings are at your home, your office, or a meeting point.</li>
             <li className="border-l border-gold/50 pl-5">Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
@@ -109,7 +109,7 @@ export default function WeddingSuitsPage() {
             Start early enough for the commission. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
           </p>
           <p className="text-cream/50 text-sm leading-relaxed mt-10">
-            Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
+            Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you within London and surrounding areas, or arrange a meeting point.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link
