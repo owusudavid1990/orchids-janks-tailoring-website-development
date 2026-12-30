@@ -10,6 +10,7 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { Check, CalendarDays } from "lucide-react";
 import { trackLead } from "@/lib/meta-events";
+import { trackBookAppointment } from "@/lib/google-events";
 import {
   SERVICES,
   FIELDS,
@@ -126,6 +127,11 @@ export default function BookPage() {
       }
 
       trackLead(service?.name);
+      trackBookAppointment({
+        serviceType: service?.name,
+        serviceId: selectedService,
+        transactionId: data.reference,
+      });
       localStorage.removeItem(DRAFT_KEY);
       setResult({ reference: data.reference, whenLabel: data.whenLabel });
     } catch {

@@ -10,6 +10,7 @@ import { ShopifyProductGrid } from "@/components/ShopifyProductGrid";
 import { HomeHero } from "@/components/HomeHero";
 import { ArrowRight, Star, Check } from "lucide-react";
 import { GOOGLE_REVIEWS_URL } from "@/lib/seo";
+import { trackRequestQuote } from "@/lib/google-events";
 
 const services = [
   {
@@ -68,11 +69,18 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
   const handleConsultSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: `${consultForm.firstName} ${consultForm.lastName}`.trim(), email: consultForm.email, phone: consultForm.phone, service: consultForm.service, message: consultForm.message, type: "consultation" }),
       });
+      if (res.ok) {
+        trackRequestQuote({
+          serviceType: consultForm.service || undefined,
+          formId: "homepage_consultation",
+          submissionId: `${Date.now()}`,
+        });
+      }
     } catch (_) {}
     setConsultSubmitted(true);
   };
