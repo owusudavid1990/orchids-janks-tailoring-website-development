@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Mail, Phone, MapPin, Send, Instagram, Youtube } from "lucide-react";
 import { FaTiktok, FaPinterest } from "react-icons/fa6";
 import { trackContact } from "@/lib/meta-events";
+import { trackRequestQuote } from "@/lib/google-events";
 
 const socials = [
   { name: "Instagram", handle: "@official_janks.tailoring", url: "https://www.instagram.com/official_janks.tailoring", icon: Instagram },
@@ -41,6 +42,10 @@ export default function ContactPage() {
         return;
       }
       trackContact();
+      trackRequestQuote({
+        formId: "contact",
+        submissionId: `${Date.now()}`,
+      });
       setSubmitted(true);
     } catch {
       setError("We could not send your message. Please check your connection and try again.");
