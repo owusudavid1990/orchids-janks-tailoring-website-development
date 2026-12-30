@@ -13,7 +13,7 @@ const shirtMeasurements = [
   { id: "collar", label: "Collar", instruction: "Measure around the base of your neck, where a shirt collar sits. Add 1/2 inch for comfort." },
   { id: "chest", label: "Chest", instruction: "Measure around the fullest part of your chest, under the arms, with arms relaxed at sides." },
   { id: "waist", label: "Waist", instruction: "Measure around your natural waistline, typically the narrowest part of your torso." },
-  { id: "sleeve", label: "Sleeve Length", instruction: "From the center back of neck, across the shoulder, down to the wrist bone with arm slightly bent." },
+  { id: "sleeve", label: "Sleeve Length", instruction: "From the centre back of the neck, across the shoulder, down to the wrist bone with arm slightly bent." },
   { id: "shoulder", label: "Shoulder Width", instruction: "Measure from the edge of one shoulder to the other, across the back." },
 ];
 
@@ -22,7 +22,7 @@ const suitMeasurements = [
   { id: "waist-s", label: "Waist", instruction: "Measure around your natural waistline, typically at the navel or slightly above, where you'd wear your trouser waistband." },
   { id: "shoulder-s", label: "Shoulder Width", instruction: "Measure from the edge of one shoulder bone to the other, across the back where the sleeve seam would sit." },
   { id: "sleeve-s", label: "Sleeve Length", instruction: "From the shoulder point, down the outside of the arm to the wrist bone, with arm slightly bent." },
-  { id: "jacket-s", label: "Jacket Length", instruction: "From the base of the collar at the center back, down to where you want the jacket to end (typically mid-seat)." },
+  { id: "jacket-s", label: "Jacket Length", instruction: "From the base of the collar at the centre back, down to where you want the jacket to end (typically mid-seat)." },
   { id: "armhole-s", label: "Armhole", instruction: "Measure around the armhole opening, from the top of the shoulder down under the arm and back up." },
 ];
 

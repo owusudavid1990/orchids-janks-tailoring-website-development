@@ -125,7 +125,7 @@ To exercise any of these rights, please contact us using the details below. We w
 
 **JANKS TAILORING LTD**
 Company No. 16870658
-Registered office: 3rd Floor, 86-90 Paul Street
+Registered office: 3rd Floor, 86–90 Paul Street
 London EC2A 4NE
 
 We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.

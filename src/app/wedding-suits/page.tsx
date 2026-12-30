@@ -103,7 +103,7 @@ export default function WeddingSuitsPage() {
             <li className="border-l border-gold/50 pl-5">Every order is delivered. Free UK delivery on orders of £50 and over. We do not offer collection in person.</li>
           </ol>
           <p className="text-cream/50 text-sm leading-relaxed mt-10">
-            Registered office: 3rd Floor, 86-90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
+            Registered office: 3rd Floor, 86–90 Paul Street, London EC2A 4NE. We travel to you or arrange a meeting point.
           </p>
           <div className="mt-12 flex flex-col sm:flex-row gap-4">
             <Link

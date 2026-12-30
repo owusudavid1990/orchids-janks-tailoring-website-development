@@ -38,7 +38,7 @@ export const articles: Article[] = [
       },
       {
         heading: "The Consultation",
-        body: `The first appointment typically lasts between 45 minutes and an hour. We take a comprehensive set of measurements — not just the standard chest, waist, and seat, but the subtler dimensions that off-the-rack sizing ignores entirely: the pitch of your shoulder, the curvature of your back, the drop between chest and waist.\n\nWe also observe. How you stand. Whether one shoulder sits higher than the other. Whether you carry weight differently on each side. A good tailor reads the body the way a portrait painter reads a face — looking for the character beneath the surface.\n\nFabric selection happens at this stage too. We'll guide you through hundreds of cloths — worsted wools, flannel, fresco, tweed — discussing weight, texture, pattern, and season. The cloth you choose will determine not just how the suit looks, but how it moves and how long it lasts.`,
+        body: `The consultation lasts 30 minutes. It is a conversation: your work, the occasions you dress for, and how you want to be seen. Nothing is measured or ordered unless you want it to be.\n\nIf you proceed, we then take a comprehensive set of measurements — not just the standard chest, waist, and seat, but the subtler dimensions that off-the-rack sizing ignores entirely: the pitch of your shoulder, the curvature of your back, the drop between chest and waist.\n\nWe also observe. How you stand. Whether one shoulder sits higher than the other. Whether you carry weight differently on each side. A good tailor reads the body the way a portrait painter reads a face — looking for the character beneath the surface.\n\nFabric can be discussed in the consultation. We'll guide you through hundreds of cloths — worsted wools, flannel, fresco, tweed — discussing weight, texture, pattern, and season. The cloth you choose will determine not just how the suit looks, but how it moves and how long it lasts.`,
         quote:
           "A bespoke suit is not made for how you are. It is made for how you want to be seen.",
       },
@@ -48,7 +48,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Construction: The Long Work",
-        body: `The body of a bespoke suit is built over weeks, not days. The canvas — a structured layer of horsehair canvas, linen, and felt — is hand-padded to the chest, creating the roll of the lapel and the three-dimensional shape that gives a great suit its chest. This is what separates true bespoke from the fused, glued construction of most high-street tailoring.\n\nThe sleeves are set by hand. The lining is sewn in by hand. The buttonholes — real, functional surgeon's cuffs — are cut and stitched by hand. Each of these operations takes time that machines cannot replicate. The result is a garment that molds progressively to your body with each wearing, becoming more precisely yours with every use.`,
+        body: `The body of a bespoke suit is built over weeks, not days. The canvas — a structured layer of horsehair canvas, linen, and felt — is hand-padded to the chest, creating the roll of the lapel and the three-dimensional shape that gives a great suit its chest. This is what separates true bespoke from the fused, glued construction of most high-street tailoring.\n\nThe sleeves are set by hand. The lining is sewn in by hand. The buttonholes — real, functional surgeon's cuffs — are cut and stitched by hand. Each of these operations takes time that machines cannot replicate. The result is a garment that moulds progressively to your body with each wearing, becoming more precisely yours with every use.`,
         quote:
           "Canvassed construction breathes. A fused jacket is, in essence, a laminated sheet of stiffened fabric draped over a body.",
       },
@@ -94,7 +94,7 @@ export const articles: Article[] = [
       },
       {
         heading: "One Shirt Changes Everything",
-        body: `We suggest starting with one. Commission a single white poplin shirt with a semi-spread collar and barrel cuffs — the most versatile shirt that exists. Wear it for a month. Notice how differently you carry yourself in a shirt that actually fits.\n\nThen return and commission the second. The process becomes easier each time because the pattern is already yours — already refined to the particular architecture of your body. Subsequent shirts take less time and require fewer fittings.\n\nThe first bespoke shirt is a revelation. The wardrobe that follows it is a practice.`,
+        body: `We suggest starting with one. A custom shirt from JANKS is £85, and is available only as an add-on to a made-to-measure or bespoke suit. Commission a single white poplin shirt with a semi-spread collar and barrel cuffs — the most versatile shirt that exists. Wear it for a month. Notice how differently you carry yourself in a shirt that actually fits.\n\nThen return and commission the second. The process becomes easier each time because the pattern is already yours — already refined to the particular architecture of your body. Subsequent shirts take less time and require fewer fittings.\n\nThe first custom shirt is a revelation. The wardrobe that follows it is a practice.`,
         quote:
           "Most men don't know what a well-fitting shirt feels like. Once they do, they cannot go back.",
       },
@@ -124,7 +124,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Trousers",
-        body: `Black tie trousers follow strict rules. They must have a single satin or grosgrain stripe running down the outside of each leg — this mirrors the lapel facing and ties the ensemble together visually. No turn-ups. No belt. The trousers should be worn with braces (suspenders) or sit on the natural waist without additional support.\n\nFit is everything. Black tie trousers that pool at the ankle or flare at the thigh look careless. A clean break or no break at all is correct. The stripe should fall straight, uninterrupted, from hip to hem.`,
+        body: `Black tie trousers follow strict rules. They must have a single satin or grosgrain stripe running down the outside of each leg — this mirrors the lapel facing and ties the ensemble together visually. No turn-ups. No belt. The trousers should be worn with braces (suspenders), or secured with side adjusters, at the natural waist.\n\nFit is everything. Black tie trousers that pool at the ankle or flare at the thigh look careless. A clean break or no break at all is correct. The stripe should fall straight, uninterrupted, from hip to hem.`,
       },
       {
         heading: "The Shirt",
@@ -159,7 +159,7 @@ export const articles: Article[] = [
       "Navy and brown, charcoal and burgundy, tan and forest green — learn the colour pairings that elevate an outfit from good to exceptional.",
     sections: [
       {
-        heading: "Why Colour Matters More Than Fit",
+        heading: "Why Colour Matters",
         body: `Fit is the foundation of dressing well — but colour is what makes an outfit memorable. A man can wear a perfectly fitted suit in a colour combination that jars, and the technical excellence will be invisible. Conversely, a thoughtfully chosen palette can make even modest tailoring look intentional and sophisticated.\n\nMost men approach colour defensively, defaulting to navy, grey, and white because these feel safe. They are safe. But "safe" and "excellent" are not the same thing. Understanding why certain colours work together — not just which ones, but why — unlocks the ability to dress with genuine confidence rather than borrowed caution.`,
       },
       {

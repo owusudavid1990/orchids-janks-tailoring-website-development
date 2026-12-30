@@ -43,6 +43,7 @@ export default async function TieCollectionPage() {
             <span className="text-charcoal/30">More from the collection</span>
             <Link href="/category/cufflinks" className="hover:text-charcoal transition-colors">Cufflinks</Link>
             <Link href="/category/pocket-squares" className="hover:text-charcoal transition-colors">Pocket Squares</Link>
+            <a href="https://shop.jankstailoring.com/collections/shirt-studs" className="hover:text-charcoal transition-colors">Shirt Studs</a>
             <Link href="/category" className="hover:text-charcoal transition-colors">All Categories</Link>
             <Link href="/services" className="hover:text-charcoal transition-colors">Bespoke Tailoring</Link>
           </nav>

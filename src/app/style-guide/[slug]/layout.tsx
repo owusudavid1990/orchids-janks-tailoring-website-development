@@ -33,9 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = articles.find((a) => a.slug === slug);
   if (!article) return { title: `Article not found | ${BRAND}` };
 
-  // Keep titles inside the ~65 character window Google displays.
-  const withBrand = `${article.title} | ${BRAND}`;
-  const title = withBrand.length <= 65 ? withBrand : article.title;
+  const title = `${article.title} | ${BRAND}`;
   const description = clip(article.excerpt, 158);
   const url = `${SITE_URL}/style-guide/${article.slug}`;
 
