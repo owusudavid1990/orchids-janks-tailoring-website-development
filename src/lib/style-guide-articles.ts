@@ -48,7 +48,7 @@ export const articles: Article[] = [
       },
       {
         heading: "Construction: The Long Work",
-        body: `The body of a bespoke suit is built over weeks, not days. The canvas — a structured layer of horsehair canvas, linen, and felt — is hand-padded to the chest, creating the roll of the lapel and the three-dimensional shape that gives a great suit its chest. This is what separates true bespoke from the fused, glued construction of most high-street tailoring.\n\nThe sleeves are set by hand. The lining is sewn in by hand. The buttonholes — real, functional surgeon's cuffs — are cut and stitched by hand. Each of these operations takes time that machines cannot replicate. The result is a garment that moulds progressively to your body with each wearing, becoming more precisely yours with every use.`,
+        body: `The body of a bespoke suit is built over weeks, not days. Allow 8–12 weeks from the first measurement. The canvas — a structured layer of horsehair canvas, linen, and felt — is hand-padded to the chest, creating the roll of the lapel and the three-dimensional shape that gives a great suit its chest. This is what separates true bespoke from the fused, glued construction of most high-street tailoring.\n\nThe sleeves are set by hand. The lining is sewn in by hand. The buttonholes — real, functional surgeon's cuffs — are cut and stitched by hand. Each of these operations takes time that machines cannot replicate. The result is a garment that moulds progressively to your body with each wearing, becoming more precisely yours with every use.`,
         quote:
           "Canvassed construction breathes. A fused jacket is, in essence, a laminated sheet of stiffened fabric draped over a body.",
       },

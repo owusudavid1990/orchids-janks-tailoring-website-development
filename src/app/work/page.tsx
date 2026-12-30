@@ -12,7 +12,7 @@ const services = [
 {
   id: "bespoke",
   title: "Bespoke Suit",
-  duration: "4-6 weeks",
+  duration: "8–12 weeks",
   heroImage: "/site/work-bespoke-hero.webp",
   introduction: "A bespoke suit is made for one person. We cut the pattern from scratch, then fit it on you.",
   process: [
@@ -20,7 +20,7 @@ const services = [
   { step: 2, title: "Measurements", duration: "45 min", description: "If you proceed, we take your measurements, including posture and proportion.", image: "/work-measurements.jpeg" },
   { step: 3, title: "Pattern Cutting", duration: "2-3 days", description: "Your pattern is drafted by hand for your body.", image: "/work-pattern-cutting.jpeg" },
   { step: 4, title: "First Fitting", duration: "60 min", description: "You try the basted garment. We pin and adjust the fit.", image: "/work-first-fitting.jpeg" },
-  { step: 5, title: "Construction", duration: "4-6 weeks", description: "The suit is made with padded lapels, pick stitching, and hand-worked buttonholes.", image: "/work-construction.jpeg" },
+  { step: 5, title: "Construction", duration: "8–12 weeks", description: "The suit is made with padded lapels, pick stitching, and hand-worked buttonholes.", image: "/work-construction.jpeg" },
   { step: 6, title: "Final Fitting", duration: "30 min", description: "You try the finished suit. We press it and make any last adjustments.", image: "/work-final-fitting.webp" }]
 
 },

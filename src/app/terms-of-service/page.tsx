@@ -25,6 +25,8 @@ jankstailoring.com is the brand, booking and editorial site. Accessories are sol
     title: "Orders & Payment",
     content: `Bespoke and made-to-measure commissions require a **70% deposit** before work begins, with the balance due before your garment is delivered to you.
 
+20% off wedding and corporate tailoring on your first purchase only. This discount does not combine with other offers.
+
 Prices for ready-to-wear accessories are as shown at checkout in GBP (£). All information you provide with an order must be accurate and complete, and we accept the major payment methods displayed at checkout.`,
   },
   {
@@ -53,7 +55,7 @@ See our [Return & Refund Policy](/return-policy) for exchanges, refunds, and exc
     id: "shipping",
     icon: Truck,
     title: "Shipping & Delivery",
-    content: `Every order is delivered. We do not offer collection in person. Free UK delivery on orders of £50 and over.
+    content: `Every order is delivered. We do not offer collection in person. Free UK delivery on orders of £50 and over. Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks.
 
 See our [Shipping Policy](/shipping-policy) for delivery times and costs.`,
   },

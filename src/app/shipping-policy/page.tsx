@@ -11,7 +11,7 @@ const sections = [
     id: "bespoke",
     icon: Package,
     title: "Bespoke & Made-to-Measure Garments",
-    content: `Construction typically takes **4–6 weeks**. Once your garment is complete, it is **delivered to you**. We do not offer collection in person. Free UK delivery on orders of £50 and over.
+    content: `Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks. Once your garment is complete, it is **delivered to you**. We do not offer collection in person. Free UK delivery on orders of £50 and over.
 
 Private fittings are by appointment only. We travel to you or arrange a meeting point.`,
   },

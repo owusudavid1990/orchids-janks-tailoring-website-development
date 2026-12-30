@@ -42,6 +42,10 @@ describe("SEO identity", () => {
     assert.equal(org.slogan, "Confidence In Gentility");
     assert.equal(org.contactPoint.telephone, "+44 7565 533096");
     assert.equal(org.logo, "https://jankstailoring.com/janks-logo.webp");
+    assert.deepEqual(org.areaServed, [
+      { "@type": "City", name: "London" },
+      { "@type": "AdministrativeArea", name: "London and surrounding areas" },
+    ]);
   });
 
   it("connects the website publisher to the organization id", () => {
@@ -100,5 +104,9 @@ describe("page helpers", () => {
       serviceType: "Wedding suits",
     });
     assert.equal(service.provider["@id"], ORGANIZATION_ID);
+    assert.deepEqual(service.areaServed, [
+      { "@type": "City", name: "London" },
+      { "@type": "AdministrativeArea", name: "London and surrounding areas" },
+    ]);
   });
 });
