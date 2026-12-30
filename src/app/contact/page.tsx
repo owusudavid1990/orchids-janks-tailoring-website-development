@@ -134,7 +134,7 @@ export default function ContactPage() {
                     <span className="text-[10px] tracking-[0.2em] uppercase text-charcoal/60 block mb-1">Registered Office</span>
                     <address className="not-italic text-charcoal dark:text-white leading-relaxed">
                       JANKS TAILORING LTD · Company No. 16870658<br />
-                      3rd Floor, 86-90 Paul Street<br />London EC2A 4NE
+                      3rd Floor, 86–90 Paul Street<br />London EC2A 4NE
                     </address>
                   </div>
                 </div>

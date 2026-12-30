@@ -146,7 +146,7 @@ const faqs = [
   },
   {
     q: "What is your payment structure?",
-    a: "A 70% deposit is taken before any work begins, with the balance due on completion. You'll be given a firm figure at the consultation, so nothing about the cost comes as a surprise later.",
+    a: "A 70% deposit is taken before any work begins, with the balance due before your garment is delivered. You'll be given a firm figure at the consultation, so nothing about the cost comes as a surprise later.",
   },
   {
     q: "What is the cancellation process?",

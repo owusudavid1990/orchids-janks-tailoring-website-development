@@ -38,7 +38,8 @@ describe("SEO identity", () => {
     const org = organizationJsonLd();
     assert.deepEqual(org["@type"], ["Organization", "ProfessionalService"]);
     assert.equal(org.publicAccess, false);
-    assert.equal(org.address.streetAddress, "3rd Floor, 86-90 Paul Street");
+    assert.equal(org.address.streetAddress, "3rd Floor, 86–90 Paul Street");
+    assert.equal(org.slogan, "Confidence In Gentility");
     assert.equal(org.contactPoint.telephone, "+44 7565 533096");
     assert.equal(org.logo, "https://jankstailoring.com/janks-logo.webp");
   });

@@ -277,7 +277,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             <div>
               <span className="text-[11px] tracking-[0.3em] uppercase text-gold block mb-2">Accessories</span>
               <h2 className="font-cinzel text-3xl lg:text-5xl text-charcoal leading-tight">Browse the Collection</h2>
-              <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks and pocket squares are ready to ship.</p>
+              <p className="text-charcoal/50 text-sm mt-3 tracking-wide max-w-sm">Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Ties, cufflinks, pocket squares and shirt studs are ready to ship.</p>
             </div>
             <Link
               href="/category"
@@ -351,6 +351,16 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
               )}
             </motion.div>
           ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-8 text-center">
+          <a
+            href="https://shop.jankstailoring.com/collections/shirt-studs"
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal border-b border-charcoal/20 hover:border-charcoal pb-1 transition-colors"
+          >
+            Shirt studs, ready to ship
+            <ArrowRight size={12} />
+          </a>
         </div>
 
         {/* Mobile CTA */}
@@ -492,7 +502,7 @@ export default function HomeClient({ heroVideo: _heroVideo = null }: { heroVideo
             </h2>
             <ul className="space-y-5">
               {[
-                "Every pattern cut from scratch — never from a template",
+                "Bespoke patterns cut from scratch; made-to-measure uses a block adjusted to your measurements",
                 "Measurements including posture and proportion",
                 "Cloths sourced from leading British and Italian mills",
                 "Multiple fittings until the garment is exactly right",

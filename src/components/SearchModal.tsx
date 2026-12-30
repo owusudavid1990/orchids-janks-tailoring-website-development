@@ -64,6 +64,13 @@ const products = [
     image: "/pocket-square-collection.webp",
     category: "Accessories",
   },
+  {
+    title: "Shirt Studs",
+    href: "https://shop.jankstailoring.com/collections/shirt-studs",
+    description: "Ready to ship from the shop",
+    image: "/shirt-studs-collection.jpg",
+    category: "Accessories",
+  },
 ];
 
 interface SearchContextType {

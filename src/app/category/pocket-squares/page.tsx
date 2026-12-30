@@ -43,6 +43,7 @@ export default async function PocketSquaresCollectionPage() {
             <span className="text-charcoal/30">More from the collection</span>
             <Link href="/category/ties" className="hover:text-charcoal transition-colors">Ties</Link>
             <Link href="/category/cufflinks" className="hover:text-charcoal transition-colors">Cufflinks</Link>
+            <a href="https://shop.jankstailoring.com/collections/shirt-studs" className="hover:text-charcoal transition-colors">Shirt Studs</a>
             <Link href="/category" className="hover:text-charcoal transition-colors">All Categories</Link>
             <Link href="/services" className="hover:text-charcoal transition-colors">Bespoke Tailoring</Link>
           </nav>

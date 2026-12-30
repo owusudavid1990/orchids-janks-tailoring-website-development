@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductAddToCart } from "@/components/ProductAddToCart";
 import { fetchProductByHandle } from "@/lib/shopify-storefront";
+import { productPlainDescription } from "@/lib/product-meta";
 import { BRAND, OG_IMAGE, shopProductUrl } from "@/lib/seo";
 
 interface Props {
@@ -19,9 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await fetchProductByHandle(handle).catch(() => null);
   if (!product) return { title: "Product Not Found | JANKS Tailoring" };
 
-  const plainDescription = product.descriptionHtml
-    ? product.descriptionHtml.replace(/<[^>]*>/g, "").slice(0, 160)
-    : `${product.title} by JANKS Tailoring. Ready-to-wear accessories, delivered to you.`;
+  const plainDescription = productPlainDescription(
+    product.descriptionHtml,
+    `${product.title} by JANKS Tailoring. Ready-to-wear accessories, delivered to you.`,
+    160,
+  );
 
   // These pages reuse the Shopify catalogue already sold at shop.jankstailoring.com.
   // Canonical to the shop URL so Google does not treat the two as competing copies.
@@ -64,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
     name: product.title,
     image: product.images.map((img) => img.url),
     description: product.descriptionHtml
-      ? product.descriptionHtml.replace(/<[^>]*>/g, "").slice(0, 500)
+      ? productPlainDescription(product.descriptionHtml, product.title, 500)
       : undefined,
     brand: { "@type": "Brand", name: "JANKS Tailoring" },
     offers: {

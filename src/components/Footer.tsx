@@ -108,7 +108,7 @@ export function Footer() {
               London EC2A 4NE
             </address>
             <p className="text-[11px] text-cream/60 mt-4 leading-relaxed">
-              This is our registered business address, not a shop. Consultations are by appointment only — we travel to you. Every order is delivered.
+              This is our registered business address, not a shop. Consultations are by appointment only. We travel to you or arrange a meeting point. Every order is delivered.
             </p>
           </div>
 

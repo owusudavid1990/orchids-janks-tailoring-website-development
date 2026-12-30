@@ -56,6 +56,14 @@ const categories = [
     shopifyLink: "/category/pocket-squares",
     internal: true,
   },
+  {
+    title: "Shirt Studs",
+    description: "Ready to ship from the shop",
+    image: "/shirt-studs-collection.jpg",
+    hoverImage: "/shirt-studs-collection.jpg",
+    shopifyLink: "https://shop.jankstailoring.com/collections/shirt-studs",
+    internal: false,
+  },
 ];
 
 export default function CategoryPage() {
@@ -79,7 +87,7 @@ export default function CategoryPage() {
               Accessories and made-to-order clothes
             </h1>
             <p className="text-white mt-6 max-w-lg leading-relaxed drop-shadow-md">
-              Ties, cufflinks and pocket squares are ready to ship. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Free UK delivery on orders of £50 and over.
+              Ties, cufflinks, pocket squares and shirt studs are ready to ship. Suits and trousers are made to order. Custom Shirt — £85, as an add-on to your suit. Free UK delivery on orders of £50 and over.
             </p>
           </motion.div>
         </div>
@@ -98,12 +106,21 @@ export default function CategoryPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`group ${soon ? "cursor-default" : "cursor-pointer"}`}
+                  className={`group ${soon ? "cursor-default" : "cursor-pointer"} ${
+                    category.title === "Shirt Studs" ? "lg:col-start-2" : ""
+                  }`}
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
                     {/* Real link so search engines can follow it; covers the whole card. */}
-                    {!soon && (
+                    {!soon && category.internal && (
                       <Link
+                        href={category.shopifyLink}
+                        aria-label={`View ${category.title}`}
+                        className="absolute inset-0 z-20"
+                      />
+                    )}
+                    {!soon && !category.internal && (
+                      <a
                         href={category.shopifyLink}
                         aria-label={`View ${category.title}`}
                         className="absolute inset-0 z-20"

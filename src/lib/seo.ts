@@ -108,6 +108,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: LOGO_URL,
     image: `${SITE_URL}/og-image.jpg`,
+    slogan: "Confidence In Gentility",
     telephone: "+447565533096",
     email: "jankstailoring@gmail.com",
     description:
@@ -115,7 +116,7 @@ export function organizationJsonLd() {
     address: {
       "@type": "PostalAddress",
       name: "Registered office",
-      streetAddress: "3rd Floor, 86-90 Paul Street",
+      streetAddress: "3rd Floor, 86–90 Paul Street",
       addressLocality: "London",
       postalCode: "EC2A 4NE",
       addressCountry: "GB",
