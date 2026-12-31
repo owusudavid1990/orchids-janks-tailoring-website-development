@@ -11,7 +11,7 @@ const sections = [
     id: "bespoke",
     icon: Scissors,
     title: "Bespoke & Made-to-Measure Garments",
-    content: `Because every bespoke suit, bespoke shirt, and made-to-measure garment is cut and constructed specifically for you, these are **non-refundable once cutting has started**. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
+    content: `Every bespoke suit, bespoke shirt and made-to-measure garment is cut and constructed specifically for you. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
 
 A **70% deposit** is required before work begins on your garment, with the remaining balance due before your garment is delivered to you.`,
   },

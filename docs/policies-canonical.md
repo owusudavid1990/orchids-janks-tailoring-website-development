@@ -68,7 +68,7 @@ Send a message through the contact form. We typically respond within 24 hours.
 
 ### Bespoke and made-to-measure garments
 
-Because every bespoke suit, bespoke shirt, and made-to-measure garment is cut and constructed specifically for you, these are non-refundable once cutting has started. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
+Every bespoke suit, bespoke shirt and made-to-measure garment is cut and constructed specifically for you. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded. However, if there is an issue with craftsmanship, fit based on the measurements you provided, or if the item arrives damaged or incorrect, we will work with you to put it right.
 
 A 70% deposit is required before work begins on your garment, with the remaining balance due before your garment is delivered to you.
 
@@ -335,7 +335,7 @@ We reserve the right to decline orders that cannot be fulfilled due to design li
 
 ### Returns and refunds
 
-Ready-to-wear accessory returns are accepted within 30 days from delivery if the item is unused, unworn, with tags and in original packaging. Bespoke and made-to-measure garments are non-refundable once cutting has started.
+Ready-to-wear accessory returns are accepted within 30 days from delivery if the item is unused, unworn, with tags and in original packaging. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded.
 
 See the Return and refund policy above for exchanges, refunds, and exceptions.
 
@@ -347,7 +347,7 @@ See the Shipping policy above for delivery times and costs.
 
 ### Cancellations
 
-Because custom garments begin production quickly, made-to-measure orders can only be cancelled within 24 hours of purchase, and ready-to-wear orders may be cancelled before dispatch. After these periods, cancellations cannot be accepted.
+Custom garments begin production quickly. Bespoke and made-to-measure orders can only be cancelled within 24 hours of the order being confirmed. If you cancel within those 24 hours, we will refund 80% of the deposit you have paid. We will retain the remaining 20% of that deposit to cover the consultation and advice already provided, travel or calls undertaken for you, and the professional knowledge shared with you. After those 24 hours, cancellation cannot be accepted and the deposit is not refunded. Ready-to-wear orders may be cancelled before dispatch.
 
 ### Accuracy of information
 
