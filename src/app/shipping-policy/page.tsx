@@ -13,7 +13,7 @@ const sections = [
     title: "Bespoke & Made-to-Measure Garments",
     content: `Made-to-measure: 4–6 weeks. Bespoke: 8–12 weeks. Once your garment is complete, it is **delivered to you**. We do not offer collection in person. Free UK delivery on orders of £50 and over.
 
-Private fittings are by appointment only. We travel to you or arrange a meeting point.`,
+Private fittings are by appointment only. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.`,
   },
   {
     id: "accessories",
@@ -72,7 +72,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86–90 Paul Street
 London EC2A 4NE
 
-This is our registered business address, not a shop. Consultations are by appointment only. We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+This is our registered business address, not a shop. Consultations are by appointment only. We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,

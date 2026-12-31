@@ -142,7 +142,7 @@ export default function ContactPage() {
 
               <div className="border border-charcoal/10 dark:border-white/10 p-6">
                 <p className="text-sm text-charcoal/70 dark:text-white/70 leading-relaxed">
-                  We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+                  We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
                 </p>
                 <Link href="/book" className="inline-flex items-center mt-4 text-[11px] tracking-[0.2em] uppercase text-charcoal hover:text-gold transition-colors">
                   Book a consultation

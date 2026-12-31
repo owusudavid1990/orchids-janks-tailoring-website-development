@@ -27,7 +27,7 @@ export const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=JANKS+Tailori
 
 export const HOME_TITLE = "JANKS Tailoring | Made-to-Measure Suits London";
 export const HOME_DESCRIPTION =
-  "JANKS Tailoring makes bespoke and made-to-measure suits in London. Wedding suits, groom suits and corporate tailoring. We travel to you or arrange a meeting point.";
+  "JANKS Tailoring makes bespoke and made-to-measure suits in London. Wedding suits, groom suits and corporate tailoring. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.";
 
 const MONTHS: Record<string, string> = {
   January: "01",
@@ -112,7 +112,7 @@ export function organizationJsonLd() {
     telephone: "+447565533096",
     email: "jankstailoring@gmail.com",
     description:
-      "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments and kaftans. Custom Shirt — £85, as an add-on to your suit. We travel to you or arrange a meeting point. Every order is delivered.",
+      "Private, appointment-only tailoring in London. Bespoke suits, made-to-measure garments and kaftans. Custom Shirt — £85, as an add-on to your suit. We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered.",
     address: {
       "@type": "PostalAddress",
       name: "Registered office",

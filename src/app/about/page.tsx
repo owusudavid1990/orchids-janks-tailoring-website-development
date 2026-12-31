@@ -146,7 +146,7 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center">
           <h2 className="font-cinzel text-3xl text-cream mb-4">Book a consultation</h2>
           <p className="text-cream/75 text-sm mb-8">
-            Start with a conversation. We travel to you or arrange a meeting point.
+            Start with a conversation. We travel to you within London and surrounding areas, or arrange a meeting point, and we deliver every order across the UK.
           </p>
           <Link
             href="/book"

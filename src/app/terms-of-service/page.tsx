@@ -15,7 +15,7 @@ const sections = [
 
 **Registered office:** 3rd Floor, 86–90 Paul Street, London EC2A 4NE.
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 jankstailoring.com is the brand, booking and editorial site. Accessories are sold at shop.jankstailoring.com.`,
   },
@@ -104,7 +104,7 @@ Company No. 16870658
 Registered office: 3rd Floor, 86–90 Paul Street
 London EC2A 4NE
 
-We travel to you or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
+We travel to you within London and surrounding areas, or arrange a meeting point. Every order is delivered. Free UK delivery on orders of £50 and over.
 
 Email: jankstailoring@gmail.com
 Phone: +44 7565 533096`,
